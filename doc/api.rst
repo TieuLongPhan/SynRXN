@@ -7,10 +7,9 @@ This section documents the public Python API exposed by SynRXN. For practical
 usage examples, start with :doc:`Getting Started <getting_started>` and
 :ref:`tutorials-and-examples`.
 
-The portable ``synrxn.duckdb`` snapshot is queried through DuckDB's Python or SQL
-interface; see :doc:`Database access <query_and_service>`. ``DataLoader`` and
-``synrxn.access.query`` below read the canonical CSV/Parquet files. They do not
-open the portable snapshot.
+Use ``synrxn.open_database`` with a local ``synrxn.duckdb`` file.
+``DataLoader`` and ``synrxn.access.query`` read individual CSV and Parquet
+files. See :doc:`Database access <query_and_service>` for examples.
 
 .. raw:: html
 
@@ -28,6 +27,14 @@ open the portable snapshot.
        <span>Inspect developer commands for rebuilding datasets and manifests.</span>
      </a>
    </div>
+
+.. _duckdb-python-api:
+
+DuckDB databases
+----------------
+
+.. automodule:: synrxn.access.database
+   :members: open_database, Database, DatabaseSelection
 
 Data access: :mod:`synrxn.data`
 -------------------------------
@@ -118,7 +125,7 @@ invoking SynRXN as a module.
    python -m synrxn datasets list --task property --has-split
 
 Use the family entry points in :doc:`data_concept` for table reconstruction.
-``verify-manifest`` checks artifact sizes and checksums. ``validate`` checks the
+``verify-manifest`` checks file sizes and checksums. ``validate`` checks the
 metadata catalogue, schemas, identifiers, split values and manifest counts.
 
 .. automodule:: synrxn.__main__

@@ -27,7 +27,7 @@ SynRXN
 Scientific families
 -------------------
 
-The main snapshot has **12 families, 40 tasks, and 102 data tables**. The public
+The main database has **12 families, 40 tasks, and 102 data tables**. The public
 deposit is pending.
 
 .. rst-class:: synrxn-home-families
@@ -36,7 +36,9 @@ deposit is pending.
 
 Shared tables contribute to each family that uses them. See the
 :doc:`evaluation protocols <task_evaluation>` for metrics and splits, and the
-:doc:`reconstruction guide <data_concept>` to build the snapshot from source.
+:doc:`reconstruction guide <data_concept>` to build the database from source.
+The :doc:`database design proposal <database_design>` describes how to identify
+shared observations and query named benchmark panels.
 
 Citation
 --------
@@ -66,6 +68,7 @@ Cite the individual data sources and the exact data version used. The
 
    Getting Started <getting_started>
    Data Model and Reconstruction <data_concept>
+   Proposed database design <database_design>
    Metrics and Split Protocols <task_evaluation>
    Tutorials and Examples <tutorials_and_examples>
    API Reference <api>

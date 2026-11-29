@@ -4,20 +4,17 @@
 Database access
 ===============
 
-Open ``synrxn.duckdb`` to use the main database. It contains reaction records,
-the task hierarchy, data sources, licenses and native assets.
-Normal SQL queries need this file and DuckDB. The reconstruction folders and the
-builder's JSON report are not runtime dependencies.
+Use ``synrxn.duckdb`` to find datasets, read source records and select
+evaluation splits. The database includes the task catalogue, source terms
+and native files. Queries run locally with DuckDB.
 
-The current ``1.5.0`` snapshot has been built and verified locally. Its public
+The current ``1.5.0`` database has been built and verified locally. Its public
 download and DOI are pending. The files below are available in the author checkout.
 
 Files and availability
 ----------------------
 
-The current local artifacts are:
-
-.. list-table:: Snapshot files
+.. list-table:: Database files
    :header-rows: 1
    :widths: 37 63
 
@@ -30,15 +27,15 @@ The current local artifacts are:
    * - ``SHA256SUMS``
      - A small text file for checking the database bytes against the release checksum.
    * - Builder ``manifest.json``
-     - Records construction and verification. Runtime metadata are in
-       ``catalog.*``; this report is not needed to query the database.
+     - Records construction and verification. Query the build metadata in
+       ``catalog.build_info``.
 
 The main download includes **5,485,077 stored rows** and the admitted native
 assets. Some source views share the same observations.
 
-The original portable artifacts are under
+The original database and archive are under
 ``.cache/synrxn/releases/1.5.0/main/`` in the author checkout.
-The compact snapshots with the current evaluation views are under
+The compact database builds with the current evaluation views are under
 ``.cache/synrxn/releases/1.5.0/mapping-panels-full/`` with the Transition1x
 configuration file embedded and ``.cache/synrxn/releases/1.5.0/mapping-panels/``
 with the same asset listed as an external download.
@@ -53,16 +50,111 @@ tool, then check the uncompressed file using its matching ``SHA256SUMS``::
     zstd --decompress synrxn.duckdb.zst --output synrxn.duckdb
     sha256sum --check SHA256SUMS
 
-For query use, keep ``synrxn.duckdb`` at any chosen path and pass that path to the connection.
+Query from SynRXN Python
+------------------------
 
-Open and read a table
+Install ``synrxn[query]`` and pass the path to a local database. See the
+:ref:`DuckDB API reference <duckdb-python-api>` for arguments and return values.
+
+Find and preview a source table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+List the task IDs in a family, then inspect the tables for the task that
+interests you. A table entry's namespace and key identify the prepared source
+records.
+
+.. code-block:: python
+
+   from synrxn import open_database
+
+   with open_database("synrxn.duckdb") as db:
+       print([family["family_id"] for family in db.families()])
+       print([task["task_id"] for task in db.tasks(family="outcomes")])
+       tables = db.tables(task="yield_conversion", admitted=True)
+       for entry in tables:
+           print(entry["namespace"], entry["table_key"], entry["counting_unit"])
+
+       hitea = db.table("canonical", "yield/hitea")
+       print(hitea.schema())
+       print(hitea.to_pandas(
+           columns=["sample_id", "yield_pct", "yield_measurement_type"],
+           order_by="sample_id",
+           limit=5,
+       ))
+
+A family listing shows a shared table once. A task listing includes its role,
+counting unit and any conditions on its use for that task. ``admitted=True``
+filters for entries cleared for redistribution in the release. The listing
+also supports metadata-only builds. Reading rows requires a database with
+stored source data.
+
+Select a panel and split
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A panel identifies a scoring set or input variant for a task. Use
+``db.panels(task=...)`` to find the names and split schemes available in
+your database. For SNAr, ``source`` uses the recorded source assignments
+and ``proposed`` uses the SynRXN assignments. The reaction-only panel keeps
+the same observations and split choices.
+
+.. code-block:: python
+
+   from synrxn import open_database
+
+   with open_database("synrxn.duckdb") as db:
+       for panel in db.panels(task="activation_barrier"):
+           print(panel["panel"], panel["split_schemes"])
+
+       test_rows = db.examples(
+           task="activation_barrier", panel="snar",
+           split="test", split_scheme="proposed",
+       )
+       filters = {"solvent": "DMSO"}
+       print(test_rows.count(filters=filters))
+       frame = test_rows.to_pandas(
+           columns=["source_record_id", "temperature_K", "activation_free_energy_kcal_mol"],
+           filters=filters,
+           order_by="source_record_id",
+           limit=10,
+       )
+       print(frame)
+       print(test_rows.metadata["target_units"])
+
+``count()`` counts matching rows in the selected split. The row unit varies
+by table and panel. Record the panel name, split scheme and source entries from
+``test_rows.metadata`` when reporting an evaluation.
+
+Filter, sort and stream rows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Both pandas and Arrow reads accept column names, equality filters, sort
+keys and a row limit. All filters must match. Use ``None`` for a missing
+SQL value. For repeatable previews, sort by a column or combination of
+columns that uniquely identifies a row in the selection. Numeric values
+stored as text sort lexicographically. Use ``schema()`` to check the type.
+
+Iterate over Arrow batches inside the database context to read a selection
+without loading it into one DataFrame.
+
+.. code-block:: python
+
+   from synrxn import open_database
+
+   with open_database("synrxn.duckdb") as db:
+       hitea = db.table("canonical", "yield/hitea")
+       total_rows = 0
+       for batch in hitea.to_arrow_batches(columns=["sample_id", "yield_pct"], batch_size=1000):
+           total_rows += batch.num_rows
+       print(total_rows)
+
+Query with DuckDB SQL
 ---------------------
 
 The following example was checked with DuckDB 1.5.4::
 
     python -m pip install "duckdb==1.5.4"
 
-Use the path to an existing snapshot. ``read_only=True`` prevents a mistyped path
+Use the path to an existing database. ``read_only=True`` prevents a mistyped path
 from creating a new, empty database.
 
 .. code-block:: python
@@ -80,15 +172,15 @@ from creating a new, empty database.
            WHERE namespace = ? AND table_key = ? AND release_admitted
        """, ["canonical", "yield/hitea"]).fetchone()[0]
 
-       table = db.table("data." + name)
+       identifier = name.replace('"', '""')
+       table = db.sql(f'SELECT * FROM data."{identifier}"')
        print(table.project(
            "sample_id, reaction_smiles, yield_pct, yield_measurement_type"
        ).limit(5).fetchall())
 
-This reads five HiTEA source records. It does not reconstruct the data or require
-``archive/datasets/raw/`` or ``Data/families/``. For a pandas result, replace ``fetchall()`` with
-``df()`` in an environment containing pandas. Retrieve the relation name from the
-catalogue; its generated hash suffix is not a dataset identifier.
+This reads five HiTEA source records from the database file. For a pandas
+result, use ``df()`` in place of ``fetchall()``. Resolve the SQL relation name
+through the catalogue using the namespace and table key.
 
 What is inside the file
 -----------------------
@@ -111,7 +203,7 @@ can support several tasks. A recent compact build has the following layout:
    ├── data
    │   └── v_*                   102 source relations
    ├── source_extensions        source-specific fields used by internal views
-   ├── evaluation               qualified scoring and split views
+   ├── evaluation               scoring populations and split assignments
    └── assets
        └── chunks                compressed native files and notices
 
@@ -121,7 +213,7 @@ metadata only. The 144 task–table bindings include references to shared tables
 In a compact build, verified internal views reuse columns or observations across
 source relations. The registered names, source row counts, and fields stay available.
 
-Check the storage mode of a snapshot:
+Read the storage mode from the catalogue.
 
 .. code-block:: sql
 
@@ -129,12 +221,12 @@ Check the storage mode of a snapshot:
    FROM catalog.build_info
    WHERE key = 'storage_mode';
 
-The result should be ``"materialized"`` for a self-contained snapshot. A
-``"file_views"`` catalogue needs its external source files; a
+The result is ``"materialized"`` for a database with stored source rows. A
+``"file_views"`` catalogue reads its original source files. A
 ``"metadata_only"`` catalogue contains no source-row relations. Builders and
 these development modes are documented in :doc:`data_concept`.
 
-For a portable build with the audited overlaps consolidated, use:
+Use the compact builder to reuse columns across matched source tables.
 
 .. code-block:: bash
 
@@ -144,7 +236,8 @@ For a portable build with the audited overlaps consolidated, use:
 Add ``--external-transition1x`` for a smaller database. The trajectory index,
 final geometries, and source terms remain available in SQL. Reading the per-frame
 energies, forces, and positions requires the matching native HDF5 file. The
-snapshot lists its path, size, and SHA-256 in ``catalog.external_assets``.
+database lists the file's path, size, and SHA-256 in ``catalog.external_assets``.
+The Python method ``db.external_assets()`` reads those entries.
 
 Scoring records and splits
 --------------------------
@@ -203,8 +296,8 @@ source, or canonical chemistry transfer.
 Find data by scientific task
 ----------------------------
 
-Run these SQL examples in a DuckDB client, or pass them to ``db.sql(...)`` in an
-open Python connection. First list tasks in the outcomes family:
+Run these examples in a DuckDB client or use ``db.sql(...)`` in Python.
+The first query lists tasks in the outcomes family.
 
 .. code-block:: sql
 
@@ -213,7 +306,7 @@ open Python connection. First list tasks in the outcomes family:
    WHERE family_id = 'outcomes'
    ORDER BY task_id;
 
-Then find the source tables supporting yield, assay response and conversion:
+The next query lists the source tables for ``yield_conversion``.
 
 .. code-block:: sql
 
@@ -227,16 +320,15 @@ Then find the source tables supporting yield, assay response and conversion:
    ORDER BY d.namespace, d.table_key;
 
 ``namespace`` and ``table_key`` together identify a source table, such as
-``canonical`` and ``yield/hitea``. ``task_id`` identifies a scientific problem,
-such as ``yield_conversion``. The :doc:`family browser <families>` displays these
-memberships, observation units and reuse terms without requiring SQL.
+``canonical`` and ``yield/hitea``. The :doc:`family browser <families>` displays
+task memberships, row units and reuse terms.
 
 Inspect values, units and terms
 -------------------------------
 
-Source formats determine the stored types:
+The source format determines how DuckDB stores the values.
 
-.. list-table:: Source values in the snapshot
+.. list-table:: Source values in the database
    :header-rows: 1
    :widths: 22 78
 
@@ -249,33 +341,27 @@ Source formats determine the stored types:
    * - JSONL or JSONL.gz
      - One JSON ``payload`` per stored row, preserving nested native fields.
 
-Inspect the selected relation's columns before analysis. For the ``table``
-relation in the Python example, use ``table.columns`` and ``table.types``.
-Numerical analysis of CSV fields requires an explicit conversion, such as
-``TRY_CAST(yield_pct AS DOUBLE)``. Check measurement type and units first:
-yield, assay response and conversion can represent different endpoints.
-Task qualifications and split protocols are described in :doc:`task_evaluation`.
+Use ``table.columns`` and ``table.types`` on a DuckDB relation. Check the
+measurement type and units before converting a text field to a number with
+``TRY_CAST(yield_pct AS DOUBLE)``. Yield, assay response and conversion can
+represent different endpoints. See :doc:`task_evaluation` for their
+evaluation protocols.
 
 ``catalog.dataset_tables.effective_license_expression`` and ``rights_json``
-record the effective reuse terms and admission evidence. ``source_urls_json``
-and ``sha256`` identify the original source record and prepared-file checksum.
-Native files carry their own terms in ``catalog.assets``. The Apache-2.0 code
-license does not replace dataset-specific terms.
+record the reuse terms and the evidence for redistribution. ``source_urls_json``
+lists source links, and ``sha256`` gives the prepared file's checksum.
+See ``catalog.assets`` for the terms of each native file.
 
-To write a small derived table from the selected relation, use
-``table.limit(1000).write_parquet("hitea-preview.parquet")`` inside the Python
-connection. This preserves the snapshot's column types; it does not convert
-text measurements into numbers automatically.
+Use ``table.limit(1000).write_parquet("hitea-preview.parquet")`` on a DuckDB
+relation to export up to 1,000 rows with the database's column types.
 
 Recover a native file
 ---------------------
 
-Some rows identify a native spectrum matrix or HDF5 trajectory rather than
-containing the full array in a cell. These original paths are logical source
-identifiers. The admitted files are embedded in the snapshot and can be
-extracted when a native reader needs them.
+Some rows identify a native spectrum matrix or HDF5 trajectory by its source
+path. Extract an embedded file to open it with the source-specific reader.
 
-For example, locate the PMG 284 NMR matrix:
+Find the PMG 284 NMR matrix in the assets catalogue.
 
 .. code-block:: sql
 
@@ -291,29 +377,25 @@ Use the helper from the current SynRXN checkout to extract its original bytes::
         --path Data/raw/coverage/process/magnetstein_reactions/data/PMG_284/preprocessed_mixture.csv \
         --output pmg-284-mixture.csv
 
-Extraction checks the decompressed bytes against the recorded SHA256 before
-publishing the output and refuses an existing destination. The same command
-extracts embedded source notices and metadata. Use the source-specific reader
-for the recovered file; extraction preserves the original format.
+Extraction checks the recovered bytes against the recorded SHA-256 and
+requires a new destination path. The command also extracts embedded notices
+and metadata.
 
-Verify the snapshot
+Verify the database
 -------------------
 
 From the current checkout, run a complete internal verification::
 
     python -m synrxn.reconstruction storage verify --database synrxn.duckdb
 
-It opens the database read-only with external file access disabled, checks the
-admitted physical relations and row counts, and verifies decompressed hashes for
-all unique embedded assets. It does not need the reconstruction source folders.
-For a quicker table-count check, add ``--skip-asset-hashes``; this omits the native
-asset hash scan. The external checksum check and this internal verification
-serve different purposes: one verifies the complete release file, the other
-checks its registered tables and embedded assets.
+The command checks stored relations, row counts and the hashes of embedded
+files with external file access disabled. Use ``--skip-asset-hashes`` to
+check the registered tables and counts without reading the native files.
+Use ``SHA256SUMS`` to verify the bytes of the complete release file.
 
-The current candidate also passed a relocation check in an independent process
-without using the original source folders. These are packaging and integrity
-checks; task-specific scientific evaluation remains separate.
+The current build also passed a relocation check in an independent process
+with no access to the reconstruction source folders. For scientific checks,
+see :doc:`task_evaluation`.
 
 .. _compatibility-file-access:
 

@@ -12,7 +12,7 @@ _install_module_aliases()
 
 __version__ = "1.5.0"
 
-__all__ = ["DataLoader", "DatasetCatalog", "DatasetMetadata", "Task", "__version__"]
+__all__ = ["DataLoader", "DatasetCatalog", "DatasetMetadata", "Task", "open_database", "__version__"]
 
 
 def __getattr__(name):
@@ -23,7 +23,8 @@ def __getattr__(name):
         return value
     if name not in __all__:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    value = getattr(import_module(".data", __name__), name)
+    module = ".access.database" if name == "open_database" else ".data"
+    value = getattr(import_module(module, __name__), name)
     globals()[name] = value
     return value
 

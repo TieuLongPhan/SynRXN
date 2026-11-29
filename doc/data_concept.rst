@@ -19,7 +19,7 @@ From the repository root, install the reconstruction and query dependencies.
 
    python -m pip install -e ".[expansion,query]"
 
-The main snapshot uses 102 prepared tables and their admitted native assets.
+The main database uses 102 prepared tables and their admitted native assets.
 Use the source locks under ``Data/metadata/`` to identify the required assets.
 Restore original inputs under ``archive/datasets/raw/`` and restore matching
 prepared reference files under ``Data/families/``. Bulk rebuilds compare supported
@@ -28,7 +28,7 @@ restored from a checksum-matching prepared cache. The code checkout contains the
 catalogue and recipes. A public deposit of the complete data bundle is pending.
 
 Follow the table preparation steps below for files that need to be restored or
-regenerated. Then build and verify the main DuckDB snapshot. For exact native
+regenerated. Then build and verify the main DuckDB database. For exact native
 adapter comparisons, use the pinned environment in
 ``Data/metadata/reconstruction/coverage/requirements.txt``.
 
@@ -79,7 +79,7 @@ a native preparation recipe use the pinned prepared file.
 Atom-mapping tables
 -------------------
 
-The main snapshot includes ten atom-mapping tables. Find their identifiers,
+The main database includes ten atom-mapping tables. Find their identifiers,
 source references and reuse terms in :doc:`data_records`. Prepare a table using
 its entry point and a matching local artifact.
 
@@ -89,11 +89,11 @@ its entry point and a matching local artifact.
 
 .. _build-database:
 
-Build a database snapshot
--------------------------
+Build a database
+----------------
 
 With the prepared tables and admitted native assets available locally, check
-the family tree and build a self-contained snapshot.
+the family tree and build a self-contained database.
 
 .. code-block:: bash
 
@@ -109,7 +109,7 @@ counts, and checks embedded assets with external file access disabled. It
 writes ``synrxn.duckdb`` and a build report with source pins and the database
 checksum. See :doc:`query_and_service` for opening the result.
 ``--allow-missing`` lets the local tree omit optional files. The main builder
-requires all 102 admitted files before it produces a snapshot.
+requires all 102 admitted files before it produces a database.
 
 The main scope covers 12 families and 40 tasks with 102 materialized tables.
 ``--scope catalogue`` also includes the optional FREA task. For local inspection,
@@ -153,7 +153,7 @@ also verifies fixed prepared tables and checks their row counts.
 
 This checks the full local catalogue, including optional and held references.
 The run directory contains regenerated files, comparison results and logs.
-The :ref:`main snapshot builder <build-database>` verifies the 102 admitted
+The :ref:`main database builder <build-database>` verifies the 102 admitted
 tables. Use ``prepare`` when a recipe needs to place an individual result into
 ``Data/families/``.
 

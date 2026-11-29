@@ -31,7 +31,7 @@ For a full pass over a file, read it in batches.
 Query yield data by task
 ------------------------
 
-Open the local snapshot with DuckDB. This query lists admitted tables for the
+Open the local DuckDB database. This query lists admitted tables for the
 yield and assay-response task together with their observation units.
 
 .. code-block:: sql

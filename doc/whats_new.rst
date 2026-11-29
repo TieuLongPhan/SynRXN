@@ -4,7 +4,7 @@ Release notes
 1.5.0
 -----
 
-- The main DuckDB snapshot covers **12 families, 40 tasks and 102 data tables**.
+- The main DuckDB database covers **12 families, 40 tasks and 102 data tables**.
   Source terms, observation units and admitted native assets are embedded.
 - Prepared files live in ``Data/families/``. A table shared across tasks is stored
   once. Catalogues, source locks and license notices live in ``Data/metadata/``.
@@ -15,5 +15,5 @@ Release notes
 
 The wheel and source distribution have been built locally. The main database
 has passed table-count and embedded-asset checks. Its public deposit and DOI
-are pending. See :doc:`query_and_service` for the local snapshot and
+are pending. See :doc:`query_and_service` for the local database and
 :doc:`data_concept` for reconstruction.

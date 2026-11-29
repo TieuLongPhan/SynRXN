@@ -84,7 +84,7 @@ Atom-to-Atom Mapping
 
 **Export group:** ``aam``
 
-The table below lists the ten mapping tables in the main snapshot. See
+The table below lists the ten mapping tables in the main database. See
 :ref:`atom-mapping-preparation` for a local preparation example.
 
 Atom-to-atom mapping records compare predicted mappings with curated or

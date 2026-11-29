@@ -3,46 +3,39 @@
 Getting started
 ===============
 
-Open a database snapshot
-------------------------
+Open a database
+---------------
 
-With an existing ``synrxn.duckdb`` file and Python 3.11 or newer, install DuckDB::
+From the SynRXN checkout, use Python 3.11 or newer to install the package and
+its query dependencies.
 
-    python -m pip install duckdb
+.. code-block:: bash
 
-Open the file read-only and list the tasks in the outcomes family.
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -e ".[query]"
+
+Pass the path to your existing ``synrxn.duckdb`` file. This example lists the
+tasks in the outcomes family.
 
 .. code-block:: python
 
-   from pathlib import Path
+   from synrxn import open_database
 
-   import duckdb
+   with open_database("synrxn.duckdb") as db:
+       for task in db.tasks(family="outcomes"):
+           print(task["task_id"], task["title"])
 
-   path = Path("synrxn.duckdb").resolve(strict=True)
-   with duckdb.connect(str(path), read_only=True) as db:
-       tasks = db.execute(
-           "SELECT task_id, title FROM catalog.tasks WHERE family_id = ? ORDER BY task_id",
-           ["outcomes"],
-       ).fetchall()
-
-   print(tasks)
-
-The 1.5.0 snapshot has been built and verified locally. A public deposit is
+The 1.5.0 database has been built and verified locally. A public deposit is
 pending. The :doc:`database guide <query_and_service>` lists the files and
 shows how to read a source table, inspect its terms, and recover native assets.
 
-Use the Python package
-----------------------
+Load a prepared file
+--------------------
 
-Install SynRXN from the repository checkout::
-
-    python -m venv .venv
-    source .venv/bin/activate
-    python -m pip install -e ".[query]"
-
-Use this installation for ``DataLoader``, the task metric and split APIs, and
-the reconstruction commands. From a checkout containing prepared data, load
-a small sample with the dataset ID shown in :doc:`data_records`.
+Use ``DataLoader`` to work with individual CSV and Parquet files. From a
+checkout containing prepared data, load a sample by the dataset ID shown
+in :doc:`data_records`.
 
 .. code-block:: python
 

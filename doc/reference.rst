@@ -80,9 +80,9 @@ metadata.
    * - Package version
      - ``synrxn==1.5.0``
    * - Data source
-     - Local DuckDB snapshot or a named source release
+     - Local DuckDB database or a named source release
    * - Data version
-     - Snapshot version and checksum, or the source release's version DOI
+     - Database version and checksum, or the source release's version DOI
    * - Dataset
      - ``classification/schneider_b`` or ``property/b97xd3``
    * - Split

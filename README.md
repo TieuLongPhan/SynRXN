@@ -54,17 +54,16 @@ native source files. It occupies **11.44 GB** as a database and **7.63 GB**
 as a Zstandard archive.
 
 ```python
-from pathlib import Path
-import duckdb
+from synrxn import open_database
 
-with duckdb.connect(str(Path("synrxn.duckdb").resolve(strict=True)), read_only=True) as db:
-    name = db.execute("""
-        SELECT view_name FROM catalog.dataset_tables
-        WHERE namespace = ? AND table_key = ? AND release_admitted
-    """, ["canonical", "yield/hitea"]).fetchone()[0]
-    print(db.table("data." + name).project(
-        "sample_id, reaction_smiles, yield_pct, yield_measurement_type"
-    ).limit(5).fetchall())
+with open_database("synrxn.duckdb") as db:
+    families = db.families()
+    tasks = db.tasks(family="outcomes")
+    tables = db.tables(task="yield_conversion", admitted=True)
+
+    hitea = db.table("canonical", "yield/hitea")
+    print(hitea.to_pandas(columns=["sample_id", "reaction_smiles", "yield_pct"],
+                         order_by="sample_id", limit=5))
 ```
 
 `catalog.*` describes sources and task membership, `data.*` stores source rows,
@@ -76,8 +75,9 @@ verification, task queries, types, terms and native-file extraction.
 [Data model and reconstruction](doc/data_concept.rst) explains the source folders
 and `storage build --materialize`. Use `--scope catalogue` to build the full local
 catalog with FREA. Building requires the matching source files. Open an
-existing database directly with DuckDB. DataLoader and the current HTTP
-service use the earlier CSV and Parquet catalog.
+existing database with `synrxn.open_database` for Python access to source
+tables and named evaluation panels, or use DuckDB SQL directly. DataLoader
+and the current HTTP service use the earlier CSV and Parquet catalog.
 
 ## Repository
 

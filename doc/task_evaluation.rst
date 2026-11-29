@@ -1,7 +1,7 @@
 Task metrics, splits and dummy controls
 =======================================
 
-The 40 tasks in the main snapshot have metric, split and dummy-control profiles. These
+The 40 tasks in the main database have metric, split and dummy-control profiles. These
 profiles describe software interfaces. A source adapter must still establish
 permitted inputs, reference completeness, units, candidate pools and dependence
 before a dataset result is scientifically comparable.
