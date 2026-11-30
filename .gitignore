@@ -249,3 +249,23 @@ paper/*
 Data/raw/flower/curated-2026-10-26/train.txt
 Data/raw/flower/curated-2026-10-26/valid.txt
 Data/raw/flower/curated-2026-10-26/test.txt
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Dashboard source lives in dist; retain only the hand-maintained assets.
+!/dashboard/dist/
+/dashboard/dist/*
+!/dashboard/dist/index.html
+!/dashboard/dist/app.js
+!/dashboard/dist/style.css
+
+# Dashboard inventory, deployment state and manual-review exports stay local.
+/dashboard/.openai/
+/dashboard/.sites-checkout/
+/dashboard/.sites-runtime/
+/dashboard/synrxn-review-*.json
+/dashboard/synrxn-baseline-queue.json
+/dashboard/dist/synrxn-review-*.json
+/dashboard/dist/synrxn-baseline-queue.json
