@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SynRXN 1.5.0 · Source review</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="mast"><strong>SynRXN <span>1.5.0</span></strong><a href="README.md">Verification guide ↗</a></div>
+      <p class="kicker">14 DEC 2026 &nbsp; / &nbsp; REVIEW SNAPSHOT</p>
+      <h1>Source review</h1>
+      <p id="scope"></p>
+      <div id="counts" class="counts" aria-label="Filter by decision"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="callout">
+      <strong>Two proposed removals · 148 rows</strong>
+      Both OrgAIcat workbooks match their SynRXN tables. The original measurements or publication details remain uncertain.
+      <button data-filter="flagged_for_removal">Review the two proposals →</button>
+    </section>
+    <h2>Table decisions</h2>
+    <p>Groups A–G describe the original review. Open a table to see the current decision, evidence, task assignments and published benchmarks. Source acceptance alone does not qualify a table for scoring.</p>
+    <div class="filters">
+      <label>Find a table<input id="search" type="search" placeholder="Name, ID, task or case"></label>
+      <label>Original group<select id="group"><option value="">All groups</option></select></label>
+      <label>Task family<select id="family"><option value="">All families</option></select></label>
+      <label>Decision<select id="status"><option value="">All decisions</option></select></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="bar"><b id="total" aria-live="polite"></b><button id="expand">Expand results</button></div>
+    <div id="list"></div>
+    <noscript>Enable JavaScript or read the Markdown report in the parent folder.</noscript>
+    <footer>SynRXN · Read-only snapshot · No scores or model runs. <a href="../source-review-1.5.0.md">Markdown report</a></footer>
+  </main>
+</body>
+</html>

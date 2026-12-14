@@ -1,0 +1,63 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; --ink: #142d3b; --muted: #466076; --line: #d9e3e9; --teal: #09665e }
+body { margin:0; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:#f5f8f9 }
+.wrap { max-width:1190px; padding:0 32px; margin:auto }
+header { background:#102d3a; color:#fff; padding:22px 0 32px }
+.mast,.bar { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.mast { border-bottom:1px solid #385460; padding-bottom:18px }
+.mast strong { font-size:22px; letter-spacing:-.04em }
+.mast span,.mast a,.kicker { color:#9ee1d5; font-size:14px; letter-spacing:.025em }
+.kicker { margin:30px 0 5px; font-weight:700; font-size:12px; letter-spacing:.12em }
+h1,h2,h3 { line-height:1.18; letter-spacing:-.035em; margin:0 }
+h1 { font-size:clamp(36px,5vw,54px) }
+h2 { font-size:30px }
+h3 { font-size:21px; margin:18px 0 8px }
+h4 { margin:20px 0 4px }
+p { margin:6px 0 14px }
+#scope { color:#cfdee4; margin:8px 0 24px }
+.counts { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px }
+button,select,input { font:inherit; min-height:42px; border:1px solid #b7cbd4; padding:8px 11px; border-radius:8px; color:var(--ink); background:#fff }
+button,summary,select { cursor:pointer }
+button:hover,summary:hover { background:#eef5f7 }
+:focus-visible { outline:3px solid #238acf; outline-offset:3px }
+.counts button { border:0; text-align:left; padding:14px; font-size:14px; font-weight:650 }
+.counts button[aria-pressed=true],.counts button:hover { box-shadow:0 0 0 3px #60c3c2 }
+.counts b { font-size:30px; display:block; line-height:1.15; margin-bottom:4px }
+.clean,.excluded { background:#e6edf2; color:#345269 }
+.resolved,.documented_limitation { background:#dff5eb; color:#125d42 }
+.incomplete { background:#fff0cd; color:#815207 }
+.flagged_for_removal { background:#ffe6e1; color:#922e28 }
+.callout { border-left:4px solid #a43831; padding:14px 20px; background:#fff; margin:24px 0 32px }
+.callout strong { display:block; color:#8c2824 }
+.callout button,.bar button { color:var(--teal); font-weight:650; border:none; background:transparent; padding:3px 0; min-height:32px }
+.callout button { display:block }
+a { color:#095f86; text-underline-offset:3px }
+.filters { display:grid; grid-template-columns:2fr 1fr 1fr 1fr auto; align-items:end; gap:12px }
+label { font-size:13px; color:var(--muted); font-weight:650; min-width:0 }
+input,select { display:block; width:100%; font-weight:400; font-size:15px; margin-top:5px }
+.bar { padding:12px 0; font-size:14px }
+details { background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; overflow-wrap:anywhere }
+summary { padding:15px 18px; list-style:none; display:flex; align-items:center; gap:12px; border-radius:10px; font-weight:650 }
+summary::-webkit-details-marker { display:none }
+summary::after { content:'+'; font-size:21px; color:var(--teal); margin-left:auto }
+details[open]>summary::after { content:'−' }
+details[open]>summary { border-bottom:1px solid var(--line); border-radius:10px 10px 0 0 }
+.num { width:68px; color:var(--muted); font-variant-numeric:tabular-nums }
+.title { flex:1 }
+small { display:block; color:var(--muted); font-size:13px; font-weight:400 }
+.badge { font-size:13px; border-radius:6px; padding:4px 9px }
+.detail { padding:4px 24px 20px }
+.detail .detail { font-size:15px }
+.detail summary { padding:10px 14px }
+code { font-size:.86em; overflow-wrap:anywhere; color:#315469 }
+ul { padding-left:22px }
+li { margin-bottom:9px }
+footer { padding:24px 0 48px; font-size:14px; color:var(--muted) }
+@media(max-width:920px){ .counts { grid-template-columns:repeat(3,1fr) } .filters { grid-template-columns:1fr 1fr } }
+@media(max-width:600px){
+ .wrap { padding:0 14px } .counts { grid-template-columns:repeat(2,1fr) }
+ .counts button { padding:10px } .filters label:first-child { grid-column:1/-1 }
+ summary { flex-wrap:wrap; gap:8px; padding:12px } .num { width:auto }
+ .title { flex-basis:100%; order:3 } .detail { padding:4px 12px 12px }
+}
+@media print { .filters,button,.bar,.callout { display:none } details { break-inside:avoid } }
