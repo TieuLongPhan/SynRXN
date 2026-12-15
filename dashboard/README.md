@@ -1,5 +1,7 @@
 # SynRXN review dashboard
 
+Open the [2.0.0 benchmark explorer](review/tasks.html) to review the inputs, outputs and scoring plan for 115 candidate evaluations. It works offline and leaves the 1.5.0 manual review state unchanged.
+
 A static dashboard for manually reviewing the 95 primary source tables in the
 1.5.0 release. Seven overlapping companion views are excluded from totals.
 The dashboard tracks 133 table–task pairs across 12 families.

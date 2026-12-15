@@ -4,9 +4,13 @@
 
 [Verification instructions and evidence scope](review/README.md) · [Offline dashboard](review/index.html) (open locally after checkout)
 
-**Review requested** — Should both OrgAIcat validation tables be excluded from benchmarking? Both workbooks were copied correctly. Some measurements or experimental identities could not be confirmed against the publications. The proposed exclusions cover 148 rows in total. No data have been deleted.
+The benchmark scope excludes the two OrgAIcat validation tables. All 148 OrgAIcat rows remain in the release. The other 93 tables cover 131 task assignments, including both FlowER tables for manual repair.
 
-## Proposed removals
+The [evaluation plan](review/yield-benchmarks.md) has 128 benchmark entries after combining the four Minot yield assignments into one conversion benchmark. In the standard two-sided reaction SMILES track, 55 entries use a released reaction string and 5 assemble one from supplied structures. The other [68 entries use task-specific inputs](review/task-specific-inputs.md), including molecular ingredients, protein sequences, spectra, and incomplete reaction equations.
+
+## Excluded from benchmarking
+
+Both OrgAIcat workbooks match their SynRXN tables. Some measurements or experimental identities could not be confirmed against the publications.
 
 | Table | Workbook | Scope | Evidence |
 |---|---|---:|---|
@@ -15,16 +19,43 @@
 
 For Virtual Chemist, review workbook rows 5, 9, 12, 13, 17, 31, 35, 36, 38, 39 and 40. In row 31, two different catalyst structures are associated with the same 67% enantiomeric excess. In row 35, a reported value above 99% was stored as exactly 99%. See the [published comparison supplement](https://static-content.springer.com/esm/art%3A10.1038%2Fs41929-020-0468-3/MediaObjects/41929_2020_468_MOESM1_ESM.pdf).
 
-## Two source checks remain incomplete
+## Two tables retained with open source checks
+
+On 15 December 2026, the decision was to keep tables 87 and 89 in the release. Their source reviews remain incomplete, and benchmark eligibility is still open.
 
 - **87 · RGD1** — All 353,984 rows match the historical benchmark. The corrected deposit uses the opposite reaction direction for 86,646 barrier values. The review also found 188 rows without a matching channel and 244 with ambiguous channel IDs.
 - **89 · Complex** — The review found 88 discrepancies among 1,748 reaction balancing records. Some links to the original reactions and the validity of the completed equations remain unresolved.
 
+## BRENDA atom mapping
+
+**Table 1 · Keep for reference agreement and valid mapping coverage.** The 3,138 reactions come from BRENDA records marked as IUBMB reactions. SynKit expands partial atom correspondences into complete maps. The distinction that matters for evaluation is where those partial correspondences come from.
+
+### How the reference maps were built
+
+1. **Recover the reaction.** The [BRENDA query](https://github.com/TieuLongPhan/SynRXN/blob/a7c629a7f48d636a0193c028bb9e8a6943e9de80/script/build_brenda_balanced.py#L171-L211) retrieves substrate and product identities, structures as InChI, and literature links. The builder requires one resolved structure per participant and checks element counts, including hydrogen, and total formal charge. It constructs the unmapped reaction SMILES in `rxn`.
+2. **Resolve the atom pairs.** SynKit [can use matching map numbers on both sides](https://github.com/TieuLongPhan/SynKit/blob/cffede867914c89915e24fd86bacd608f4b651d0/synkit/Chem/Reaction/Mapper/chem/smiles.py#L106-L131) as constraints when supplied. In this build, all 3,138 inputs have zero map numbers. The [builder passes `rxn` directly to SynKit](https://github.com/TieuLongPhan/SynRXN/blob/a7c629a7f48d636a0193c028bb9e8a6943e9de80/script/build_brenda_balanced.py#L413-L446). The mapper [refines candidate groups of atoms](https://github.com/TieuLongPhan/SynKit/blob/cffede867914c89915e24fd86bacd608f4b651d0/synkit/Chem/Reaction/Mapper/slap/sequential.py#L297-L336) and [resolves ambiguous matches](https://github.com/TieuLongPhan/SynKit/blob/cffede867914c89915e24fd86bacd608f4b651d0/synkit/Chem/Reaction/Mapper/slap/sequential.py#L180-L222). The partial matches arise during this search. The archived source contains no BRENDA-supplied atom pairs.
+3. **Select the reference.** Each explicit atom must have one positive map number, unique on its side and present on the other side. Implicit hydrogens receive no separate labels. Of the valid candidates SynKit returned, the builder stores one with the lowest chemical distance in `ground_truth`. It merges duplicate mapped reactions and combines their source IDs and PubMed links.
+
+For example, BRENDA `I/3429` appears as `r_id=565`. Nitrogen and oxygen each have only one possible partner by element. The two carbons still need to be paired.
+
+| Field | Released value |
+|---|---|
+| Input · `rxn` | `NCCO>>CC=O.N` |
+| Reference · `ground_truth` | `[NH2:1][CH2:2][CH2:3][OH:4]>>[CH3:2][CH:3]=[O:4].[NH3:1]` |
+
+The reference pairs the carbon next to oxygen with the product carbonyl carbon (map 3). The other carbon becomes the methyl carbon (map 2). The map numbers are local labels. Renumbering both sides consistently gives the same answer.
+
+### What the review verified
+
+On 15 December 2026, the review reconstructed all **3,177 contributing source IDs** from the 21 August BRENDA capture. All matched the released inputs. Of the 3,138 distinct reactions, 39 combine two source IDs. All PubMed ID sets matched after aggregation. Every reference passed the one-to-one and element checks. Removing map labels and normalizing hydrogens reproduced both reaction sides for every row. The [archived SynRXN file](../Data/metadata/sources/aam/brenda.json) and the 1.5.0 table have the same SHA-256 digest.
+
+**Proposed scoring.** Give each mapper only `rxn`. Report the share of all 3,138 reactions with a valid complete map and the share of valid predictions that agree with the reference. Compare atom correspondences allowing for symmetry and consistent renumbering. Report failures separately. The table contains only reactions that passed SynKit's mapping checks, so coverage applies to this selected set. Reproducing the SynKit reference is a consistency check. Independent chemical accuracy would require separate evidence for the atom pairs. The review found no published baseline score for this exact table.
+
 ## Decisions by original review group
 
-The review recorded 47 tables with no discrepancies, resolved 23 and accepted 19 with notes. These 89 decisions cover source fidelity for the reviewed versions. Benchmark eligibility and model scores require separate evaluation. Two FlowER tables were outside the review scope.
+The review recorded 47 tables with no discrepancies, resolved 23 and accepted 19 with notes. These 89 decisions cover source fidelity for the reviewed versions. Benchmark eligibility and model scores require separate evaluation. The original repair review omitted both FlowER tables. Both are retained for manual repair.
 
-| Group | No discrepancy recorded | Resolved | Accepted with notes | Removal proposed | Incomplete | Excluded | Total |
+| Group | No discrepancy recorded | Resolved | Accepted with notes | Excluded from benchmarking | Retained, review incomplete | Retained for manual repair | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
 | B | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
@@ -41,11 +72,11 @@ Table numbers belong to the 95-table inventory. Case numbers belong to the separ
 
 | Table | Group | Case | Dataset | Rows | Tasks | Decision |
 |---:|:---:|---:|---|---:|---|---|
-| 1 | B | — | [BRENDA balanced atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/brenda/data.csv.gz) | 3,138 | atom mapping | No discrepancy recorded |
+| 1 | B | — | [BRENDA balanced atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/brenda/data.csv.gz) | 3,138 | atom mapping | No discrepancy recorded · [Mapping provenance and scoring](#brenda-atom-mapping) |
 | 2 | B | — | [EHreact atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/ehreact/data.csv.gz) | 939 | atom mapping | No discrepancy recorded |
 | 3 | B | — | [EnzymeMap atom mapping](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/enzyme_map/data.csv.gz) | 47,974 | atom mapping | No discrepancy recorded |
-| 4 | C | 1 | [FlowER composite atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/flower_c/data.csv.gz) | 38,745 | atom mapping | Excluded |
-| 5 | C | 2 | [FlowER elementary atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/flower_e/data.csv.gz) | 179,345 | atom mapping | Excluded |
+| 4 | C | 1 | [FlowER composite atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/flower_c/data.csv.gz) | 38,745 | atom mapping | Retained for manual repair |
+| 5 | C | 2 | [FlowER elementary atom mappings](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/flower_e/data.csv.gz) | 179,345 | atom mapping | Retained for manual repair |
 | 6 | A | — | [EHreact reaction activity](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/classification/ehreact_activity/data.csv.gz) | 1,943 | enzyme activity | No discrepancy recorded |
 | 7 | A | — | [ORDerly condition-prediction benchmark](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables-zstd/orderly_condition-01.csv.zst) | 691,105 | condition recovery | No discrepancy recorded |
 | 8 | A | — | [OpenExp experimental procedure benchmark](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables-zstd/openexp.csv.zst) | 274,439 | procedure generation | No discrepancy recorded |
@@ -106,8 +137,8 @@ Table numbers belong to the 95-table inventory. Case numbers belong to the separ
 | 63 | D | — | [OrgAIcat in-house acetone validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_in_house_acetone/data.parquet) | 24 | enantioselectivity | No discrepancy recorded |
 | 64 | D | — | [OrgAIcat in-house hydroxyacetone validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_in_house_hydroxyacetone/data.parquet) | 17 | enantioselectivity | No discrepancy recorded |
 | 65 | D | — | [OrgAIcat literature aldol validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_new_literature_aldol/data.parquet) | 81 | enantioselectivity | No discrepancy recorded |
-| 66 | E | 24 | [OrgAIcat literature Michael validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_new_literature_michael/data.parquet) | 109 | enantioselectivity | **Removal proposed** |
-| 67 | F | — | [OrgAIcat Virtual Chemist validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_virtual_chemist/data.parquet) | 39 | enantioselectivity | **Removal proposed** |
+| 66 | E | 24 | [OrgAIcat literature Michael validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_new_literature_michael/data.parquet) | 109 | enantioselectivity | **Excluded from benchmarking** |
+| 67 | F | — | [OrgAIcat Virtual Chemist validation](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/expansion/C16/validation_virtual_chemist/data.parquet) | 39 | enantioselectivity | **Excluded from benchmarking** |
 | 68 | E | 25 | [E. coli atom mapping](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/aam/ecoli/data.csv.gz) | 273 | atom mapping | Accepted with notes |
 | 69 | E | 26 | [Golden atom-mapping set](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/copyleft/canonical/aam/golden/data.csv.gz) | 1,758 | atom mapping | Accepted with notes |
 | 70 | E | 27 | [Recon3D atom mapping](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/noncommercial/canonical/aam/recon3d/data.csv.gz) | 382 | atom mapping | Accepted with notes |
@@ -127,9 +158,9 @@ Table numbers belong to the 95-table inventory. Case numbers belong to the separ
 | 84 | E | 36 | [Phosphatase assay responses](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/noncommercial_educational/canonical/property/phosphatase/data.csv.gz) | 33,354 | yield conversion | Resolved |
 | 85 | E | 37 | [RAD-6 reaction enthalpies](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/property/rad6re/data.csv.gz) | 31,923 | reaction energetics | Resolved |
 | 86 | A | — | [RDB7 activation energies](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/property/rdb7/data.csv.gz) | 23,852 | activation barrier | No discrepancy recorded |
-| 87 | E | — | [RGD1 activation energies](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/property/rgd1/data.csv.gz) | 353,984 | activation barrier | Incomplete |
+| 87 | E | — | [RGD1 activation energies](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/property/rgd1/data.csv.gz) | 353,984 | activation barrier | Retained, review incomplete |
 | 88 | A | — | [SN2 activation energies](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/property/sn2/data.csv.gz) | 2,361 | activation barrier | No discrepancy recorded |
-| 89 | E | — | [Complex reaction rebalancing](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/lgpl/canonical/rbl/complex/data.csv.gz) | 1,748 | reaction balancing | Incomplete |
+| 89 | E | — | [Complex reaction rebalancing](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/lgpl/canonical/rbl/complex/data.csv.gz) | 1,748 | reaction balancing | Retained, review incomplete |
 | 90 | E | 38 | [Missing both sides rebalancing](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/rbl/mbs/data.csv.gz) | 491 | reaction balancing | Resolved |
 | 91 | E | 39 | [Missing non-carbon rebalancing](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/rbl/mnc/data.csv.gz) | 33,147 | reaction balancing | Resolved |
 | 92 | E | 40 | [Missing one side rebalancing](https://github.com/TieuLongPhan/SynRXN/blob/f10d1785332d038941b3f95e4dbf87e5e97543ec/Data/releases/1.5.0/tables/main/canonical/rbl/mos/data.csv.gz) | 12,781 | reaction balancing | Resolved |

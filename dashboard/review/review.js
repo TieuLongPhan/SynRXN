@@ -2,7 +2,8 @@
 const rows = window.SOURCE_REVIEW.tables;
 const labels = {
   clean:'No discrepancy', resolved:'Resolved', documented_limitation:'Green with notes',
-  flagged_for_removal:'Removal proposed', incomplete:'Incomplete', excluded:'Excluded'
+  flagged_for_removal:'Excluded from benchmarking', incomplete:'Retained · source review incomplete',
+  excluded:'Retained · manual repair'
 };
 const groups = {A:'Verified', B:'Generated labels', C:'FlowER', D:'Follow-up checks',
   E:'Row differences', F:'Source history', G:'Partial comparison'};

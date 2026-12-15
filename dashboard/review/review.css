@@ -4,7 +4,8 @@ body { margin:0; font:16px/1.55 system-ui,sans-serif; color:var(--ink); backgrou
 .wrap { max-width:1190px; padding:0 32px; margin:auto }
 header { background:#102d3a; color:#fff; padding:22px 0 32px }
 .mast,.bar { display:flex; align-items:center; justify-content:space-between; gap:12px }
-.mast { border-bottom:1px solid #385460; padding-bottom:18px }
+.mast { border-bottom:1px solid #385460; padding-bottom:18px; flex-wrap:wrap }
+.mast strong { margin-right:auto }
 .mast strong { font-size:22px; letter-spacing:-.04em }
 .mast span,.mast a,.kicker { color:#9ee1d5; font-size:14px; letter-spacing:.025em }
 .kicker { margin:30px 0 5px; font-weight:700; font-size:12px; letter-spacing:.12em }

@@ -2,13 +2,32 @@
 
 Start with the [decision register](../source-review-1.5.0.md). After checking out this branch, open [index.html](index.html) in a browser. It works offline without a server or a generated inventory. This is a read-only snapshot dated 14 December 2026. The separate manual workbench in `dashboard/dist` keeps its own browser state.
 
-Select **Removal proposed** to see the two OrgAIcat tables. Open a table for the decision, current scope, task rationale, author methods and metrics, initial findings and file fingerprints. A fingerprint is a SHA-256 digest that identifies the exact file bytes. Table numbers and the 43-case review numbers are separate.
+Select **Excluded from benchmarking** to see the two OrgAIcat tables. Open a table for the decision, current scope, task rationale, author methods and metrics, initial findings and file fingerprints. A fingerprint is a SHA-256 digest that identifies the exact file bytes. Table numbers and the 43-case review numbers are separate.
 
 ## Review questions
 
-- Should tables 66 and 67 be excluded from benchmarking? The recommendation covers all 148 rows. None have been deleted.
-- What evidence would resolve tables 87 and 89? Both remain incomplete.
+- Tables 66 and 67 are excluded from benchmarking. All 148 rows remain in the release.
+- The other 93 tables cover 131 task assignments. Both FlowER tables (4 and 5) remain in scope for manual repair.
+- Tables 87 and 89 will stay in the release. Both source reviews remain incomplete, and benchmark eligibility is still open.
 - Do the assigned tasks and reference answers support the intended evaluation? Review the 19 accepted limitations before proposing a score. Catalog metrics are the release options. The source review did not run models or approve an evaluation protocol.
+
+The [yield and conversion baselines](yield-benchmarks.md) cover seven source assignments across four benchmarks, including the combined Minot conversion benchmark.
+
+The [review of 68 task-specific input entries](task-specific-inputs.md) records which entries to keep, hold before scoring, or use as supporting data or controls.
+
+## Explore the 2.0.0 proposal
+
+The [baseline plan](tasks.html#view=baselines) groups all 115 entries by 35 task types in 11 scientific families. Eight types have published references for every entry, 15 have partial coverage and [12 have no matching reference](tasks.html#view=baselines&coverage=none). A source method may have used a different test set or endpoint. Select a protocol for the dataset-specific methods, controls, metrics and review status.
+
+The [table commands](tasks.html#view=baselines&localChoice=command) cover ten entries. Run `python3 -B dashboard/review/plan_controls.py --check` to validate the local inputs without scoring. To run a particular statistical control, use `python3 -B dashboard/review/plan_controls.py --table 16` with the appropriate table number. The yield controls use the four locally prepared datasets linked below, with 53 for the merged Minot conversion task. Other controls use the 1.5.0 release files. The script requires PyArrow and uses scikit-learn for average precision and adjusted Rand index. Generic controls in SynRXN have separate software tests and may still need dataset-specific preparation.
+
+Open [tasks.html](tasks.html) directly in a browser to compare all 115 entries across 81 tables. Search for a dataset, table number, input, output or metric. Open a row for the allowed fields, scoring rule, baseline and source evidence. Use the left and right arrow keys to step through the filtered results. The address retains the selection. **Export CSV** saves the current results.
+
+Every evaluation includes an expanded example with source identifiers and actual values. The [BH yield example](tasks.html#task=13-yield_conversion) shows the components of a JNJ experiment and its recorded response. The [Minot conversion](tasks.html#task=53-yield_conversion) and [regioisomer](tasks.html#task=57-regioselectivity) examples illustrate separate targets for the same substrate. Ranking examples compare two settings. Experiment selection examples show the feedback available after a choice. The four FCC support entries carry diagnostic metrics only. See the [metric register](benchmark-metrics.md) and [scope workbook](SynRXN-2.0.0-scope.xlsx) for the full proposal.
+
+The page embeds the task data and runs offline. Links to the detailed 1.5.0 evidence use the adjacent source review. After changing the workbook or the input and target descriptions in `build_tasks.py`, run `python3 -B dashboard/review/build_tasks.py` from the repository root with openpyxl installed. Add `--check` to verify the embedded data without rewriting the page.
+
+To re-extract the examples with `task_examples.py`, add `--refresh-examples`. This requires PyArrow, RDKit, h5py, the 1.5.0 release files and the local `archive/datasets/raw/coverage/physics/Transition1x.h5` asset for table 34. Use both flags together to compare the displayed examples with those files. Ordinary workbook refreshes preserve the embedded examples.
 
 ## Check the release
 
