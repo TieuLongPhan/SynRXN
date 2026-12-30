@@ -1,5 +1,31 @@
 # SynRXN review dashboard
 
+## Review the December 29 benchmark results
+
+Start with **[S4 findings](s4/findings.md)** for the conclusions. To use the interactive pages, check out the repository and open the HTML files in a browser. They work offline. Keep the folders together so the pages can load their data and open the matching evaluation in another view.
+
+| Open locally | What to check |
+| --- | --- |
+| [Task decisions](task-decisions.html) | Why each of 125 candidates on 91 tables was kept or removed. The benchmark uses **93 Keep and 32 Remove**. The editable review counter starts with 37 prefilled choices and tracks your own changes in this browser. |
+| [S3 baseline results](s3/index.html) | Compare each proposed method with a simple control and an alternative on the same test examples. The 93 retained evaluations cover 62 tables and produce 114 scores because some tasks have multiple outputs. |
+| [S4 follow-up studies](s4/index.html) | Check whether the conclusion changes with a different comparison model, scoring rule or set of training reactions. Select **Added 30** for the four new studies. |
+
+Use the [93 evaluations](s4/expanded/evaluations.csv) to count tasks. Use the [114 comparisons](s4/expanded/comparisons.csv) for individual scores and the [S3 export](s3/all-results.csv) for repeat scores. Only **71 Compared** evaluations enter the main comparison. Six have limited evidence and 16 are marked **Check first**. The S4 studies are exploratory. HiTEA still needs independent human review of which experiments are physically comparable.
+
+For an example, find table 91 in S3. A simple edit learned from training performs better than SynRBL under exact matching. In S4, choose **Added 30** then **Balancing**. Giving credit for equivalent ways to write hydrogen halides shrinks that lead from 51.42 to 2.14 percentage points. S3 keeps the original scoring rule.
+
+### Check the shared results
+
+Run this from the repository root with Python 3.12. It uses only the standard library and the files in this checkout.
+
+```sh
+python3 -B dashboard/verify_results.py
+```
+
+The check reads the release files for the 62 tables, verifies saved summaries, runs the S3 and S4 tests and compares all 114 scores across both exports. A successful run ends with `PASS · 93 evaluations and 114 scores agree across S3 and S4`. It does not retrain models. For training environments, private input requirements and individual prediction checks, see the [S3 guide](s3/README.md) and [S4 guide](s4/README.md). Private repairs, predictions and model weights stay outside this review package.
+
+## Earlier task plan and source review
+
 Open the [2.0.0 benchmark explorer](review/tasks.html) to review the inputs, outputs and scoring plan for 115 candidate evaluations. It works offline and leaves the 1.5.0 manual review state unchanged.
 
 A static dashboard for manually reviewing the 95 primary source tables in the

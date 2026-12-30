@@ -1,0 +1,7 @@
+# Saved results authenticate source and snapshot bytes across platforms.
+s3/** text=auto eol=lf
+s4/** text=auto eol=lf
+s4/*.pdf binary !eol
+# These two training files include a final blank line in their recorded hashes.
+s4/fast.py whitespace=blank-at-eol,space-before-tab,-blank-at-eof
+s4/kernels.cpp whitespace=blank-at-eol,space-before-tab,-blank-at-eof

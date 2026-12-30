@@ -1,0 +1,1117 @@
+{
+  "methods": [
+    "SynRBL",
+    "Unchanged input",
+    "Training edit"
+  ],
+  "draws": 2000,
+  "rules": [
+    "exact",
+    "halide",
+    "conservation"
+  ],
+  "tables": [
+    {
+      "id": "90-reaction_balancing",
+      "number": 90,
+      "dataset": "Missing both sides rebalancing",
+      "test": 103,
+      "source_rows": 103,
+      "records": 491,
+      "changed_ids": [],
+      "changes": [],
+      "test_sha256": "8984a07601c58fe6ac975ed38ac9bd1f0eb5e40b9fccbc7c8a9687c6f6dac287",
+      "first": {
+        "exact": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "halide": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "conservation": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "evidence": {
+          "90.jsonl": "171e2e353a1b601b510c4987c20dffb2efe1dc6dd146d2958b6c171cbf78e6a8",
+          "90-scores.csv": "efaf1232b7f1b9b28ebdf0f67f102d87310edeeceeedb76ad81fd2dc1507e28f"
+        }
+      },
+      "repeat": {
+        "exact": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "halide": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "conservation": {
+          "scores": [
+            100.0,
+            0.0,
+            99.02912621359224
+          ],
+          "counts": [
+            103,
+            0,
+            102
+          ],
+          "gain": 0.9708737864077648,
+          "interval": [
+            0.0,
+            2.9126213592232943
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "evidence": {
+          "90.jsonl": "171e2e353a1b601b510c4987c20dffb2efe1dc6dd146d2958b6c171cbf78e6a8",
+          "90-scores.csv": "efaf1232b7f1b9b28ebdf0f67f102d87310edeeceeedb76ad81fd2dc1507e28f"
+        }
+      }
+    },
+    {
+      "id": "91-reaction_balancing",
+      "number": 91,
+      "dataset": "Missing non-carbon rebalancing",
+      "test": 6531,
+      "source_rows": 6533,
+      "records": 33147,
+      "changed_ids": [],
+      "changes": [],
+      "test_sha256": "fa9d5e7ef8ad565d97c860699576392f4ebd4c95028cf0e6327dc73435511ea8",
+      "first": {
+        "exact": {
+          "scores": [
+            48.507119889756545,
+            0.0,
+            99.92344204562855
+          ],
+          "counts": [
+            3168,
+            0,
+            6526
+          ],
+          "gain": -51.416322155872,
+          "interval": [
+            -52.625937834941055,
+            -50.16038891440821
+          ],
+          "control_gain": 48.507119889756545,
+          "control_interval": [
+            47.29750421068749,
+            49.79329352319706
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "Training edit",
+          "ranking_changed": false,
+          "model_only": 3,
+          "edit_only": 3361
+        },
+        "halide": {
+          "scores": [
+            97.77981932322768,
+            0.0,
+            99.92344204562855
+          ],
+          "counts": [
+            6386,
+            0,
+            6526
+          ],
+          "gain": -2.1436227224008633,
+          "interval": [
+            -2.4957893125095723,
+            -1.8067677231664305
+          ],
+          "control_gain": 97.77981932322768,
+          "control_interval": [
+            97.42765273311898,
+            98.1166743224621
+          ],
+          "extra_hits": [
+            3218,
+            0,
+            0
+          ],
+          "shift": [
+            49.27269943347114,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              48.00183739090492,
+              50.4670035216659
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 49.27269943347114,
+          "gap_shift_interval": [
+            48.00183739090492,
+            50.4670035216659
+          ],
+          "leader": "Training edit",
+          "ranking_changed": false,
+          "model_only": 3,
+          "edit_only": 143
+        },
+        "conservation": {
+          "scores": [
+            100.0,
+            0.0,
+            99.98468840912571
+          ],
+          "counts": [
+            6531,
+            0,
+            6530
+          ],
+          "gain": 0.01531159087429046,
+          "interval": [
+            0.0,
+            0.04593477262287138
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            3363,
+            0,
+            4
+          ],
+          "shift": [
+            51.492880110243455,
+            0.0,
+            0.06124636349716184
+          ],
+          "shift_intervals": [
+            [
+              50.20670647680294,
+              52.70249578931251
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.01531159087429046,
+              0.12249272699433789
+            ]
+          ],
+          "gap_shift": 51.43163374674629,
+          "gap_shift_interval": [
+            50.160771704180064,
+            52.6416322155872
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": true,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "evidence": {
+          "91.jsonl": "9748ef37aeedc25f138a598ab90160c18bc7ee2527ac48d0014a41f7994125fe",
+          "91-scores.csv": "6e3e6aec11a1dcc520ba1c2a81f3e440d77b1beb750f04dd62c97e83bc5b6574"
+        }
+      },
+      "repeat": {
+        "exact": {
+          "scores": [
+            48.507119889756545,
+            0.0,
+            99.92344204562855
+          ],
+          "counts": [
+            3168,
+            0,
+            6526
+          ],
+          "gain": -51.416322155872,
+          "interval": [
+            -52.625937834941055,
+            -50.16038891440821
+          ],
+          "control_gain": 48.507119889756545,
+          "control_interval": [
+            47.29750421068749,
+            49.79329352319706
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "Training edit",
+          "ranking_changed": false,
+          "model_only": 3,
+          "edit_only": 3361
+        },
+        "halide": {
+          "scores": [
+            97.77981932322768,
+            0.0,
+            99.92344204562855
+          ],
+          "counts": [
+            6386,
+            0,
+            6526
+          ],
+          "gain": -2.1436227224008633,
+          "interval": [
+            -2.4957893125095723,
+            -1.8067677231664305
+          ],
+          "control_gain": 97.77981932322768,
+          "control_interval": [
+            97.42765273311898,
+            98.1166743224621
+          ],
+          "extra_hits": [
+            3218,
+            0,
+            0
+          ],
+          "shift": [
+            49.27269943347114,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              48.00183739090492,
+              50.4670035216659
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 49.27269943347114,
+          "gap_shift_interval": [
+            48.00183739090492,
+            50.4670035216659
+          ],
+          "leader": "Training edit",
+          "ranking_changed": false,
+          "model_only": 3,
+          "edit_only": 143
+        },
+        "conservation": {
+          "scores": [
+            100.0,
+            0.0,
+            99.98468840912571
+          ],
+          "counts": [
+            6531,
+            0,
+            6530
+          ],
+          "gain": 0.01531159087429046,
+          "interval": [
+            0.0,
+            0.04593477262287138
+          ],
+          "control_gain": 100.0,
+          "control_interval": [
+            100.0,
+            100.0
+          ],
+          "extra_hits": [
+            3363,
+            0,
+            4
+          ],
+          "shift": [
+            51.492880110243455,
+            0.0,
+            0.06124636349716184
+          ],
+          "shift_intervals": [
+            [
+              50.20670647680294,
+              52.70249578931251
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.01531159087429046,
+              0.12249272699433789
+            ]
+          ],
+          "gap_shift": 51.43163374674629,
+          "gap_shift_interval": [
+            50.160771704180064,
+            52.6416322155872
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": true,
+          "model_only": 1,
+          "edit_only": 0
+        },
+        "evidence": {
+          "91.jsonl": "9748ef37aeedc25f138a598ab90160c18bc7ee2527ac48d0014a41f7994125fe",
+          "91-scores.csv": "6e3e6aec11a1dcc520ba1c2a81f3e440d77b1beb750f04dd62c97e83bc5b6574"
+        }
+      }
+    },
+    {
+      "id": "92-reaction_balancing",
+      "number": 92,
+      "dataset": "Missing one side rebalancing",
+      "test": 2485,
+      "source_rows": 2485,
+      "records": 12781,
+      "changed_ids": [
+        "mos_441",
+        "mos_6451"
+      ],
+      "changes": [
+        {
+          "source_id": "mos_441",
+          "first": [
+            1,
+            1,
+            1
+          ],
+          "repeat": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "source_id": "mos_6451",
+          "first": [
+            0,
+            0,
+            0
+          ],
+          "repeat": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "test_sha256": "a1f733c78c7e1aaa5eabfbf7f3d280dc6453e27ce2d3eae23c3b2dd944e1bb83",
+      "first": {
+        "exact": {
+          "scores": [
+            93.2394366197183,
+            0.0,
+            89.69818913480886
+          ],
+          "counts": [
+            2317,
+            0,
+            2229
+          ],
+          "gain": 3.541247484909448,
+          "interval": [
+            2.6961770623742467,
+            4.386317907444663
+          ],
+          "control_gain": 93.2394366197183,
+          "control_interval": [
+            92.23340040241449,
+            94.24547283702213
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 100,
+          "edit_only": 12
+        },
+        "halide": {
+          "scores": [
+            99.51710261569417,
+            0.0,
+            89.69818913480886
+          ],
+          "counts": [
+            2473,
+            0,
+            2229
+          ],
+          "gain": 9.818913480885314,
+          "interval": [
+            8.57142857142857,
+            11.106639839034202
+          ],
+          "control_gain": 99.51710261569417,
+          "control_interval": [
+            99.2354124748491,
+            99.75855130784709
+          ],
+          "extra_hits": [
+            156,
+            0,
+            0
+          ],
+          "shift": [
+            6.277665995975866,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              5.352112676056336,
+              7.243460764587525
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 6.277665995975866,
+          "gap_shift_interval": [
+            5.352112676056336,
+            7.243460764587525
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 256,
+          "edit_only": 12
+        },
+        "conservation": {
+          "scores": [
+            99.87927565392354,
+            0.0,
+            99.55734406438631
+          ],
+          "counts": [
+            2482,
+            0,
+            2474
+          ],
+          "gain": 0.321931589537229,
+          "interval": [
+            0.04024144869215718,
+            0.6438631790744438
+          ],
+          "control_gain": 99.87927565392354,
+          "control_interval": [
+            99.71830985915493,
+            100.0
+          ],
+          "extra_hits": [
+            165,
+            0,
+            245
+          ],
+          "shift": [
+            6.639839034205238,
+            0.0,
+            9.859154929577457
+          ],
+          "shift_intervals": [
+            [
+              5.674044265593565,
+              7.645875251509054
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              8.65191146881287,
+              11.106639839034202
+            ]
+          ],
+          "gap_shift": -3.219315895372219,
+          "gap_shift_interval": [
+            -3.9839034205231485,
+            -2.454728370221318
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 11,
+          "edit_only": 3
+        },
+        "evidence": {
+          "92.jsonl": "3c110fe1e9c3519b5e1763e31e645b9af02398cd7ad0d085468954d940fcc7f5",
+          "92-scores.csv": "e5642c0894eb56c5d67c6b0b85da8816a2d0efdce284aa1c5f8aa968dadd687e"
+        }
+      },
+      "repeat": {
+        "exact": {
+          "scores": [
+            93.2394366197183,
+            0.0,
+            89.69818913480886
+          ],
+          "counts": [
+            2317,
+            0,
+            2229
+          ],
+          "gain": 3.541247484909448,
+          "interval": [
+            2.6961770623742467,
+            4.3460764587525205
+          ],
+          "control_gain": 93.2394366197183,
+          "control_interval": [
+            92.19315895372233,
+            94.24547283702213
+          ],
+          "extra_hits": [
+            0,
+            0,
+            0
+          ],
+          "shift": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 0.0,
+          "gap_shift_interval": [
+            0.0,
+            0.0
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 100,
+          "edit_only": 12
+        },
+        "halide": {
+          "scores": [
+            99.51710261569417,
+            0.0,
+            89.69818913480886
+          ],
+          "counts": [
+            2473,
+            0,
+            2229
+          ],
+          "gain": 9.818913480885314,
+          "interval": [
+            8.57142857142857,
+            11.067404426559357
+          ],
+          "control_gain": 99.51710261569417,
+          "control_interval": [
+            99.19517102615694,
+            99.75855130784709
+          ],
+          "extra_hits": [
+            156,
+            0,
+            0
+          ],
+          "shift": [
+            6.277665995975866,
+            0.0,
+            0.0
+          ],
+          "shift_intervals": [
+            [
+              5.352112676056336,
+              7.243460764587525
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "gap_shift": 6.277665995975866,
+          "gap_shift_interval": [
+            5.352112676056336,
+            7.243460764587525
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 256,
+          "edit_only": 12
+        },
+        "conservation": {
+          "scores": [
+            99.9195171026157,
+            0.0,
+            99.55734406438631
+          ],
+          "counts": [
+            2483,
+            0,
+            2474
+          ],
+          "gain": 0.3621730382293862,
+          "interval": [
+            0.08048289738431436,
+            0.6438631790744438
+          ],
+          "control_gain": 99.9195171026157,
+          "control_interval": [
+            99.79879275653923,
+            100.0
+          ],
+          "extra_hits": [
+            166,
+            0,
+            245
+          ],
+          "shift": [
+            6.680080482897395,
+            0.0,
+            9.859154929577457
+          ],
+          "shift_intervals": [
+            [
+              5.714285714285708,
+              7.686116700201211
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              8.65191146881287,
+              11.106639839034202
+            ]
+          ],
+          "gap_shift": -3.179074446680062,
+          "gap_shift_interval": [
+            -3.9436619718309913,
+            -2.4144869215291607
+          ],
+          "leader": "SynRBL",
+          "ranking_changed": false,
+          "model_only": 11,
+          "edit_only": 2
+        },
+        "evidence": {
+          "92.jsonl": "3e1023a38a0879cc4e8eb8c00359ab453334fe1d0fd97e6d298cf862348fcdd6",
+          "92-scores.csv": "066edaae9737bb054e0b642e9fce6b10a789b10c2d919ab170a1e994dea24b93"
+        }
+      }
+    }
+  ],
+  "exploratory": true,
+  "versions": {
+    "numpy": "2.3.5",
+    "rdkit": "2026.03.6"
+  },
+  "script_sha256": "f5d15ae0109f5ebdd94ef71b0f3502a1faeac549f16125aab42e62b11d461309",
+  "notes": [
+    "Scores are percentages. Gains are SynRBL minus the training edit in percentage points.",
+    "Exact scores use the original S3 reference matches. Missing predictions score zero.",
+    "The hydrogen halide diagnostic additionally credits a neutral HF, HCl, HBr or HI against its corresponding separate ions on the same side. Every other molecule and count must match.",
+    "Conservation counts agreement of element totals and net charge between the predicted sides. It does not require the proposed molecules to match a reference.",
+    "Intervals are descriptive 95% bootstrap intervals. Each draw resamples the same unique incomplete equations for both runs, all three methods and all three rules. The runs share inputs and are never pooled. The diagnostic was chosen after inspecting S3 errors."
+  ]
+}

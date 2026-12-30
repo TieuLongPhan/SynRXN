@@ -1,0 +1,14 @@
+# Python 3.12.16, macOS arm64. Direct dependencies and the Chemprop runtime.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==26.0.1
+rdkit==2026.9.3
+scikit-learn==1.10.0
+torch==2.10.0
+networkx==3.7
+chemprop==2.3.1
+lightning==2.6.6
+cuik-molmaker-pin==2026.9.2
+torchmetrics==1.9.0
+setuptools==80.9.0
