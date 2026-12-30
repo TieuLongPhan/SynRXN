@@ -12,6 +12,7 @@ CHECKS = (
     ("s3/extension/overlap.py",),
     ("s3/extend.py",),
     ("s3/test_extension.py",),
+    ("s3/test_repairs.py",),
     ("s4/check_snapshot.py",),
     ("s4/test_expanded.py",),
     ("s4/paper.py",),

@@ -23,12 +23,27 @@ def main():
     parser.add_argument("--seeds", action="store_true", help="Repeat stochastic fits with seeds 17, 29 and 43")
     parser.add_argument("--openexp",type=Path,help="Original pinned OpenExp archive for the additional source audit")
     parser.add_argument("--repair-root", type=Path, help="Pinned repair directories for 94 and 95")
+    parser.add_argument("--prepared", type=Path, help="Inputs rebuilt by prepare_repairs.py for tables 14, 94 and 95")
+    parser.add_argument("--only-repaired", action="store_true",
+                        help="Train and score just the seven evaluations that use --prepared")
     parser.add_argument("--publication", action="store_true", help="Require and re-score all 63 evaluations")
     args = parser.parse_args()
+    if args.only_repaired and (not args.prepared or args.seeds or args.publication or args.openexp):
+        parser.error("Use --only-repaired with --prepared and without full-suite checks")
+    if args.prepared:
+        if args.hitea_fields or args.repair_root:
+            parser.error("Use --prepared on its own, or supply the two historical inputs")
+        from prepare_repairs import FIELDS, verify
+        try:
+            verify(args.prepared)
+        except (ValueError, OSError, EOFError) as exc:
+            parser.error(f"Invalid prepared inputs. Run prepare_repairs.py first. {exc}")
+        args.hitea_fields = args.prepared / FIELDS
+        args.repair_root = args.prepared
     if args.seeds and not args.hitea_fields:
-        parser.error("--seeds requires --hitea-fields")
+        parser.error("--seeds requires --prepared or --hitea-fields")
     if args.publication and not (args.hitea_fields and args.repair_root):
-        parser.error("--publication requires --repair-root and --hitea-fields")
+        parser.error("--publication requires --prepared or both --repair-root and --hitea-fields")
     if args.repair_root and not args.repair_root.is_dir():
         parser.error("Missing repair directory")
     if args.hitea_fields and not args.hitea_fields.is_file():
@@ -61,28 +76,36 @@ def main():
         if p.returncode:
             failed.append(cmd)
 
-    for name in ("bh", "cernak", "uspto"):
-        launch(REVIEW/"yield_benchmarks.py", "prepare", name, "--jobs", args.jobs, "--output-dir", "work")
-    for name in ("minot", "bh", "cernak", "uspto"):
-        launch("encode.py", name)
-        launch("responses.py", name)
-    launch("compare_yield.py", output)
-    for table in (35, 51, 52, 80, 81, 82, 83, 84, 85, 86, 88):
-        launch("physics.py", table)
-    for script in ("numeric.py", "selectivity.py", "sites.py", "screens.py", "policies.py"):
-        launch(script)
-    for table in (93, 9, 8, 7):
-        launch("retrieval.py", table)
-        launch("text_retrieval.py", table)
+    if not args.only_repaired:
+        for name in ("bh", "cernak", "uspto"):
+            launch(REVIEW/"yield_benchmarks.py", "prepare", name, "--jobs", args.jobs, "--output-dir", "work")
+        for name in ("minot", "bh", "cernak", "uspto"):
+            launch("encode.py", name)
+            launch("responses.py", name)
+        launch("compare_yield.py", output)
+        for table in (35, 51, 52, 80, 81, 82, 83, 84, 85, 86, 88):
+            launch("physics.py", table)
+        for script in ("numeric.py", "selectivity.py", "sites.py", "screens.py", "policies.py"):
+            launch(script)
+        for table in (93, 9, 8, 7):
+            launch("retrieval.py", table)
+            launch("text_retrieval.py", table)
     if args.hitea_fields:
         env["HITEA_FIELDS"] = str(args.hitea_fields.resolve())
-    launch("provisional.py", "all" if args.hitea_fields else "design")
+    launch("provisional.py", "hitea" if args.only_repaired else "all" if args.hitea_fields else "design")
     if args.repair_root:
         env["S3_REPAIR_ROOT"] = str(args.repair_root.resolve())
         launch("synthesis_source.py", 94, 95)
         launch("templates.py", "train", 94, 95, folder="directional")
         launch("templates.py", "evaluate", 94, 95, folder="directional")
         launch("center_pairs.py", folder="directional")
+    if args.only_repaired:
+        launch("publication.py", "hitea", "transformations")
+        if failed:
+            raise SystemExit(f"{len(failed)} steps failed. See {base}/attempts.jsonl and run.log")
+        from prepare_repairs import check_results
+        check_results(base / "publication")
+        return
     launch("physics.py", 83, replay=True)
     launch("responses.py", "minot", replay=True)
     if args.publication:

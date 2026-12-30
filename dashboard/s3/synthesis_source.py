@@ -8,11 +8,11 @@ import gzip
 import json
 import os
 from pathlib import Path
-import re
 import sys
 
 from rdkit import Chem, RDLogger
 from engine import WORK, require, sha, sources
+from repairs import patents, synthesis
 
 RDLogger.DisableLog("rdApp.*")
 ROOT = Path(os.getenv("S3_REPAIR_ROOT", Path(__file__).resolve().parents[2] /
@@ -20,17 +20,13 @@ ROOT = Path(os.getenv("S3_REPAIR_ROOT", Path(__file__).resolve().parents[2] /
 CASES = {94: "case-42-uspto50k-20261203", 95: "case-43-usptomit-20261203"}
 HASHES = {94:"190495b5e8d44bcc1414dc5966e4425802b22b19abcbf35304456b789a60fcd5",
           95:"9f1a3eb6f59d788fba5f09145473baaef0c0162ec9e68ec3ffbf860e2b607902",
-          "legacy":"a4804a2495f96fdb9a0fcd416644a7789e0ede1d73b052bfe0777ba9abe76a0b",
-          "snapshot":"cc7235b3ce0aec00dc8b3259ddd589c6c91eaace61e99b4c3afbd58347395cca"}
-
-
-def patent(value):
-    # Remove document kind suffix (A1, B2, etc.) but keep the complete number.
-    match = re.fullmatch(r"US0*(\d+)(?:[A-Z]\d?)?", value.strip().upper())
-    return "US"+match.group(1) if match else value.strip().upper()
+          **patents.CANDIDATES}
 
 
 def pinned(n, kind=None):
+    portable = ROOT / synthesis.filename(n)
+    if kind is None and portable.exists():
+        return synthesis.validate(n, portable)
     filename = f"lowe-{kind}-candidates.jsonl.gz" if kind else "corrected.csv.gz"
     path = ROOT/CASES[n]/filename
     require(sha(path) == HASHES[kind or n], "Unverified repair artifact "+filename)
@@ -42,24 +38,27 @@ def read(n):
         def stream(path):
             return stack.enter_context(gzip.open(path, "rt", newline=""))
         original = csv.DictReader(stream(sources(n)[0]))
-        corrected = csv.DictReader(stream(pinned(n)))
-        cross = [stream(pinned(n,k)) for k in ("legacy","snapshot")] if n==95 else []
+        corrected_path = pinned(n)
+        corrected = csv.DictReader(stream(corrected_path))
+        grouped = n == 95 and corrected_path == ROOT / synthesis.filename(n)
+        cross = []
+        if grouped:
+            cross = [stream(patents.verified())]
+        elif n == 95:
+            cross = [stream(pinned(n,k)) for k in patents.CANDIDATES]
         for i, (old, new, *matches) in enumerate(zip(original, corrected, *cross, strict=True)):
             key = old["r_id"]
             require(key == new["r_id"] and old["aam"] == new["original_aam"] and
                     old["split"] == new["split"], "Row mismatch "+key)
             if n == 94:
                 require(old["source"] == new["source"], "Patent mismatch")
-                docs = [patent(new["source"])]
+                docs = list(filter(None, [patents.patent(new["source"])]))
+            elif grouped:
+                # Only membership and cardinality enter the split calculation.
+                docs = json.loads(matches[0])
             else:
-                docs = set()
-                for line in matches:
-                    link = json.loads(line)
-                    require(i == link["rowIndex"], "Crosswalk mismatch")
-                    for view in ("jin2017","prepared"):
-                        for row in (link[view] or {}).get("strict", []):
-                            docs.add(patent(row[1]))
-            yield n, key, old["split"], new["aam"], new.get("rc"), sorted(filter(None,docs))
+                docs = patents.matches(i, matches)
+            yield n, key, old["split"], new["aam"], new.get("rc"), docs
 
 
 def raw_bonds(s):
@@ -128,7 +127,11 @@ def audit(n):
     require(not conflicts, f"Center disagreement in {len(conflicts)} rows")
     temp.replace(path(n))
     # Save only the checked source view. Each prediction direction has its own query split.
-    info = dict(counts=counts, source=HASHES[n], file_sha256=sha(path(n)))
+    portable = ROOT / synthesis.filename(n)
+    info = dict(counts=counts, source=sha(portable) if portable.exists() else HASHES[n],
+                file_sha256=sha(path(n)))
+    if n == 95 and portable.exists():
+        info["patent_groups_sha256"] = patents.GROUP_SHA
     (WORK/f"synthesis-{n}-audit.json").write_text(json.dumps(info,indent=2))
 
 

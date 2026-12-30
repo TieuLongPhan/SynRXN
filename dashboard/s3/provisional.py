@@ -6,6 +6,8 @@ import gzip
 import json
 import os
 import sys
+
+from repairs import hitea as hitea_inputs
 from pathlib import Path
 from random import Random
 
@@ -16,7 +18,7 @@ from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import Ridge
 from sklearn.feature_extraction.text import HashingVectorizer
 
-from engine import (error, fit, partition, predictions, require, save, sha, sources)
+from engine import (error, fit, partition, predictions, require, save, sources)
 from yield_benchmarks import fingerprint
 
 
@@ -107,10 +109,7 @@ def screen_groups(rows):
 
 def hitea(seed=42):
     path = Path(os.environ.get("HITEA_FIELDS", "../assays_hitea.json.gz"))
-    require(sha(path) == "717ba3b638ee3d17bac1e03bc064a7d36a908497ab8b08a4e9147e2e94599eeb",
-            "Missing verified HiTEA conditions")
-    with gzip.open(path, "rt") as f:
-        aux = json.load(f)
+    aux = hitea_inputs.validate(path)
     with gzip.open(sources(14)[0], "rt") as f:
         rows = list(csv.DictReader(f))
     require(len(rows) == len(aux) == 39546, "HiTEA size")
@@ -183,4 +182,5 @@ def hitea(seed=42):
 if __name__ == "__main__":
     if sys.argv[1:] != ["design"]:
         hitea()
-    design()
+    if sys.argv[1:] != ["hitea"]:
+        design()

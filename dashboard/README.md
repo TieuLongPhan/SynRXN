@@ -22,7 +22,7 @@ Run this from the repository root with Python 3.12. It uses only the standard li
 python3 -B dashboard/verify_results.py
 ```
 
-The check reads the release files for the 62 tables, verifies saved summaries, runs the S3 and S4 tests and compares all 114 scores across both exports. A successful run ends with `PASS · 93 evaluations and 114 scores agree across S3 and S4`. It does not retrain models. For training environments, private input requirements and individual prediction checks, see the [S3 guide](s3/README.md) and [S4 guide](s4/README.md). Private repairs, predictions and model weights stay outside this review package.
+The check reads the release files for the 62 tables, verifies saved summaries, runs the S3 and S4 tests and compares all 114 scores across both exports. A successful run ends with `PASS · 93 evaluations and 114 scores agree across S3 and S4`. It does not retrain models. To [rebuild the corrected data for seven evaluations](s3/README.md#rebuild-the-inputs-for-seven-evaluations), review training environments or check individual predictions, see the [S3 guide](s3/README.md) and [S4 guide](s4/README.md). The preparation code and split metadata are included. Downloaded originals, generated tables, predictions and trained model weights stay local.
 
 ## Earlier task plan and source review
 

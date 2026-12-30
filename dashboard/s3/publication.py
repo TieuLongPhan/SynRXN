@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import sys
 
+from repairs import hitea as hitea_inputs
+
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
@@ -394,10 +396,7 @@ def hitea():
     yield verify(mae(k,y,p,groups,"notebook or screen",["model"],["ridge"]),k)
     k = "14-condition_ranking"
     repair = Path(__import__("os").getenv("HITEA_FIELDS","../assays_hitea.json.gz"))
-    require(sha(repair)=="717ba3b638ee3d17bac1e03bc064a7d36a908497ab8b08a4e9147e2e94599eeb",
-            "Changed HiTEA repair")
-    with gzip.open(repair,"rt") as f:
-        details = json.load(f)
+    details = hitea_inputs.validate(repair)
     panel = defaultdict(lambda:defaultdict(list))
     for j, sample in enumerate(p.index):
         r = rows[sample]

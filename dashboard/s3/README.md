@@ -2,6 +2,8 @@
 
 Open [index.html](index.html) directly. The page works offline. Its two snapshots, `data.js` and `extension.js`, cover the original 63 and the additional 30 Keep evaluations. The original snapshot remains unchanged because the S4 analysis verifies its file hash.
 
+For a fresh checkout, start with [rebuilding the three corrected tables](#rebuild-the-inputs-for-seven-evaluations). You can [rerun the seven affected evaluations](#rerun-only-the-seven-affected-evaluations) separately.
+
 ## Current scope
 
 All **93 evaluations** have a comparison between three methods and an independent repeat. The original 63 were verified from their archived run files. The 30 additions ran locally after the account reached its cluster job limit. Results below include the corrected atom-mapping checks. No source tables or task-selection decisions were changed in this benchmark pass.
@@ -57,7 +59,7 @@ python3 -B dashboard/s3/extend.py --runs .cache/my-s3 --export
 python3 -B dashboard/s3/extend.py --runs .cache/my-s3
 ```
 
-During a new run, `--partial --export --watch` refreshes the dashboard when a group publishes a result. It refuses to remove completed evaluations and stops after the complete inventory passes. Refresh the open HTML file to see the new results. The default check rejects any pending entry. Scope changes or additions do not change the historical pilot. The public snapshots contain summary scores and file fingerprints. Recalculating predictions requires the data, dependencies and private repairs described below.
+During a new run, `--partial --export --watch` refreshes the dashboard when a group publishes a result. It refuses to remove completed evaluations and stops after the complete inventory passes. Refresh the open HTML file to see the new results. The default check rejects any pending entry. Scope changes or additions do not change the historical pilot. The public snapshots contain summary scores and file fingerprints. Recalculating predictions requires the data, dependencies and [rebuilt inputs](#rebuild-the-inputs-for-seven-evaluations) described below.
 
 ---
 
@@ -73,7 +75,7 @@ Five results have specific limits. Table 8 lacks patent identifiers for enforcin
 
 The other 11 green entries carry the author's **Check first** status. All have new diagnostics. They cover table 9, both table 14 tasks, table 25, both table 60 tasks, both table 94 tasks and all three table 95 tasks. Diagnostic scores stay outside the 47 comparisons. The five limited evaluations also stay separate. See [S4](../s4/index.html) for the subsequent follow-up studies.
 
-The original batch contributed 47 of the 71 main comparisons. It also contributed five limited evaluations and 11 diagnostics. The 63 evaluations describe this green selection only. A public replication package still needs a permitted way to obtain or regenerate the private repairs listed below.
+The original batch contributed 47 of the 71 main comparisons. It also contributed five limited evaluations and 11 diagnostics. The 63 evaluations describe this green selection only. The [input preparation steps](#rebuild-the-inputs-for-seven-evaluations) rebuild the corrections used for tables 14, 94 and 95.
 
 [Full result table](results.csv) has one row for each of 76 distinct scores. Filter by `stage` before counting wins. [Source records](sources.json) list file digests, source attribution, recorded terms and the seven relevant shared-record entries from the project workbook. Table 61 supplies the training data for three external evaluations. Tables 29 and 53–56 share measurements, and table 58 overlaps the training data on 9. Separate models were fit for the tasks. Counts of tasks do not measure the number of independent studies.
 
@@ -187,27 +189,55 @@ python -B dashboard/s3/run_suite.py .cache/s3-new --jobs 4
 python -B dashboard/s3/check.py --runs .cache/s3-new --complete
 ```
 
-Use a fresh directory on every run. The standard suite checks all 52 proposals and external panels, including the five limited evaluations. The launcher writes attempts, errors, predictions, validation histories and checkpoints to the work directory. It checks the 10 GB reserve before each subprocess, continues after individual model failures, and returns a failing exit code for any unsuccessful step. `cluster.sh` is a Slurm wrapper. Set `SYN_ROOT` and `PY` to the checkout and interpreter and create the logs folder before submitting a job.
+Use a fresh directory on every run. The default run attempts 56 evaluations. Its completeness check requires the 52 proposed and external evaluations, including the five limited evaluations. To require all 63, use the prepared inputs and publication check below. The launcher writes attempts, errors, predictions, validation histories and checkpoints to the work directory. It checks the 10 GB reserve before each subprocess, continues after individual model failures, and returns a failing exit code for any unsuccessful step. `cluster.sh` is a Slurm wrapper. Set `SYN_ROOT` and `PY` to the checkout and interpreter and create the logs folder before submitting a job.
 
-### Repeat the extended checks
+### Rebuild the inputs for seven evaluations
 
-The full 63 require the following additional inputs. These files are outside the repository. A clean checkout alone cannot reproduce the private repairs.
-
-- `HITEA_FIELDS` points to the reviewed table 14 condition dictionary, `assays_hitea.json.gz`. Its required digest is in `provisional.py`.
-- `REPAIRS` contains `case-42-uspto50k-20261203/corrected.csv.gz` and `case-43-usptomit-20261203/corrected.csv.gz`. The second directory also contains `lowe-legacy-candidates.jsonl.gz` and `lowe-snapshot-candidates.jsonl.gz`. Required digests are in `synthesis_source.py`.
-- `OPENEXP` points to [the original archive](https://osf.io/download/3dv4k/) for the extra source audit. The expected digest is in `coverage_audit.py`. Ordinary training reads the checked release.
+The benchmark used reviewed versions of tables 14, 94 and 95. To reconstruct them on a fresh checkout, run the following commands at the repository root with Python 3.11 or 3.12. This preparation uses only the standard library. It leaves the 1.5.0 release untouched.
 
 ```sh
-python -m pip install rdchiral==1.1.0
-python -B dashboard/s3/run_suite.py .cache/s3-first --jobs 4 --publication --seeds \
-  --hitea-fields "$HITEA_FIELDS" --repair-root "$REPAIRS" --openexp "$OPENEXP"
-python -B dashboard/s3/run_suite.py .cache/s3-second --jobs 4 \
-  --hitea-fields "$HITEA_FIELDS" --repair-root "$REPAIRS"
-python -B dashboard/s3/repeat.py .cache/s3-first --repeat .cache/s3-second
-python -B dashboard/s3/check.py --runs .cache/s3-first --paper --export
+python3 -B dashboard/s3/prepare_repairs.py .cache/s3-inputs --fetch
+python3 -B dashboard/s3/prepare_repairs.py .cache/s3-inputs --check
 ```
 
-Only the final command with `--export` updates the distributed dashboard and results CSV. `--publication` checks all 76 paired estimates and their linked results. `--paper` adds the complete repeat, coverage audit, 3D sensitivity and extra training seeds. The names refer to evidence checks. Passing does not make provisional tasks eligible for scientific claims.
+The first command downloads three original files into `.cache/sources`, verifies their SHA-256 checksums, and reads all 568,597 rows from the three release tables. It only publishes the prepared directory after all checks pass. The second command checks an existing directory offline. Both should finish with `PASS · 568,597 rows and patent groups`. A changed or incomplete file stops preparation. If a source is unavailable on the cluster, place the three files below in a directory you can read and replace `--fetch` with `--sources /path/to/originals`. The code checks the same file versions in both modes.
+
+| Table and original file | How the input is reconstructed | Evaluations |
+| --- | --- | --- |
+| 14 · [8_SEPT_APPROVED_full_dataset.csv](https://raw.githubusercontent.com/emmaking-smith/HiTEA/ccc8cce274e70429498be829dd3bc57754f62265/data/8_SEPT_APPROVED_full_dataset.csv) | Match 39,546 source reaction IDs in release order. Restore four catalyst fields and the recorded amounts. Preserve sample IDs, reaction structures and measured responses. | UV area prediction and condition ranking |
+| 94 · [gln-uspto50k.zip](https://ndownloader.figshare.com/files/45206101) | Align 50,016 records by split, row ID and patent. Restore the original mapping for 10,309 records where stereochemistry changed. | Forward prediction and retrosynthesis |
+| 95 · [jin2017-uspto.zip](https://raw.githubusercontent.com/wengong-jin/nips17-rexgen/fb7dea369b0721b88cd0133a7d66348d244f65d3/USPTO/data.zip) | Align 479,035 records by ID, split and original reaction center. Restore source atom numbers, apply 37 reviewed edits and update 25 center labels. | Forward prediction, retrosynthesis and reaction center prediction |
+
+The [correction files](repairs/) include row positions, compact edits and anonymous patent group numbers. The original datasets and generated CSV files stay in the local work directory. The checks compare decompressed contents with the original benchmark inputs, allowing the timestamp in a gzip header to change.
+
+Table 95 uses [frozen patent groups](repairs/mit_groups.jsonl.gz) to prevent training and test examples from sharing a candidate patent. Each line corresponds to one release row and lists its possible patent groups. The same number denotes the same patent throughout. The 858,612 links cover 100,645 groups. Empty and ambiguous groups are preserved. A match is evidence of possible overlap and does not establish a unique patent of origin. The [group exporter](repairs/patents.py) assigns numbers in order of first appearance after combining strict matches from the two reviewed Lowe crosswalks. Those historical match reports are needed only to regenerate the group list from scratch. The included list is sufficient to reproduce the benchmark splits.
+
+### Rerun only the seven affected evaluations
+
+Use the model environment described above with RDChiral 1.1.0 installed, a C++17 compiler and a new run directory. Use the [local dependency list](requirements-local.txt) on macOS or install [the cluster dependencies](requirements-cluster.txt) and RDChiral on Linux.
+
+```sh
+python -B dashboard/s3/run_suite.py .cache/s3-seven --jobs 4 \
+  --prepared .cache/s3-inputs --only-repaired
+```
+
+This trains and scores all seven evaluations, checks their test populations and prints the three new and archived scores for each task. It checks every saved split fingerprint available in the original report, the number of scored items and the number of evaluation groups. For HiTEA ranking the code reconstructs the panels from the same held-out prediction IDs and recorded settings. A changed population stops the run. The final count shows how many of the 21 numerical comparisons agree within relative tolerance `1e-7` or absolute tolerance `1e-8`. Inspect any differences in `publication/hitea.json` and `publication/transformations.json` inside the run directory. The seven evaluations retain their **Check first** status.
+
+### Repeat the original 63 and the extended checks
+
+Use the prepared inputs above. The full first run checks all 63 original evaluations and their 76 scores. The additional 30 use the [four separate guides](#current-scope) and their own package versions. The original pilot scripts are unnecessary.
+
+```sh
+python -B dashboard/s3/run_suite.py .cache/s3-first --jobs 4 --publication --seeds \
+  --prepared .cache/s3-inputs
+python -B dashboard/s3/run_suite.py .cache/s3-second --jobs 4 \
+  --prepared .cache/s3-inputs
+python -B dashboard/s3/repeat.py .cache/s3-first --repeat .cache/s3-second
+```
+
+For the separate OpenExp source audit, append `--openexp /path/to/archive` to the first run using [the original archive](https://osf.io/download/3dv4k/). Ordinary training reads the checked release. Historical run owners can still use `--hitea-fields` and `--repair-root` together in place of `--prepared`.
+
+Use a fresh working directory for each launch. Keep the published snapshots unchanged when comparing a fresh run. The `--export` option on `check.py` replaces the S3 snapshot and changes the file digest used by S4. The `--paper` option checks the original run records, including their metadata.
 
 For the regression tests, run the following from the checkout root.
 
