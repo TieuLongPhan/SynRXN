@@ -1,0 +1,8 @@
+# S4 electron-flow runs, Python 3.12.16
+synkit==1.7.0
+numpy==2.5.5
+pandas==3.1.2
+rdkit==2026.9.3
+scipy==1.18.1
+networkx==3.7
+pyarrow==26.0.1

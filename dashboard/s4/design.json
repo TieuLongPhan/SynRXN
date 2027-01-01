@@ -1,0 +1,53 @@
+{
+  "version": "s4-v1",
+  "date": "2026-12-23",
+  "status": "Planned after S3. S4 is exploratory. No S4 outer scores used for design.",
+  "scope": "Study protocol S4 with the detailed HiTEA case study, source transfer, and cross-family checks across all S3 comparisons.",
+  "primary": {
+    "source": "Data/metadata/reconstruction/case_studies/hitea_protocol.json",
+    "context": [
+      "flat",
+      "retained",
+      "source"
+    ],
+    "folds": 5,
+    "validation": "next fold modulo five",
+    "row_diagnostic": "source only, no ranking",
+    "contrast": "flat minus source error or regret, positive favors source",
+    "family": "4 predictive models x 2 group-held-out metrics, max standardized bootstrap deviation, 95% simultaneous intervals",
+    "bootstrap_seed": 20271223,
+    "draws": 2000,
+    "seed_aggregation": "average scores only",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "pilot": "training/validation timing only. Keep full grid where feasible. Any resource adjustment recorded before outer scores.",
+    "cell_weight": "inverse training count per cell, normalized to mean one",
+    "models": [
+      "median",
+      "knn",
+      "ridge",
+      "forest",
+      "mpnn"
+    ]
+  },
+  "methods": {
+    "similarity": "inverse squared Euclidean ranking on endpoint fingerprint and weighted context feature vectors. Distinct training cells only. Uniform expectation over boundary ties.",
+    "ridge": "weighted least squares with intercept and L2 penalty",
+    "forest": "500 bootstrapped regression trees, greedy squared error, weighted leaves",
+    "mpnn": "Chemprop 2.3.1 directed bonds with shared weights, separate mean pools, context projection and nonlinear regression head. Train from scratch.",
+    "failure": "Invalid endpoint or supplied molecular slot falls back to the training weighted median. Missing slots are distinct from invalid slots. No clipping.",
+    "ranking": "UV wavelength defines panels only. Uniform expectation at ties for top 1, top 3 and within 5 points. Strata 5-9, 10-24, 25-49, 50+ candidates."
+  },
+  "secondary": [
+    "Row-fold versus grouped MAE on the same eligible IDs, training exposure for each relation.",
+    "Does lower component MAE translate to lower observed regret on the same held-out panels? Six model pairs, descriptive.",
+    "Does repairing the three source lookups change retained-context estimates? Match folds and re-fit ridge with the same grid.",
+    "Source transfer to JNJ HTE 2024, Merck 2025, Dreher Doyle 2018 after union exclusions. Compare ridge and forest. Separate recorded responses by source.",
+    "Compare primary, secondary and control across all S3 tasks within original units. Keep all statuses, show matched decision and prediction comparisons separately.",
+    "Replay observed five-well choices on Minot screens grouped by substrate across phases. Do not treat independent phases or seeds as independent substrates."
+  ],
+  "limits": "No claims of causal effects, new reactions, publication independence, isolated yields or human panel sign-off. No S3 scope changes. No scores pooled across tasks."
+}

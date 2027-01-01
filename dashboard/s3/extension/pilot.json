@@ -1,0 +1,451 @@
+{
+  "1-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 3133,
+    "scores": {
+      "Strict heavy-atom agreement by input": 26.651771465049475,
+      "Including labeled hydrogen by input": 26.651771465049475,
+      "Strict heavy-atom agreement by row": 26.651771465049475,
+      "Rows comparable after checks": 99.84066284257489,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 26.73267326732673
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. SynKit supplied the reference maps.",
+    "job": "7836_0 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "2-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 740,
+    "scores": {
+      "Strict heavy-atom agreement by input": 63.108108108108105,
+      "Including labeled hydrogen by input": 60.67567567567568,
+      "Strict heavy-atom agreement by row": 62.40681576144835,
+      "Rows comparable after checks": 100.0,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 64.60859977949283
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. ",
+    "job": "7836_1 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "3-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 47620,
+    "scores": {
+      "Strict heavy-atom agreement by input": 32.830743385132294,
+      "Including labeled hydrogen by input": 32.82369001365116,
+      "Strict heavy-atom agreement by row": 32.670892939066604,
+      "Rows comparable after checks": 99.95831075165715,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 32.755052985807744
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. ",
+    "job": "7836_2 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "4-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 38645,
+    "scores": {
+      "Strict heavy-atom agreement by input": 49.633846551947215,
+      "Including labeled hydrogen by input": 36.25612527033316,
+      "Strict heavy-atom agreement by row": 49.60640082591302,
+      "Rows comparable after checks": 100.0,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 63.68120280291176
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. Missing spectator hydrogen species in the release remain unresolved.",
+    "job": "7839_3 / 7843 / 7844 / 7846",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "5-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 178604,
+    "scores": {
+      "Strict heavy-atom agreement by input": 67.58975162930281,
+      "Including labeled hydrogen by input": 64.98792098905784,
+      "Strict heavy-atom agreement by row": 67.60378042320667,
+      "Rows comparable after checks": 100.0,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 81.19762767523497
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. Missing spectator hydrogen species in the release remain unresolved.",
+    "job": "7839_4 / 7843 / 7844 / 7846",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "10-mechanistic_prediction": {
+    "model": "Nearest training trajectory transferred by endpoint changes and atom assignment",
+    "train": 1539,
+    "test": 1924,
+    "scores": {
+      "overall path recovery": 36.59043659043659,
+      "EXACT path recovery": 36.591740721380035,
+      "NORMALIZED path recovery": 36.36363636363637
+    },
+    "split": "Five grouped folds by canonical endpoint and entry or reaction ID. Train count is fold mean. Invalid or absent predictions count as misses.",
+    "limitations": "Strict SynKit 1.7.0 replay and trajectory equivalence. Reports agreement with proposed annotations. Excludes two diagnostic rows. 0 references rejected by replayer.",
+    "job": "7835_6",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "30-mechanistic_prediction": {
+    "model": "Nearest training trajectory transferred by endpoint changes and atom assignment",
+    "train": 62,
+    "test": 78,
+    "scores": {
+      "overall path recovery": 11.538461538461538,
+      "EXACT path recovery": 11.538461538461538
+    },
+    "split": "Five grouped folds by canonical endpoint and entry or reaction ID. Train count is fold mean. Invalid and absent predictions count as misses.",
+    "limitations": "Strict SynKit 1.7.0 replay and ordered trajectory comparison. Impossible matches are discarded by invariant step and atom checks. 78 curated exact paths without development flags and with rating at least 2. Spatial context remains limited. 0 cases could not be scored within the replay and comparison limits.",
+    "job": "7838_9",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "68-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 217,
+    "scores": {
+      "Strict heavy-atom agreement by input": 28.110599078341014,
+      "Including labeled hydrogen by input": 28.77358490566038,
+      "Strict heavy-atom agreement by row": 25.185185185185187,
+      "Rows comparable after checks": 98.9010989010989,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 25.185185185185187
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. ",
+    "job": "7836_10 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "69-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 1744,
+    "scores": {
+      "Strict heavy-atom agreement by input": 47.362385321100916,
+      "Including labeled hydrogen by input": 47.389558232931726,
+      "Strict heavy-atom agreement by row": 47.362385321100916,
+      "Rows comparable after checks": 99.20364050056882,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 49.69987995198079
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. Product origins only.",
+    "job": "7836_11 / 7847",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "70-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 372,
+    "scores": {
+      "Strict heavy-atom agreement by input": 27.956989247311828,
+      "Including labeled hydrogen by input": 27.956989247311828,
+      "Strict heavy-atom agreement by row": 27.96833773087071,
+      "Rows comparable after checks": 99.21465968586388,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 27.96833773087071
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. Repeated identifiers are equivalence classes. THRS is partial.",
+    "job": "7836_12 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "71-atom_mapping": {
+    "model": "Iterative element-constrained linear assignment with neighbor conservation",
+    "train": 0,
+    "test": 2906,
+    "scores": {
+      "Strict heavy-atom agreement by input": 61.493461803165864,
+      "Including labeled hydrogen by input": 61.224489795918366,
+      "Strict heavy-atom agreement by row": 61.493461803165864,
+      "Rows comparable after checks": 96.86666666666666,
+      "Valid heavy-atom prediction coverage": 100.0,
+      "Superseded first pass by row": 64.60050161232533
+    },
+    "split": "Non-learning mapper run independently on every released reaction. No supplied maps or external model predictions enter the solver.",
+    "limitations": "Atom matching preserves element, isotope, formal charge, hydrogen count, radicals, aromaticity and stereochemistry. The joint check compares paired symmetry classes and searches for an explicit two-sided correspondence. Identical released input strings count once and accept any comparable answer. Explicitly mapped hydrogen endpoints checked by parent under the same heavy-atom alignment. Unlabelled hydrogen movements are untested. This cannot restore dropped source species. Product origins only. Source selection used mapper correctness flags.",
+    "job": "7836_13 / 7842",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "72-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 159842,
+    "test": 18816,
+    "scores": {
+      "ec1 macro F1": 0.37916587665366375,
+      "ec2 macro F1": 0.2600702619692712,
+      "ec3 macro F1": 0.28990278116630247
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. All released enzyme classes including placeholders retained.",
+    "job": "7834_14",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "72-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 18816,
+    "scores": {
+      "ec1 mean ARI": 0.21158132531506824,
+      "ec2 mean ARI": 0.1837286188919706,
+      "ec3 mean ARI": 0.1412062563540554
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_15",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "73-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 8123,
+    "test": 40000,
+    "scores": {
+      "label macro F1": 0.733917153439392
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_16",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "73-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 40000,
+    "scores": {
+      "label mean ARI": 0.24213253894963194
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_17",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "74-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 8073,
+    "test": 40000,
+    "scores": {
+      "label macro F1": 0.6467949825971125
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_18",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "74-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 40000,
+    "scores": {
+      "label mean ARI": 0.18076207826192134
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_19",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "75-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 34903,
+    "test": 8538,
+    "scores": {
+      "label_0 macro F1": 0.6049212212076409,
+      "label_1 macro F1": 0.5032838475528258,
+      "label_2 macro F1": 0.3240307339905586
+    },
+    "split": "20% hash holdout of sorted participant lists. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_20",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "75-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 8538,
+    "scores": {
+      "label_0 mean ARI": 0.08438507956880954,
+      "label_1 mean ARI": 0.09452123717281029,
+      "label_2 mean ARI": 0.0063572617686947835
+    },
+    "split": "Unsupervised grouping on 20% deterministic endpoint holdout. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_21",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "76-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 400521,
+    "test": 44511,
+    "scores": {
+      "label macro F1": 0.5206917383020115
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_22",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "76-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 44511,
+    "scores": {
+      "label mean ARI": 0.08984206025665652
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_23",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "77-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 400545,
+    "test": 44511,
+    "scores": {
+      "label macro F1": 0.43352915859240443
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_24",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "77-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 44511,
+    "scores": {
+      "label mean ARI": 0.0745855733146203
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_25",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "78-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 44963,
+    "test": 5002,
+    "scores": {
+      "label macro F1": 0.6709789133233461
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_26",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "78-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 5002,
+    "scores": {
+      "label mean ARI": 0.16996198653882102
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_27",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "79-reaction_classification": {
+    "model": "Cosine nearest class centroid on hashed product minus reactant fragments",
+    "train": 44963,
+    "test": 5002,
+    "scores": {
+      "label macro F1": 0.5859247689571442
+    },
+    "split": "Native test, purge training reactions with the same sorted endpoint strings. Nominal macro F1 with absent classes contributing zero.",
+    "limitations": "Pilot on released views. Permuting components has no effect. Equivalent alternative SMILES can still cross splits. Balanced/unbalanced variants are dependent.",
+    "job": "7834_28",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "79-reaction_clustering": {
+    "model": "Mini-batch k-means on projected hashed reaction differences",
+    "train": 0,
+    "test": 5002,
+    "scores": {
+      "label mean ARI": 0.08117430552811404
+    },
+    "split": "Unsupervised grouping on native test set. Supplied number of classes. Seeds 42, 43, 44.",
+    "limitations": "Labels used only to score the partition. No training set or ground-truth initialization. Duplicate rows are retained within test. Projection dimension 96. No independent claim across balanced/unbalanced views.",
+    "job": "7834_29",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "90-reaction_balancing": {
+    "model": "Most frequent training edits for the same element and charge deficit",
+    "train": 388,
+    "test": 103,
+    "scores": {
+      "Exact completion match": 99.02912621359224,
+      "Conserved prediction coverage": 99.02912621359224
+    },
+    "split": "Canonicalized incomplete equations grouped before a deterministic 20% holdout. All recorded balanced alternatives accepted. Missing outputs count as misses.",
+    "limitations": "Excludes unbalanced, blank or unparseable references. Canonical component comparison preserves charge and multiplicity. Counts use unique inputs.",
+    "job": "7835_32",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "91-reaction_balancing": {
+    "model": "Most frequent training edits for the same element and charge deficit",
+    "train": 26610,
+    "test": 6531,
+    "scores": {
+      "Exact completion match": 99.92344204562855,
+      "Conserved prediction coverage": 99.98468840912571
+    },
+    "split": "Canonicalized incomplete equations grouped before a deterministic 20% holdout. All recorded balanced alternatives accepted. Missing outputs count as misses.",
+    "limitations": "Excludes unbalanced, blank or unparseable references. Canonical component comparison preserves charge and multiplicity. Counts use unique inputs.",
+    "job": "7835_33",
+    "prior": "Methods only",
+    "decision": "Keep"
+  },
+  "92-reaction_balancing": {
+    "model": "Most frequent training edits for the same element and charge deficit",
+    "train": 10296,
+    "test": 2485,
+    "scores": {
+      "Exact completion match": 89.69818913480886,
+      "Conserved prediction coverage": 99.55734406438631
+    },
+    "split": "Canonicalized incomplete equations grouped before a deterministic 20% holdout. All recorded balanced alternatives accepted. Missing outputs count as misses.",
+    "limitations": "Excludes unbalanced, blank or unparseable references. Canonical component comparison preserves charge and multiplicity. Counts use unique inputs.",
+    "job": "7835_34",
+    "prior": "Methods only",
+    "decision": "Keep"
+  }
+}
