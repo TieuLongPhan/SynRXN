@@ -19,7 +19,7 @@ from rdkit import Chem
 from assignment import atoms, heavy, molecule, propose
 
 HERE = Path(__file__).resolve().parent
-DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/releases/1.5.0'
+DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/release'
 SOURCES = json.loads((HERE/'sources.json').read_text())
 
 

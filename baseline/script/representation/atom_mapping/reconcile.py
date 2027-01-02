@@ -152,7 +152,7 @@ class Populations:
             record('removed',initial)
 
     def details(self,key,certificate):
-        old=json.loads((Path(__file__).resolve().parents[3]/'result/pilot-added.json').read_text())[key]
+        old=json.loads((Path(__file__).resolve().parents[3]/'result/shared/pilot-added.json').read_text())[key]
         prior=round(old['test']*old['scores']['Strict heavy-atom agreement by input']/100)
         c=self.counts
         assert c['initial']['inputs']==old['test']

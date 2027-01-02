@@ -9,7 +9,7 @@ from pathlib import Path
 import os
 from collect import lines, SOURCES, HERE, summarize, sha
 
-DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/releases/1.5.0'
+DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/release'
 
 
 def verify(row,pilot):
@@ -72,7 +72,7 @@ if __name__=='__main__':
     parser.add_argument('--partial',action='store_true')
     args=parser.parse_args()
     rows=json.loads(Path('results.json').read_text())
-    pilot=json.loads((HERE.parents[2]/'result/pilot-added.json').read_text())
+    pilot=json.loads((HERE.parents[2]/'result/shared/pilot-added.json').read_text())
     names={item['id'] for item in rows}
     expected={n+'-atom_mapping' for n in SOURCES}
     if len(names)!=len(rows) or not names<=expected or (not args.partial and names!=expected):

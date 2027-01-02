@@ -28,7 +28,7 @@ from rxnmapper.attention import AttentionScorer
 from rxnmapper.smiles_utils import is_atom
 
 HERE = Path(__file__).resolve().parent
-DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/releases/1.5.0'
+DATA = Path(os.environ.get('SYN_ROOT', HERE.parents[3])) / 'Data/release'
 SOURCES = json.loads((HERE/'sources.json').read_text())
 RDLogger.DisableLog('rdApp.*')
 logging.getLogger('transformers').setLevel(logging.ERROR)

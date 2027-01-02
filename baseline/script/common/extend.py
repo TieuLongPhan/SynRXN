@@ -343,7 +343,10 @@ def refresh(args, core):
     current = read_records(PILOT.keys())
     if args.runs:
         raw = results(args.runs)
-        extra = [snapshot(k,raw.get(k)) for k in PILOT]
+        kept = {r["id"]:r for r in current} if args.only_present else {}
+        here = {b for b in {v[0] for v in FAMILIES.values()} if (args.runs/b/"results.json").exists()}
+        keep = lambda k: k in kept and FAMILIES[GUIDE[k]["task"]][0] not in here
+        extra = [kept[k] if keep(k) else snapshot(k,raw.get(k)) for k in PILOT]
     else:
         check(current,"No dashboard snapshot")
         extra = current
@@ -352,7 +355,7 @@ def refresh(args, core):
     if args.export:
         check(shutil.disk_usage(HERE).free>10*1024**3,"Preserve 10 GiB free")
         if current:
-            check({r["id"] for r in current if r["scores"] and not obsolete(r["details"][0])} <= raw.keys(),
+            check({r["id"] for r in current if r["scores"] and not obsolete(r["details"][0]) and not keep(r["id"])} <= raw.keys(),
                   "Refusing to replace a completed run with an empty entry")
         write_records(extra)
         write_table(rows)
@@ -366,6 +369,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--runs",type=Path,help="Directory containing the four new run folders")
     cli.add_argument("--partial",action="store_true",help="Show unfinished evaluations with no scores")
+    cli.add_argument("--only-present",action="store_true",
+                     help="With --runs, keep the saved results of batches whose folder is missing")
     cli.add_argument("--export",action="store_true",help="Publish the validated result and status pages")
     cli.add_argument("--watch",action="store_true",help="Refresh when a run file changes until all 30 pass")
     args = cli.parse_args()

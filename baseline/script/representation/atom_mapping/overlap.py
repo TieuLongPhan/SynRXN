@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RELEASE = HERE.parents[3] / "Data/releases/1.5.0"
+RELEASE = HERE.parents[3] / "Data/release"
 RESULT = HERE.parents[2] / "result"
 OUTPUT = RESULT / "shared/overlap.json"
 TABLES = (3, 1, 2, 72)

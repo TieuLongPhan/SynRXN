@@ -7,21 +7,24 @@ uses the mapper answers stored in the historical CSV files as predictions.
 
 ## Run the comparison
 
-Use a dedicated Python 3.12 environment with RXNMapper 0.4.1, PyTorch 2.4.1,
-transformers 4.49.0, RDKit 2024.9.6, NumPy 2.2.4 and SciPy 1.15.2. The machine
-also needs a C++17 compiler and the nine files listed in `sources.json` under
-`Data/releases/1.5.0`. The observed RXNMapper weight file has SHA-256 digest
-`8541f3f500dae71abe678d546bd035ca946e2d1c819f6b2cf41a97faedd7e6a2`.
+Use a dedicated Python 3.11 environment with RXNMapper v2
+(`github.com/yvsgrndjn/RXNMapper_v2`, commit `bfa575b`, default model
+`alberta_uspto_2800k`), PyTorch 2.16.0, transformers 4.46.3, RDKit 2026.9.3,
+NumPy 1.23.5 and SciPy 1.15.3. RXNMapper v2 needs NumPy below 1.24, so keep it
+apart from the main SynRXN environment. `requirements.txt` lists the packages.
+The machine also needs a C++17 compiler and the nine files listed in
+`sources.json` under `Data/release`. The observed model weight file has SHA-256
+digest `3fd315bb4b9d3f056b51c771395f601c2dcd7db64dd75bf63e99d6ce1da3de72`.
 
-Run this command at the project root on Apple Silicon. Use an empty working
+Run this command at the project root. Use an empty working
 directory for a clean reproduction. Reusing the same directory resumes the
 completed batches. Only start one launcher per working directory.
 
 ```sh
-bash baseline/script/representation/atom_mapping/run.sh .cache/s3-93/mapping9 mps
+bash baseline/script/representation/atom_mapping/run.sh .cache/s3-93/mapping9 cuda
 ```
 
-Use `cpu` for a CPU-only run. Device and software details are recorded for
+Use `cpu` for a CPU-only run or `mps` on Apple Silicon. Device and software details are recorded for
 each result. Cross-device equality has not been established.
 
 1. `predict.py` checks the release file hashes, groups identical literal

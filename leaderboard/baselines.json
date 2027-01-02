@@ -17,12 +17,12 @@
    "population": "3138",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "3,138 rows give 3,138 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 98.09%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 54.09%, 13.96%, 26.64%. The model is pretrained. Overlap with its historical training set is unknown. The pilot had 3,133 comparable inputs. A global graph check recovered 5 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 3,133 pilot inputs, the methods matched 1,663, 438, 835. On the recovered inputs they matched 2, 0, 1. Counts follow RXNMapper, control, alternative. The BRENDA maps are computational SynKit references. RXNMapper could not supply valid maps for 60 inputs (overlength).",
+   "notes": "3,138 rows give 3,138 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 98.09%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 55.88%, 13.96%, 26.64%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The pilot had 3,133 comparable inputs. A global graph check recovered 5 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 3,133 pilot inputs, the methods matched 1,716, 438, 835. On the recovered inputs they matched 4, 0, 1. Counts follow RXNMapper, control, alternative. The final stereo check changed the initial grades of 1 previously comparable rows. The predictions did not change. The BRENDA maps are computational SynKit references. RXNMapper could not supply valid maps for 60 inputs (overlength).",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 53.05927342256214,
+     "score": 54.81198215423837,
      "status": "reference",
      "rank": 1
     },
@@ -42,9 +42,9 @@
     }
    ],
    "gain": {
-    "value": 39.101338432122375,
-    "lower": 37.157425111536014,
-    "upper": 40.981516889738685,
+    "value": 40.8540471637986,
+    "lower": 38.97386870618229,
+    "upper": 42.734225621414915,
     "draws": 2000.0
    }
   },
@@ -64,12 +64,12 @@
    "population": "740",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "939 rows give 740 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 95.95%, 19.73%, 63.11%. The model is pretrained. Overlap with its historical training set is unknown. EHreact publishes mappings derived from the Reaction Decoder Tool (RDT) and author curation. This compares correspondence with those labels only.",
+   "notes": "939 rows give 740 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 96.22%, 19.73%, 63.11%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. EHreact publishes mappings derived from the Reaction Decoder Tool (RDT) and author curation. This compares correspondence with those labels only.",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 95.94594594594595,
+     "score": 96.21621621621621,
      "status": "reference",
      "rank": 1
     },
@@ -89,9 +89,9 @@
     }
    ],
    "gain": {
-    "value": 76.21621621621622,
-    "lower": 72.97297297297298,
-    "upper": 79.05405405405405,
+    "value": 76.48648648648648,
+    "lower": 73.10810810810811,
+    "upper": 79.45945945945945,
     "draws": 2000.0
    }
   },
@@ -111,12 +111,12 @@
    "population": "47637",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "47,974 rows give 47,640 distinct inputs. 3 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.06%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 75.80%, 8.15%, 32.83%. The model is pretrained. Overlap with its historical training set is unknown. The pilot had 47,620 comparable inputs. A global graph check recovered 17 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 47,620 pilot inputs, the methods matched 35,755, 3,881, 15,634. On the recovered inputs they matched 16, 0, 4. Counts follow RXNMapper, control, alternative. Removing atom numbers made some stereo labels chemically redundant on 113 endpoints. We reassigned stereochemistry on those unnumbered structures before testing each map. The final stereo check changed the initial grades of 14 previously comparable rows. The predictions did not change. For EnzymeMap row 15432, source ID 134022, a different ring alignment preserves the atom orientations. Both RXNMapper and the assignment method reversed that orientation. Both count as misses. EnzymeMap computes correspondence labels and includes suggested reactions, inferred directions and intermediate steps. After sorting components within each side and preserving reaction direction, EnzymeMap shares 1,072 distinct inputs with BRENDA (1,086 EnzymeMap rows), 47 with EHreact (47 rows) and 311 with ECReact (314 EnzymeMap rows and 579 ECReact rows). Matching reaction strings cannot establish that the same assay was used. RXNMapper could not supply valid maps for 446 inputs (overlength).",
+   "notes": "47,974 rows give 47,640 distinct inputs. 3 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.06%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 78.12%, 8.15%, 32.83%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The pilot had 47,620 comparable inputs. A global graph check recovered 17 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 47,620 pilot inputs, the methods matched 36,853, 3,881, 15,634. On the recovered inputs they matched 14, 0, 4. Counts follow RXNMapper, control, alternative. Removing atom numbers made some stereo labels chemically redundant on 113 endpoints. We reassigned stereochemistry on those unnumbered structures before testing each map. The final stereo check changed the initial grades of 12 previously comparable rows. The predictions did not change. For EnzymeMap row 15432, source ID 134022, a different ring alignment preserves the atom orientations. Both RXNMapper and the assignment method reversed that orientation. Both count as misses. EnzymeMap computes correspondence labels and includes suggested reactions, inferred directions and intermediate steps. After sorting components within each side and preserving reaction direction, EnzymeMap shares 1,072 distinct inputs with BRENDA (1,086 EnzymeMap rows), 47 with EHreact (47 rows) and 311 with ECReact (314 EnzymeMap rows and 579 ECReact rows). Matching reaction strings cannot establish that the same assay was used. RXNMapper could not supply valid maps for 446 inputs (overlength).",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 75.090790771879,
+     "score": 77.39152339567983,
      "status": "reference",
      "rank": 1
     },
@@ -136,9 +136,9 @@
     }
    ],
    "gain": {
-    "value": 66.94376220164997,
-    "lower": 66.51127275017319,
-    "upper": 67.35310787832987,
+    "value": 69.2444948254508,
+    "lower": 68.80980120494574,
+    "upper": 69.65189873417721,
     "draws": 2000.0
    }
   },
@@ -158,12 +158,12 @@
    "population": "38645",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "38,745 rows give 38,645 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.60%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 76.63%, 3.15%, 49.63%. The model is pretrained. Overlap with its historical training set is unknown. The source audit found unchanged hydrogen species removed on both sides of 933 rows. This score checks only heavy atoms in the released structures. Resampling keeps 28,410 numeric source parents together and joins groups that share an input, leaving 28,356 groups. RXNMapper could not supply valid maps for 154 inputs (overlength).",
+   "notes": "38,745 rows give 38,645 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.60%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 79.78%, 3.15%, 49.63%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The source audit found unchanged hydrogen species removed on both sides of 933 rows. This score checks only heavy atoms in the released structures. Resampling keeps 28,410 numeric source parents together and joins groups that share an input, leaving 28,356 groups. RXNMapper could not supply valid maps for 154 inputs (overlength).",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 76.32035192133523,
+     "score": 79.45917971277008,
      "status": "reference",
      "rank": 1
     },
@@ -183,9 +183,9 @@
     }
    ],
    "gain": {
-    "value": 73.17376115927028,
-    "lower": 72.62135385992671,
-    "upper": 73.7154182636709,
+    "value": 76.31258895070513,
+    "lower": 75.74212141581435,
+    "upper": 76.86272277251213,
     "draws": 2000.0
    }
   },
@@ -205,12 +205,12 @@
    "population": "178604",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "179,345 rows give 178,604 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.31%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 90.28%, 35.17%, 67.59%. The model is pretrained. Overlap with its historical training set is unknown. The source audit found unchanged hydrogen species removed on both sides of 5,793 rows. This score checks only heavy atoms in the released structures. Resampling keeps 28,936 numeric source parents together and joins groups that share an input, leaving 28,896 groups. For 2,401 rows, the release gives a category only (RC, PC, PM or RS). We grouped each category together because the individual parent paths are unknown. RXNMapper could not supply valid maps for 1,225 inputs (overlength).",
+   "notes": "179,345 rows give 178,604 distinct inputs. 0 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 99.31%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 89.12%, 35.17%, 67.59%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The source audit found unchanged hydrogen species removed on both sides of 5,793 rows. This score checks only heavy atoms in the released structures. Resampling keeps 28,936 numeric source parents together and joins groups that share an input, leaving 28,896 groups. For 2,401 rows, the release gives a category only (RC, PC, PM or RS). We grouped each category together because the individual parent paths are unknown. RXNMapper could not supply valid maps for 1,225 inputs (overlength).",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 89.65756645987771,
+     "score": 88.51257530626414,
      "status": "reference",
      "rank": 1
     },
@@ -230,9 +230,9 @@
     }
    ],
    "gain": {
-    "value": 54.49150075026315,
-    "lower": 53.84119852311527,
-    "upper": 55.41143753757563,
+    "value": 53.346509596649575,
+    "lower": 52.73080098310873,
+    "upper": 54.16815014385132,
     "draws": 2000.0
    }
   },
@@ -3166,12 +3166,12 @@
    "population": "219",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "273 rows give 220 distinct inputs. 1 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 72.60%, 15.98%, 27.85%. The model is pretrained. Overlap with its historical training set is unknown. The pilot had 217 comparable inputs. A global graph check recovered 2 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 217 pilot inputs, the methods matched 158, 35, 61. On the recovered inputs they matched 1, 0, 0. Counts follow RXNMapper, control, alternative. Nine references have unmatched proton labels only. Their heavy atoms remain comparable. Two ring alignments were recovered. One sulfur structure differs from its reference and remains excluded. The original reference curation tier is unknown.",
+   "notes": "273 rows give 220 distinct inputs. 1 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 74.43%, 15.98%, 27.85%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The pilot had 217 comparable inputs. A global graph check recovered 2 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 217 pilot inputs, the methods matched 161, 35, 61. On the recovered inputs they matched 2, 0, 0. Counts follow RXNMapper, control, alternative. Nine references have unmatched proton labels only. Their heavy atoms remain comparable. Two ring alignments were recovered. One sulfur structure differs from its reference and remains excluded. The original reference curation tier is unknown.",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 72.6027397260274,
+     "score": 74.42922374429224,
      "status": "reference",
      "rank": 1
     },
@@ -3191,9 +3191,9 @@
     }
    ],
    "gain": {
-    "value": 56.62100456621005,
-    "lower": 49.77168949771689,
-    "upper": 63.926940639269404,
+    "value": 58.4474885844749,
+    "lower": 51.141552511415526,
+    "upper": 65.75342465753424,
     "draws": 2000.0
    }
   },
@@ -3213,12 +3213,12 @@
    "population": "1744",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "1,758 rows give 1,758 distinct inputs. 14 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 85.89%, 13.53%, 47.36%. The model is pretrained. Overlap with its historical training set is unknown. Product origins only. Unused reactant atoms are allowed. Published review identified disputed Golden references. This result measures agreement with the retained annotations, including their possible errors.",
+   "notes": "1,758 rows give 1,758 distinct inputs. 14 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 88.76%, 13.53%, 47.36%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. Product origins only. Unused reactant atoms are allowed. Published review identified disputed Golden references. This result measures agreement with the retained annotations, including their possible errors.",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 85.89449541284404,
+     "score": 88.76146788990826,
      "status": "reference",
      "rank": 1
     },
@@ -3238,9 +3238,9 @@
     }
    ],
    "gain": {
-    "value": 72.36238532110092,
-    "lower": 70.18348623853211,
-    "upper": 74.54128440366972,
+    "value": 75.22935779816514,
+    "lower": 73.10636467889908,
+    "upper": 77.29357798165137,
     "draws": 2000.0
    }
   },
@@ -3260,12 +3260,12 @@
    "population": "372",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "382 rows give 375 distinct inputs. 3 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 79.57%, 6.72%, 27.96%. The model is pretrained. Overlap with its historical training set is unknown. Repeated reference IDs are equivalence classes. The partially labeled THRS reaction is excluded from agreement.",
+   "notes": "382 rows give 375 distinct inputs. 3 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 83.06%, 6.72%, 27.96%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. Repeated reference IDs are equivalence classes. The partially labeled THRS reaction is excluded from agreement.",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 79.56989247311827,
+     "score": 83.06451612903226,
      "status": "reference",
      "rank": 1
     },
@@ -3285,9 +3285,9 @@
     }
    ],
    "gain": {
-    "value": 72.84946236559139,
-    "lower": 68.01075268817205,
-    "upper": 77.15053763440861,
+    "value": 76.34408602150538,
+    "lower": 72.04301075268818,
+    "upper": 80.91397849462365,
     "draws": 2000.0
    }
   },
@@ -3307,12 +3307,12 @@
    "population": "2925",
    "split": "No local training. All released unmapped inputs were attempted independently. No precomputed maps enter prediction.",
    "evidence": "All distinct reference-comparable inputs. Invalid model outputs count as misses.",
-   "notes": "3,000 rows give 3,000 distinct inputs. 75 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 92.27%, 4.85%, 61.37%. The model is pretrained. Overlap with its historical training set is unknown. The pilot had 2,906 comparable inputs. A global graph check recovered 19 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 2,906 pilot inputs, the methods matched 2,690, 141, 1,787. On the recovered inputs they matched 9, 1, 8. Counts follow RXNMapper, control, alternative. Product origins only. Unused reactant atoms are allowed. Reference selection used mapper correctness flags. The source retained 2,853 historical GraphMapper answers and 147 historical LocalMapper answers. This limits independent comparison.",
+   "notes": "3,000 rows give 3,000 distinct inputs. 75 rows have no comparable reference. Each comparable input counts once and accepts any matching released answer. We require every product heavy atom to map to a different reactant atom of the same element and isotope. A match also requires a pair of chemically equivalent endpoint alignments, including stereochemistry. Hydrogen movements are outside this score. Invalid predictions count as misses in the primary score. The next rates are ordered as RXNMapper, control, alternative. Valid mapping coverage across all distinct inputs is 100.00%, 100.00%, 100.00%. Agreement among valid predictions with comparable references is 92.24%, 4.85%, 61.37%. The model is pretrained on about 2.8 million USPTO reactions. Overlap with its training set is unknown. The pilot had 2,906 comparable inputs. A global graph check recovered 19 more. We verified every recovered atom and bond and checked the orientation of mapped neighbors. Atom numbering alone can change how an equivalent ring prints. On the same 2,906 pilot inputs, the methods matched 2,689, 141, 1,787. On the recovered inputs they matched 9, 1, 8. Counts follow RXNMapper, control, alternative. Product origins only. Unused reactant atoms are allowed. Reference selection used mapper correctness flags. The source retained 2,853 historical GraphMapper answers and 147 historical LocalMapper answers. This limits independent comparison.",
    "entries": [
     {
-     "method": "RXNMapper 0.4.1",
+     "method": "RXNMapper v2",
      "role": "Proposed method",
-     "score": 92.27350427350427,
+     "score": 92.23931623931624,
      "status": "reference",
      "rank": 1
     },
@@ -3332,9 +3332,9 @@
     }
    ],
    "gain": {
-    "value": 87.41880341880342,
-    "lower": 86.22222222222223,
-    "upper": 88.54700854700855,
+    "value": 87.38461538461539,
+    "lower": 86.22136752136753,
+    "upper": 88.51282051282051,
     "draws": 2000.0
    }
   },
@@ -4470,7 +4470,7 @@
    "id": "80-activation_barrier/ea",
    "task": "activation_barrier",
    "family": "physics",
-   "dataset": "B97-D3 activation and reaction energies (legacy b97xd3 key)",
+   "dataset": "Grambow 2020 B97-D3/def2-mSVP activation and reaction energies",
    "endpoint": "ea",
    "metric": "Barrier MAE",
    "unit": "kcal/mol",
@@ -4517,7 +4517,7 @@
    "id": "80-reaction_energetics/dh",
    "task": "reaction_energetics",
    "family": "physics",
-   "dataset": "B97-D3 activation and reaction energies (legacy b97xd3 key)",
+   "dataset": "Grambow 2020 B97-D3/def2-mSVP activation and reaction energies",
    "endpoint": "dh",
    "metric": "Reaction enthalpy MAE",
    "unit": "kcal/mol",
@@ -4846,7 +4846,7 @@
    "id": "86-activation_barrier/ea",
    "task": "activation_barrier",
    "family": "physics",
-   "dataset": "RDB7 activation energies",
+   "dataset": "RDB7 CCSD(T)-F12 activation energies",
    "endpoint": "ea",
    "metric": "Barrier MAE",
    "unit": "kcal/mol",
