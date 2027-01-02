@@ -1,0 +1,140 @@
+{
+  "Character TF-IDF": {
+    "eligible_count": 261,
+    "valid_count": 261,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 261,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "top_k": {
+      "1": {
+        "recall": 0.6880952380952381,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.7547892720306514,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.7547892720306514,
+        "hit_rate_denominator": 261
+      },
+      "3": {
+        "recall": 0.9117223134464514,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.8371647509578544,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.9348659003831418,
+        "hit_rate_denominator": 261
+      },
+      "5": {
+        "recall": 0.9404944353220215,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.8427203065134099,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.9578544061302682,
+        "hit_rate_denominator": 261
+      }
+    },
+    "invalid_or_duplicate_candidates": 0,
+    "unjudged_candidates": 1011,
+    "queries_with_submissions": 261,
+    "observed_only": true,
+    "coverage_policy": "Syntactically supplied hashable IDs; gallery validity is unverified.",
+    "judgment_policy": "Recovery of supplied positive associations only. Zero/absent judgments are unknown relevance; nDCG is suppressed. Unjudged IDs and duplicates consume rank."
+  },
+  "Word TF-IDF": {
+    "eligible_count": 261,
+    "valid_count": 261,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 261,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "top_k": {
+      "1": {
+        "recall": 0.7436507936507937,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.8160919540229885,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.8160919540229885,
+        "hit_rate_denominator": 261
+      },
+      "3": {
+        "recall": 0.9266374749133369,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.8812260536398467,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.9578544061302682,
+        "hit_rate_denominator": 261
+      },
+      "5": {
+        "recall": 0.9554095967889071,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.8850574712643678,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.9731800766283525,
+        "hit_rate_denominator": 261
+      }
+    },
+    "invalid_or_duplicate_candidates": 0,
+    "unjudged_candidates": 1006,
+    "queries_with_submissions": 261,
+    "observed_only": true,
+    "coverage_policy": "Syntactically supplied hashable IDs; gallery validity is unverified.",
+    "judgment_policy": "Recovery of supplied positive associations only. Zero/absent judgments are unknown relevance; nDCG is suppressed. Unjudged IDs and duplicates consume rank."
+  },
+  "Random ranking": {
+    "eligible_count": 261,
+    "valid_count": 261,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 261,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "top_k": {
+      "1": {
+        "recall": 0.0,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.0,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.0,
+        "hit_rate_denominator": 261
+      },
+      "3": {
+        "recall": 0.0009578544061302681,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.0012771392081736908,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.0038314176245210726,
+        "hit_rate_denominator": 261
+      },
+      "5": {
+        "recall": 0.0009578544061302681,
+        "recall_denominator": 261,
+        "ndcg": null,
+        "ndcg_denominator": 0,
+        "reciprocal_rank": 0.0012771392081736908,
+        "reciprocal_rank_denominator": 261,
+        "hit_rate": 0.0038314176245210726,
+        "hit_rate_denominator": 261
+      }
+    },
+    "invalid_or_duplicate_candidates": 0,
+    "unjudged_candidates": 1304,
+    "queries_with_submissions": 261,
+    "observed_only": true,
+    "coverage_policy": "Syntactically supplied hashable IDs; gallery validity is unverified.",
+    "judgment_policy": "Recovery of supplied positive associations only. Zero/absent judgments are unknown relevance; nDCG is suppressed. Unjudged IDs and duplicates consume rank."
+  }
+}

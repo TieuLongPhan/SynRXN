@@ -193,7 +193,9 @@ def run_metric_sanity(task_ids=None):
                 "missing_score": missing == 0 if zero_on_missing else missing is None,
             }
             if scorer == "energy_forces":
-                checks["missing_force_frame_coverage_zero"] = outputs[2]["force_configuration_coverage"]["coverage"] == 0
+                checks["missing_force_frame_coverage_zero"] = (
+                    outputs[2]["force_configuration_coverage"]["coverage"] == 0
+                )
             row.update(status="passed" if all(checks.values()) else "failed",
                        metric=case.metric, perfect=perfect, wrong=wrong,
                        missing_score=missing, missing_coverage=coverage, checks=checks)
@@ -205,10 +207,16 @@ def run_metric_sanity(task_ids=None):
     counts = {status: sum(row["status"] == status for row in rows)
               for status in ("passed", "failed", "blocked")}
     return {
-        "schema": "synrxn.metric-sanity.v1", "scope": "synthetic-default-variant-fixtures",
+        "schema": "synrxn.metric-sanity.v1",
+        "scope": "synthetic-default-variant-fixtures",
         "status": "failed" if counts["failed"] else "blocked" if counts["blocked"] else "passed",
-        "summary": {"tasks": len(rows), **counts}, "tasks": rows,
-        "qualification": "No datasets, encodings, model training or empirical performance. Reference-copy/oracle outputs and supplied control traces are evaluator fixtures only. Source-specific validity and split qualification remain separate.",
+        "summary": {"tasks": len(rows), **counts},
+        "tasks": rows,
+        "qualification": (
+            "No datasets, encodings, model training or empirical performance. Reference-copy/oracle outputs and"
+            " supplied control traces are evaluator fixtures only. Source-specific validity and split qualification"
+            " remain separate."
+        ),
     }
 
 

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "reaction_retrieval/EnzChemRED Recall@5",
+    "task": "reaction_retrieval",
+    "family": "representation",
+    "dataset": "EnzChemRED precedent queries",
+    "endpoint": "Recall@5",
+    "metric": "Recall@5",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Limited",
+    "items": 261,
+    "groups": 261,
+    "group_unit": "chemical pair",
+    "population": "Test queries",
+    "split": "Published test pairs against the full document gallery.",
+    "evidence": "Expert-linked conversion documents",
+    "notes": "Rank titles and abstracts using the supplied chemical names. Character TF-IDF uses 3\u20135 character sequences and word TF-IDF uses unigrams and bigrams. Ties use document ID order. Random ranking uses seed 42. Documents can overlap across query splits. Unjudged papers have unknown relevance. Both scores average over queries and use only known links.",
+    "entries": [
+      {
+        "method": "Word TF-IDF",
+        "role": "Alternative method",
+        "status": "reference",
+        "score": 95.54095967889072,
+        "rank": 1
+      },
+      {
+        "method": "Character TF-IDF",
+        "role": "Proposed method",
+        "status": "reference",
+        "score": 94.04944353220215,
+        "rank": 2
+      },
+      {
+        "method": "Random ranking",
+        "role": "Control",
+        "status": "reference",
+        "score": 0.09578544061302681,
+        "rank": 3
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "reaction_retrieval/EnzChemRED MRR@5",
+    "task": "reaction_retrieval",
+    "family": "representation",
+    "dataset": "EnzChemRED precedent queries",
+    "endpoint": "MRR@5",
+    "metric": "MRR@5",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Limited",
+    "items": 261,
+    "groups": 261,
+    "group_unit": "chemical pair",
+    "population": "Test queries",
+    "split": "Published test pairs against the full document gallery.",
+    "evidence": "Expert-linked conversion documents",
+    "notes": "Rank titles and abstracts using the supplied chemical names. Character TF-IDF uses 3\u20135 character sequences and word TF-IDF uses unigrams and bigrams. Ties use document ID order. Random ranking uses seed 42. Documents can overlap across query splits. Unjudged papers have unknown relevance. Both scores average over queries and use only known links.",
+    "entries": [
+      {
+        "method": "Word TF-IDF",
+        "role": "Alternative method",
+        "status": "reference",
+        "score": 88.50574712643679,
+        "rank": 1
+      },
+      {
+        "method": "Character TF-IDF",
+        "role": "Proposed method",
+        "status": "reference",
+        "score": 84.27203065134098,
+        "rank": 2
+      },
+      {
+        "method": "Random ranking",
+        "role": "Control",
+        "status": "reference",
+        "score": 0.12771392081736907,
+        "rank": 3
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  }
+]

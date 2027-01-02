@@ -11,7 +11,12 @@ import tarfile
 import pytest
 
 from synrxn.reconstruction.families.representation.atom_mapping._sources import sihumix
-from synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix import acquire_archive, build_bundle, prepare_records, verify_bundle
+from synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix import (
+    acquire_archive,
+    build_bundle,
+    prepare_records,
+    verify_bundle,
+)
 from synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix_quality import source_label
 
 ETHER = "[CH3:1][CH2:2][OH:3]>>[CH3:1][O:3][CH3:2]"

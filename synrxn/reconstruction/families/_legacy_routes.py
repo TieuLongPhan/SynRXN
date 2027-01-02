@@ -18,11 +18,12 @@ def paroutes(ctx):
                 target = route.get("smiles")
                 if not target:
                     raise ValueError("route root has no target SMILES")
-                yield observation("C09", kind, i, "target:" + target,
-                                  inputs={"target_smiles": target, "stock_id": f"PaRoutes-2.0-{kind}"},
-                                  targets={"route": route}, context={"set": kind, "reference_route_hash": hashlib.sha256(encoded(route).encode()).hexdigest()},
-                                  evidence="patent_extracted_reference_route")
+                yield observation(
+                    "C09", kind, i, "target:" + target,
+                    inputs={"target_smiles": target, "stock_id": f"PaRoutes-2.0-{kind}"}, targets={"route": route},
+                    context={"set": kind, "reference_route_hash": hashlib.sha256(encoded(route).encode()).hexdigest()},
+                    evidence="patent_extracted_reference_route")
         ctx.emit(kind, rows(), unit="reference route", assets=[name], tasks={
             "multistep_planning": {"inputs": ["target_smiles", "stock_id"], "targets": ["route"]}},
-            qualification="The n1 and n5 sets overlap. Entire target groups stay together across sets; stock and reaction-exclusion files must accompany planning evaluation.")
-
+            qualification="The n1 and n5 sets overlap. Entire target groups stay together across sets; stock and "
+            "reaction-exclusion files must accompany planning evaluation.")

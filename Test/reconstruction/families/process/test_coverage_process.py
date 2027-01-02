@@ -94,7 +94,9 @@ class ProcessCoverageTest(unittest.TestCase):
         rows = records(table)
         self.assertEqual(len(rows), 600)
         for row in rows[::50]:
-            reproduced = process.cstr_step(row["state"], row["action"], row["duration_hours"], row["alpha"], row["beta"])
+            reproduced = process.cstr_step(
+                row["state"], row["action"], row["duration_hours"], row["alpha"], row["beta"]
+            )
             np.testing.assert_allclose(reproduced, row["next_state"], rtol=1e-10, atol=1e-11)
             self.assertIn("derived_ODE_simulation", row["reference_kind"])
         with self.assertRaises(ValueError):
@@ -103,7 +105,13 @@ class ProcessCoverageTest(unittest.TestCase):
             process.cstr_step([.8, .5, 130, 125], [40, -8501])
 
     def test_provenance_and_task_input_contracts(self):
-        expected = {"analytical_interpretation", "reaction_progress_monitoring", "reactor_scale_modeling", "process_control", "process_impact_assessment"}
+        expected = {
+            "analytical_interpretation",
+            "reaction_progress_monitoring",
+            "reactor_scale_modeling",
+            "process_control",
+            "process_impact_assessment",
+        }
         self.assertTrue(expected <= set(self.catalog["task_ids"]))
         for table in self.tables.values():
             self.assertEqual(process.sha(process.ROOT / table["path"]), table["sha256"])

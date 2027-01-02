@@ -201,25 +201,31 @@ def main(argv=None):
                              'source_records': value['records'], 'heavy_element_balanced': value['heavy_balanced']}
                             for key, value in sorted(qc.items()))
     from synkit.Chem.Reaction.canon_rsmi import CanonRSMI
-    summary = {'schema': 'synrxn.aam-review-diagnostics.v1', 'partial_inputs': len(cases),
-               'partial_patterns': dict(patterns), 'canon_outcomes': dict(outcomes),
-               'canon_outcomes_by_pattern': {k: dict(v) for k, v in by_pattern.items()},
-               'import_qc_inputs': len(qc), 'qc_origin': 'local SIHUMIx importer, not author rejection labels',
-               'qc_failed_inputs': sum('qc_failed' in v['statuses'] for v in qc.values()),
-               'transport_only_inputs': sum(v['flags'] == {'transport_reaction'} for v in qc.values()),
-               'all_qc_source_records_heavy_balanced': all(v['heavy_balanced'] for v in qc.values()),
-               'qc_reason_sets': [{'flags': list(k), 'inputs': count} for k, count in
-                                  Counter(tuple(sorted(v['flags'])) for v in qc.values()).items()],
-               'pool_manifest_sha256': digest(args.pool / 'manifest.json'),
-               'versions': {n: version(n) for n in ['synkit', 'rdkit', 'networkx']},
-               'canon_source_sha256': digest(Path(inspect.getsourcefile(CanonRSMI))),
-               'stereo_ignored_in_working_copy': True,
-               'timeout_seconds': args.timeout, 'dataset_changed': False,
-               'implementation_sha256': {str(p.relative_to(ROOT)): digest(p) for p in [
-                   Path(__file__).resolve(), ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/sihumix.py',
-                   ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/sihumix_quality.py',
-                   ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
-                   ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py']}}
+    summary = {
+        'schema': 'synrxn.aam-review-diagnostics.v1', 'partial_inputs': len(cases), 'partial_patterns': dict(patterns),
+        'canon_outcomes': dict(outcomes), 'canon_outcomes_by_pattern': {k: dict(v)
+                                                                        for k, v in by_pattern.items()},
+        'import_qc_inputs': len(qc), 'qc_origin': 'local SIHUMIx importer, not author rejection labels',
+        'qc_failed_inputs': sum('qc_failed' in v['statuses'] for v in qc.values()),
+        'transport_only_inputs': sum(v['flags'] == {'transport_reaction'} for v in qc.values()),
+        'all_qc_source_records_heavy_balanced': all(v['heavy_balanced'] for v in qc.values()),
+        'qc_reason_sets': [{'flags': list(k), 'inputs': count} for k, count in Counter(
+            tuple(sorted(v['flags']))
+            for v in qc.values()).items()], 'pool_manifest_sha256': digest(args.pool / 'manifest.json'),
+        'versions': {n: version(n)
+                     for n in ['synkit', 'rdkit', 'networkx']},
+        'canon_source_sha256': digest(Path(inspect.getsourcefile(CanonRSMI))), 'stereo_ignored_in_working_copy': True,
+        'timeout_seconds': args.timeout, 'dataset_changed': False, 'implementation_sha256': {
+            str(p.relative_to(ROOT)): digest(p)
+            for p in [
+                Path(__file__).resolve(), ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/sihumix.py', ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/sihumix_quality.py', ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py', ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py'
+            ]
+        }
+    }
     write_json(args.output / 'summary.json', summary)
     write_json(args.output / 'manifest.json', {'files': {
         p.name: digest(p) for p in sorted(args.output.iterdir()) if p.name != 'manifest.json'}})

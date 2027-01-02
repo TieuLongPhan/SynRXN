@@ -14,7 +14,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 from synrxn.reconstruction.families.selectivity._normalize import build_hitea_chiral_resolution, build_regiosqm_eas
 
-def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
+
+def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hitea-input', type=Path)
     parser.add_argument('--regiosqm-dir', type=Path)
@@ -23,7 +24,8 @@ def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
     parser.add_argument('--dry-run', action='store_true')
     return parser.parse_args(list(argv) if argv is not None else None)
 
-def main(argv: Iterable[str] | None=None) -> int:
+
+def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     if not args.hitea_input and (not args.regiosqm_dir):
         raise SystemExit('provide --hitea-input and/or --regiosqm-dir')
@@ -44,10 +46,15 @@ def main(argv: Iterable[str] | None=None) -> int:
     merged = {report['dataset']: report for report in previous}
     merged.update({report['dataset']: report for report in reports})
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps({'schema_version': '1.0', 'datasets': list(merged.values())}, indent=2, sort_keys=True) + '\n', encoding='utf8')
+    args.report.write_text(
+        json.dumps({'schema_version': '1.0', 'datasets': list(merged.values())}, indent=2, sort_keys=True) + '\n',
+        encoding='utf8')
     for report in reports:
-        print(f"{report['dataset']}: {report['accepted_rows']} accepted, {report['quarantined_rows']} quarantined, {report['observed_labels']} observed labels")
+        print(f"{report['dataset']}: {report['accepted_rows']} accepted, {report['quarantined_rows']} quarantined, "
+              f"{report['observed_labels']} observed labels")
     return 0
+
+
 __configure_runtime(globals(), 'script/build_selectivity_dataset.py')
 if __name__ == '__main__':
     raise SystemExit(main())

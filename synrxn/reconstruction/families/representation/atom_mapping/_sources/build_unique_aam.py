@@ -20,7 +20,11 @@ from synrxn.reconstruction.paths import REPO as ROOT, source_path, repo_path
 from synrxn.reconstruction.families.representation.atom_mapping._sources import audit_aam_overlap as audit
 from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import csv_writer
 from synrxn.reconstruction.families.representation.atom_mapping._sources import aam_overlap_chem as chem
-from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import digest, read_registry, write_json
+from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import (
+    digest,
+    read_registry,
+    write_json,
+)
 
 SCHEMA = 'synrxn.aam-unique.v5'
 INVENTORY = ['r_id', 'rxn', 'status', 'quality_flags', 'source_records', 'sources', 'heavy_its_classes',
@@ -559,9 +563,12 @@ def main(argv=None):
         raise ValueError('Source tables changed during unique AAM construction')
     if digest(args.audit / 'manifest.json') != audit_pin:
         raise ValueError('Overlap audit changed during unique AAM construction')
-    implementation = [Path(__file__).resolve(), ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_overlap.py',
-                      ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
-                      ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py']
+    implementation = [
+        Path(__file__).resolve(),
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_overlap.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py'
+    ]
     summary = {'schema': SCHEMA, 'totals': dict(totals), 'by_source': {k: dict(v) for k, v in by_source.items()},
                'source_counts': {e['name']: e['rows'] for e in entries}, 'source_sha256': upstream['source_sha256'],
                'audit_manifest_sha256': audit_pin, 'registry_sha256': digest(args.registry),

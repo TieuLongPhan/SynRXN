@@ -27,10 +27,12 @@ def rdb19(ctx):
             targets = ["DeltaG_ET_gas_molar_kcal_mol", "DeltaG_EP_gas_molar_kcal_mol",
                        "DeltaDeltaG_ET_solv_molar_kcal_mol", "DeltaDeltaG_EP_solv_molar_kcal_mol",
                        "DeltaG_ET_soln_molar_kcal_mol", "DeltaG_EP_soln_molar_kcal_mol"]
-            ctx.emit("solvent_panel", rows(), unit="reaction-direction-resonance-solvent calculation", assets=[name], tasks={
-                "solvent_effects": {"inputs": ["rxn_smi", "solvent_smi", "direction"], "targets": targets}},
+            ctx.emit(
+                "solvent_panel", rows(), unit="reaction-direction-resonance-solvent calculation", assets=[name],
+                tasks={"solvent_effects": {"inputs": ["rxn_smi", "solvent_smi", "direction"],
+                                           "targets": targets}},
                 units={k: "kcal/mol" for k in targets},
-                qualification="All solvents, directions and resonance variants share the source reaction parent. Smaller source subsets are not added as independent observations.")
+                qualification="All solvents, directions and resonance variants share the source reaction parent. "
+                "Smaller source subsets are not added as independent observations.")
         if not primary:
             raise ValueError("RDB19 primary CSV absent from archive")
-

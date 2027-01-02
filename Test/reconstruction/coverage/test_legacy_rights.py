@@ -20,7 +20,12 @@ class LegacyRightsAudit(unittest.TestCase):
         self.assertEqual(len({(r["namespace"], r["key"]) for r in rows}), 65)
         self.assertTrue(all(r["evidence_ids"] and r["reason"] and r["data_sha256"] for r in rows))
         for row in rows:
-            if row["status"] in {"declared_only", "license_conflict", 'original_grant_unverified', 'upstream_database_terms_unverified'}:
+            if row["status"] in {
+                "declared_only",
+                "license_conflict",
+                'original_grant_unverified',
+                'upstream_database_terms_unverified',
+            }:
                 self.assertFalse(row["release_eligible"])
             else:
                 self.assertTrue(row["status"].startswith("verified_"))
@@ -28,7 +33,10 @@ class LegacyRightsAudit(unittest.TestCase):
     def test_snapshots_are_exact_and_article_data_restrictions_are_not_laundered(self):
         for evidence in self.evidence.values():
             if evidence["status"] == "captured":
-                self.assertEqual(hashlib.sha256(physical_path(evidence["path"], repo=REPO).read_bytes()).hexdigest(), evidence["sha256"])
+                self.assertEqual(
+                    hashlib.sha256(physical_path(evidence["path"], repo=REPO).read_bytes()).hexdigest(),
+                    evidence["sha256"],
+                )
         native = json.loads(physical_path(self.evidence["autotst_kinetic_si_grant"]["path"], repo=REPO).read_text())
         self.assertEqual(native["license"]["name"], "CC BY-NC 4.0")
         lograte = next(r for r in self.audit["tables"] if r["key"] == "property/lograte")
@@ -62,9 +70,20 @@ class LegacyRightsAudit(unittest.TestCase):
         self.assertEqual(row['partition'], 'noncommercial_educational')
         self.assertFalse(row['commercial_use_allowed'])
         grants = [self.evidence[name] for name in row['grant_source_evidence_ids']]
-        self.assertTrue(any(_grant_matches(physical_path(e['path'], repo=REPO).read_bytes(), e['url'], PNAS_EDUCATIONAL) for e in grants))
-        self.assertTrue(all(not _grant_matches(physical_path(e['path'], repo=REPO).read_bytes(), e['url'], 'CC-BY-NC-4.0') for e in grants))
+        self.assertTrue(
+            any(
+                _grant_matches(physical_path(e['path'], repo=REPO).read_bytes(), e['url'], PNAS_EDUCATIONAL)
+                for e in grants
+            )
+        )
+        self.assertTrue(
+            all(
+                not _grant_matches(physical_path(e['path'], repo=REPO).read_bytes(), e['url'], 'CC-BY-NC-4.0')
+                for e in grants
+            )
+        )
         self.assertEqual(row['previous_audit_decision']['status'], 'original_grant_unverified')
 
 
-if __name__ == "__main__": unittest.main()
+if __name__ == "__main__":
+    unittest.main()

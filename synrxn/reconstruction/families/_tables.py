@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import json
 import os
 from pathlib import Path
 import shutil
@@ -53,31 +52,43 @@ def table_plan(repo, selected, families, tasks, select_all):
                       for t in catalogs[branch][1]['tables']]
     expansion_closure = sorted(t['key'] for t in expansion_catalog['tables'] if t['source_id'] in expansion_sources)
     primary = [t for t in tables if t['role'] != 'overlapping_view']
-    return {'schema': 'synrxn.scope-plan.v1',
-            'selection': {'families': sorted(set(families)), 'tasks': sorted(set(tasks)), 'all': select_all},
-            'task_ids': [t['id'] for t in selected],
-            'family_ids': sorted({t['family_id'] for t in selected}),
-            'tables': tables, 'bindings': bindings,
-            'counts': {'families': len({t['family_id'] for t in selected}), 'tasks': len(selected),
-                       'unique_tables': len(tables), 'primary_tables': len(primary),
-                       'overlapping_views': len(tables) - len(primary),
-                       'stored_source_rows': sum(t['expected_rows'] for t in tables),
-                       'primary_source_rows': sum(t['expected_rows'] for t in primary),
-                       'task_table_bindings': len(bindings),
-                       'release_eligible_bindings': sum(bool(b.get('release_eligible', True)) for b in bindings)},
-            'coverage_adapters': sorted(coverage_owners),
-            'coverage_output_adapter_closure': sorted(owners),
-            'coverage_branches': closure_branches, 'coverage_closure_table_keys': sorted(closure_tables),
-            'expansion_sources': sorted(expansion_sources),
-            'expansion_closure_table_keys': expansion_closure,
-            'canonical_reproduction': 'frozen inputs verified; native importers are not run',
-            'counting_policy': 'Source-table rows retain their native units; tables and task bindings can overlap. Not globally unique reactions.',
-            'predictive_models_run': 0}
+    return {
+        'schema': 'synrxn.scope-plan.v1',
+        'selection': {'families': sorted(set(families)), 'tasks': sorted(set(tasks)), 'all': select_all},
+        'task_ids': [t['id'] for t in selected],
+        'family_ids': sorted({t['family_id'] for t in selected}),
+        'tables': tables,
+        'bindings': bindings,
+        'counts': {
+            'families': len({t['family_id'] for t in selected}),
+            'tasks': len(selected),
+            'unique_tables': len(tables),
+            'primary_tables': len(primary),
+            'overlapping_views': len(tables) - len(primary),
+            'stored_source_rows': sum(t['expected_rows'] for t in tables),
+            'primary_source_rows': sum(t['expected_rows'] for t in primary),
+            'task_table_bindings': len(bindings),
+            'release_eligible_bindings': sum(bool(b.get('release_eligible', True)) for b in bindings),
+        },
+        'coverage_adapters': sorted(coverage_owners),
+        'coverage_output_adapter_closure': sorted(owners),
+        'coverage_branches': closure_branches,
+        'coverage_closure_table_keys': sorted(closure_tables),
+        'expansion_sources': sorted(expansion_sources),
+        'expansion_closure_table_keys': expansion_closure,
+        'canonical_reproduction': 'frozen inputs verified; native importers are not run',
+        'counting_policy': (
+            'Source-table rows retain their native units; tables and task bindings can overlap. Not globally '
+            'unique reactions.'
+        ),
+        'predictive_models_run': 0,
+    }
 
 
 def dependency_records(plan, repo):
     """Select checksum-pinned metadata, code and known native dependencies."""
     pins = {}
+
     def add(path, digest=None, size=None, namespace='metadata'):
         path = Path(path)
         relative = path.as_posix()
@@ -211,19 +222,37 @@ def rebuild_expansion(sources, output, repo=REPO):
         for key in sorted(set(expected) | set(observed)):
             a, b = expected.get(key), observed.get(key)
             actual = reproduce.sha(workspace / 'Data/expansion' / b['path']) if b else None
-            comparisons.append({'key': key, 'status': 'verified' if a and b and a == b and actual == a['sha256'] else 'failed',
-                                'expected_sha256': a['sha256'] if a else None, 'observed_sha256': actual,
-                                'table_contract_identical': a == b})
+            comparisons.append({
+                'key': key, 'status': 'verified' if a and b and a == b and actual == a['sha256'] else 'failed',
+                'expected_sha256': a['sha256'] if a else None, 'observed_sha256': actual,
+                'table_contract_identical': a == b
+            })
         changed = [name for name, before in source_stats.items() if before !=
                    _source_stamp(reproduce.local_path(repo, name))]
         expected_issues = [issue for issue in frozen.get('issues', []) if issue['source_id'] in sources]
         issues = generated.get('issues', [])
-        manifest = {'schema': 'synrxn.scope-expansion-rebuild.v1', 'sources': list(sources),
-                    'command': command, 'returncode': result.returncode, 'comparisons': comparisons,
-                    'changed_native_inputs': changed, 'issues': issues, 'expected_issues': expected_issues,
-                    'catalog_comparison': 'Exact table contracts and output bytes; run timestamp/environment are recorded separately.',
-                    'status': 'passed' if result.returncode == 0 and comparisons and not changed and
-                    all(t['status'] == 'verified' for t in comparisons) and issues == expected_issues else 'failed'}
+        manifest = {
+            'schema': 'synrxn.scope-expansion-rebuild.v1',
+            'sources': list(sources),
+            'command': command,
+            'returncode': result.returncode,
+            'comparisons': comparisons,
+            'changed_native_inputs': changed,
+            'issues': issues,
+            'expected_issues': expected_issues,
+            'catalog_comparison': (
+                'Exact table contracts and output bytes; run timestamp/environment are recorded separately.'
+            ),
+            'status': (
+                'passed'
+                if result.returncode == 0
+                and comparisons
+                and not changed
+                and all(t['status'] == 'verified' for t in comparisons)
+                and issues == expected_issues
+                else 'failed'
+            ),
+        }
         reproduce.write_json(output / 'manifest.json', manifest)
         return manifest
     finally:
@@ -235,9 +264,13 @@ def run_scope(plan, output, mode='verify', check_rows=False, repo=REPO, *, build
     if mode not in {'verify', 'rebuild'}:
         raise ValueError('Unknown reproduction mode')
     repo, output = Path(repo).resolve(), Path(output).resolve()
-    protected = [repo / p for p in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature'] ]
+    protected = [
+        repo / p for p in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature']
+    ]
     cache_input = output.is_relative_to(repo / '.cache') and not output.is_relative_to(repo / '.cache/synrxn/runs')
-    if output == repo or cache_input or any(output.is_relative_to(p) for p in protected) or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
+    if output == repo or cache_input or any(output.is_relative_to(p)
+                                            for p in protected) or (output.exists() and
+                                                                    (not output.is_dir() or any(output.iterdir()))):
         raise ValueError('Use a new or empty report directory outside code/data/cache trees')
     output.mkdir(parents=True, exist_ok=True)
     manifest = {'schema': 'synrxn.scope-reproduction.v1', 'status': 'running', 'mode': mode,
@@ -280,12 +313,14 @@ def run_scope(plan, output, mode='verify', check_rows=False, repo=REPO, *, build
                 raise ValueError('Table rebuild differs; inspect table_comparison.json')
         if mode == 'rebuild' and plan['expansion_sources']:
             result = rebuild_expansion(plan['expansion_sources'], output / 'expansion_rebuild', repo)
-            manifest['steps'].append({'id': 'expansion_rebuild', 'status': result['status'], 'sources': plan['expansion_sources']})
+            manifest['steps'].append(
+                {'id': 'expansion_rebuild', 'status': result['status'], 'sources': plan['expansion_sources']})
             if result['status'] != 'passed':
                 raise ValueError('Expansion rebuild differs; inspect expansion_rebuild/manifest.json')
         if mode == 'rebuild' and plan['coverage_adapters']:
             result = rebuild.rebuild(output / 'coverage_rebuild', repo, plan['coverage_adapters'])
-            manifest['steps'].append({'id': 'coverage_rebuild', 'status': result['status'], 'adapters': plan['coverage_adapters']})
+            manifest['steps'].append(
+                {'id': 'coverage_rebuild', 'status': result['status'], 'adapters': plan['coverage_adapters']})
             if result['status'] != 'passed':
                 raise ValueError('Coverage rebuild differs; inspect coverage_rebuild/manifest.json')
         identities = {(t['namespace'], t['key']) for t in plan['tables']}
@@ -293,7 +328,7 @@ def run_scope(plan, output, mode='verify', check_rows=False, repo=REPO, *, build
             from synrxn.reconstruction.families.outcomes.reaction_success import _bh_hte_ood as ncs
             result = ncs.prepare(ncs.find_source(), output / 'ncs_yield')
             comparisons = reproduce.compare_artifacts(repo / 'kdd/case_studies/ncs_yield', output / 'ncs_yield',
-                                                     ['native_splits.csv', 'success_targets.csv', 'report.json'])
+                                                      ['native_splits.csv', 'success_targets.csv', 'report.json'])
             reproduce.write_json(output / 'ncs_yield/comparisons.json', comparisons)
             status = 'passed' if all(c['status'] == 'verified' for c in comparisons) else 'failed'
             manifest['steps'].append({'id': 'ncs_splits_and_scoring_targets', 'status': status,
@@ -305,15 +340,19 @@ def run_scope(plan, output, mode='verify', check_rows=False, repo=REPO, *, build
             regenerated.update(('expansion', key) for key in plan['expansion_closure_table_keys'])
             manifest['regenerated_selected_tables'] = len(identities & regenerated)
             manifest['regenerated_closure_tables'] = len(regenerated)
-            manifest['extra_regenerated_table_keys'] = [namespace + ':' + key for namespace, key in sorted(regenerated - identities)]
+            manifest['extra_regenerated_table_keys'] = [
+                namespace + ':' + key for namespace, key in sorted(regenerated - identities)
+            ]
         manifest['physical_post_run_changes'] = reproduce.physical_snapshot_changes(snapshots, repo)
         manifest['dependency_post_run_changes'] = list(manifest['physical_post_run_changes'])
         for record in records:
-            if record['namespace'] != 'native_source' and reproduce.sha(reproduce.local_path(repo, record['path'])) != record['expected_sha256']:
+            if record['namespace'] != 'native_source' and reproduce.sha(reproduce.local_path(
+                    repo, record['path'])) != record['expected_sha256']:
                 manifest['dependency_post_run_changes'].append(record['path'])
         for record in input_checks:
             stat = reproduce.local_path(repo, record['path']).stat()
-            if (stat.st_size, stat.st_mtime_ns, stat.st_ino) != (record['observed_bytes'], record['observed_mtime_ns'], record['observed_inode']):
+            if (stat.st_size, stat.st_mtime_ns, stat.st_ino) != (record['observed_bytes'], record['observed_mtime_ns'],
+                                                                 record['observed_inode']):
                 manifest['dependency_post_run_changes'].append(record['path'])
         manifest['dependency_post_run_changes'] = sorted(set(manifest['dependency_post_run_changes']))
         if manifest['dependency_post_run_changes']:
@@ -323,7 +362,9 @@ def run_scope(plan, output, mode='verify', check_rows=False, repo=REPO, *, build
         manifest['status'] = 'failed'
         manifest['errors'].append(type(error).__name__ + ': ' + str(error))
     manifest['finished_at'] = datetime.now(timezone.utc).isoformat()
-    manifest['reproduction_scope'] = ('Selected source artifacts verified; no observations regenerated.' if mode == 'verify'
-        else 'Supported source adapters and task companions regenerated; canonical release tables remain verified frozen inputs.')
+    manifest['reproduction_scope'] = (
+        'Selected source artifacts verified; no observations regenerated.' if mode == 'verify' else
+        'Supported source adapters and task companions regenerated; canonical release tables remain verified '
+        'frozen inputs.')
     reproduce.write_json(output / 'manifest.json', manifest)
     return manifest

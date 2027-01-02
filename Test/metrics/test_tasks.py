@@ -30,12 +30,21 @@ def test_every_registered_scientific_task_has_a_metric_profile():
         for variant in profile.variants.values():
             assert variant.requirements and variant.interpretation and variant.unit_policy
             assert variant.primary_metric and variant.primary_metric != variant.secondary_metric
-            assert set(variant.metrics.values()) <= {'minimize', 'maximize', 'declared_by_maximize', 'coverage', 'curve', 'diagnostic'}
+            assert set(variant.metrics.values()) <= {
+                'minimize',
+                'maximize',
+                'declared_by_maximize',
+                'coverage',
+                'curve',
+                'diagnostic',
+            }
         json.dumps(profile.as_dict())
 
 
 def test_audit_reports_missing_extra_and_mismatched_families():
-    audit = metric_protocol_coverage({'tasks': [{'id': 'yield_conversion', 'family_id': 'wrong'}, {'id': 'absent', 'family_id': 'outcomes'}]})
+    audit = metric_protocol_coverage(
+        {'tasks': [{'id': 'yield_conversion', 'family_id': 'wrong'}, {'id': 'absent', 'family_id': 'outcomes'}]}
+    )
     assert not audit['complete']
     assert audit['missing_task_ids'] == ['absent']
     assert audit['family_mismatches'] == ['yield_conversion']
@@ -43,7 +52,10 @@ def test_audit_reports_missing_extra_and_mismatched_families():
 
 
 def test_discovery_does_not_import_numeric_or_chemical_backends():
-    code = "from synrxn.metrics import list_task_metrics; import sys; assert len(list_task_metrics()) == 41; assert not any(n in sys.modules for n in ('numpy', 'pandas', 'rdkit', 'sklearn', 'synkit'))"
+    code = (
+        "from synrxn.metrics import list_task_metrics; import sys; assert len(list_task_metrics()) == 41; assert not"
+        " any(n in sys.modules for n in ('numpy', 'pandas', 'rdkit', 'sklearn', 'synkit'))"
+    )
     subprocess.run([sys.executable, '-S', '-c', code], cwd=REPO, check=True)
 
 
@@ -61,7 +73,14 @@ def test_task_dispatch_requires_unit_and_rejects_unrecognized_context():
 
 
 def test_native_errors_keep_missing_outputs_visible_and_constant_r2_undefined():
-    result = evaluate_task('yield_conversion', [1, 2, 3], [2, None, 3], unit='yield percentage points', source_id='fixture', cohort_id='held-out')
+    result = evaluate_task(
+        'yield_conversion',
+        [1, 2, 3],
+        [2, None, 3],
+        unit='yield percentage points',
+        source_id='fixture',
+        cohort_id='held-out',
+    )
     m = result['metrics']
     assert m['coverage'] == pytest.approx(2/3)
     assert m['error_denominator'] == 2 and m['eligible_count'] == 3
@@ -81,7 +100,9 @@ def test_signed_direction_requires_explicit_signed_target_and_excludes_zero_refe
     result = score.regression([-1, 1, 0], [-2, 0, 9], unit='native delta', signed=True)
     assert result['direction_accuracy'] == .5
     assert result['direction_denominator'] == 2
-    assert evaluate_task('mutation_effects', [-1, 1], [-1, 1], unit='native delta')['metrics']['direction_accuracy'] == 1
+    assert (
+        evaluate_task('mutation_effects', [-1, 1], [-1, 1], unit='native delta')['metrics']['direction_accuracy'] == 1
+    )
 
 
 @pytest.mark.parametrize('reference,prediction', [([], []), ([1], []), ([float('nan')], [0]), ([None], [0])])
@@ -218,7 +239,13 @@ def test_positive_only_sources_default_to_observed_ranking_without_implied_negat
 
 
 def test_measured_oracle_replays_budgets_without_unmeasured_imputation():
-    m = score.observed_optimization([{'a': -2., 'b': 3., 'c': 1.}], [['bad', 'a', 'b', 'b']], budgets=(1, 2, 3, 4), unit='native response', hit_threshold=2)
+    m = score.observed_optimization(
+        [{'a': -2.0, 'b': 3.0, 'c': 1.0}],
+        [['bad', 'a', 'b', 'b']],
+        budgets=(1, 2, 3, 4),
+        unit='native response',
+        hit_threshold=2,
+    )
     assert m['budgets'][1]['mean_best_response'] is None
     assert m['budgets'][1]['coverage'] == 0 and m['budgets'][1]['hit_rate'] == 0
     assert m['budgets'][2]['mean_observed_regret'] == 5
@@ -229,7 +256,9 @@ def test_measured_oracle_replays_budgets_without_unmeasured_imputation():
 
 
 def test_measured_oracle_minimization_direction_is_explicit():
-    m = score.observed_optimization([{'a': 1., 'b': 4.}], [['b', 'a']], budgets=(1, 2), maximize=False, unit='cost', hit_threshold=2)
+    m = score.observed_optimization(
+        [{'a': 1.0, 'b': 4.0}], [['b', 'a']], budgets=(1, 2), maximize=False, unit='cost', hit_threshold=2
+    )
     assert m['budgets'][1]['mean_observed_regret'] == 3
     assert m['budgets'][2]['mean_observed_regret'] == 0
     assert m['budgets'][2]['hit_rate'] == 1
@@ -292,7 +321,9 @@ def test_scope_recovery_requires_groups_and_uses_declared_hit_direction():
     assert minimized['per_panel'][0]['budgets'][1]['scope_hit_group_denominator'] == 1
 
 
-@pytest.mark.parametrize('groups', [[], [{}], [None], [{'a': ''}], [{'a': None}], [{'a': 'A', 'extra': 'B'}], {'a': 'A'}])
+@pytest.mark.parametrize(
+    'groups', [[], [{}], [None], [{'a': ''}], [{'a': None}], [{'a': 'A', 'extra': 'B'}], {'a': 'A'}]
+)
 def test_scope_recovery_rejects_incomplete_or_malformed_parent_mappings(groups):
     with pytest.raises(ValueError, match='candidate_groups'):
         score.observed_optimization([{'a': 1}], [['a']], candidate_groups=groups,
@@ -358,7 +389,9 @@ def test_geometry_aligns_rigid_motion_and_only_declared_atom_permutations():
     assert m['mean_aligned_rmsd'] == pytest.approx(0, abs=1e-12)
     swapped = moved[[1, 0, 2, 3]]
     assert score.geometry([truth], [swapped], unit='angstrom')['mean_aligned_rmsd'] > .01
-    assert score.geometry([truth], [swapped], unit='angstrom', permutations=[[[1, 0, 2, 3]]])['mean_aligned_rmsd'] == pytest.approx(0, abs=1e-12)
+    assert score.geometry([truth], [swapped], unit='angstrom', permutations=[[[1, 0, 2, 3]]])[
+        'mean_aligned_rmsd'
+    ] == pytest.approx(0, abs=1e-12)
     reflected = truth * [-1, 1, 1]
     assert score.geometry([truth], [reflected], unit='angstrom')['mean_aligned_rmsd'] > .01
 
@@ -371,7 +404,13 @@ def test_geometry_rejects_invalid_reference_correspondences_and_reports_missing_
 
 
 def test_native_time_integration_and_partial_trajectory_denominators():
-    m = score.trajectory([[0, 0, 0], [1, 1, 1]], [[1, 1, 1], [1, None, 1]], times=[[0, 1, 3], [0, 1, 3]], unit='concentration', time_unit='s')
+    m = score.trajectory(
+        [[0, 0, 0], [1, 1, 1]],
+        [[1, 1, 1], [1, None, 1]],
+        times=[[0, 1, 3], [0, 1, 3]],
+        unit='concentration',
+        time_unit='s',
+    )
     assert m['coverage'] == .5 and m['macro_rmse'] == 1
     assert m['mean_integrated_squared_error'] == 3
     assert m['per_trajectory'][1]['coverage'] == pytest.approx(2/3)
@@ -380,7 +419,17 @@ def test_native_time_integration_and_partial_trajectory_denominators():
 
 
 def test_control_reports_native_effort_and_sampled_violations_separately():
-    m = score.control([[0, 0, 0]], [[1, 1, 1]], times=[[0, 1, 2]], unit='mol/L', time_unit='s', actions=[[0, 2, 0]], action_unit='flow', action_bounds=(0, 1), state_bounds=(0, .5))
+    m = score.control(
+        [[0, 0, 0]],
+        [[1, 1, 1]],
+        times=[[0, 1, 2]],
+        unit='mol/L',
+        time_unit='s',
+        actions=[[0, 2, 0]],
+        action_unit='flow',
+        action_bounds=(0, 1),
+        state_bounds=(0, 0.5),
+    )
     assert m['mean_integrated_squared_error'] == 2
     assert m['control_records'][0]['integrated_squared_action'] == 4
     assert m['control_records'][0]['action_bound_violations'] == 1
@@ -412,7 +461,12 @@ def test_residue_probability_macro_ap_uses_only_complete_qualified_proteins():
 
 
 def test_energy_and_force_errors_keep_separate_units_and_component_denominators():
-    m = score.energy_forces({'energy': [1, 2], 'forces': [[[1, 0, 0]], [[0, 1, 0]]]}, {'energy': [2, 2], 'forces': [[[2, 0, 0]], [[0, 1, 0]]]}, energy_unit='eV', force_unit='eV/angstrom')
+    m = score.energy_forces(
+        {'energy': [1, 2], 'forces': [[[1, 0, 0]], [[0, 1, 0]]]},
+        {'energy': [2, 2], 'forces': [[[2, 0, 0]], [[0, 1, 0]]]},
+        energy_unit='eV',
+        force_unit='eV/angstrom',
+    )
     assert m['energy']['mae'] == .5
     assert m['force_components']['mae'] == pytest.approx(1/6)
     assert m['force_components']['error_denominator'] == 6
@@ -438,10 +492,38 @@ def test_energy_force_reference_frames_must_align_and_partial_frames_are_explici
 
 def test_forward_and_mapping_reference_contracts_cannot_be_swapped():
     from synrxn.benchmarks.contracts import OUTCOME_POLICY, ReferenceRecord, TaskContract
-    contract = TaskContract('forward.fixture', '1', 'forward', ('reactants',), 'reported_product_multiset', OUTCOME_POLICY, ('test_review',), status='runnable')
-    ref = ReferenceRecord(reference_id='r', observation_id='o', revision=1, source_record_id='s', evidence_tier='test_review', resolution='accepted', evidence_locators=('fixture',), task_eligibility={'forward': True}, accepted_outcomes=(('CO',),))
-    instances = [dict(instance_id='i', reference_id='r', reference_revision=1, observation_id='o', inputs={'reactants': 'C'})]
-    m = evaluate_task('forward_prediction', [ref], [dict(instance_id='i', status='ok', candidates=['CO'])], instances=instances, contract=contract)
+
+    contract = TaskContract(
+        'forward.fixture',
+        '1',
+        'forward',
+        ('reactants',),
+        'reported_product_multiset',
+        OUTCOME_POLICY,
+        ('test_review',),
+        status='runnable',
+    )
+    ref = ReferenceRecord(
+        reference_id='r',
+        observation_id='o',
+        revision=1,
+        source_record_id='s',
+        evidence_tier='test_review',
+        resolution='accepted',
+        evidence_locators=('fixture',),
+        task_eligibility={'forward': True},
+        accepted_outcomes=(('CO',),),
+    )
+    instances = [
+        dict(instance_id='i', reference_id='r', reference_revision=1, observation_id='o', inputs={'reactants': 'C'})
+    ]
+    m = evaluate_task(
+        'forward_prediction',
+        [ref],
+        [dict(instance_id='i', status='ok', candidates=['CO'])],
+        instances=instances,
+        contract=contract,
+    )
     assert m['metrics']['top1_accuracy'] == 1
     with pytest.raises(ValueError, match='does not match'):
         evaluate_task('atom_mapping', [ref], [], instances=instances, contract=contract)
@@ -455,26 +537,48 @@ def test_selected_label_probability_defines_confidence_at_nondefault_threshold()
     assert m['selective_risk_coverage'][-1]['confidence_threshold'] == pytest.approx(.3)
 
 
-@pytest.mark.parametrize('task_id', [task for task, p in list_task_metrics().items() if p.variants[p.default_variant].scorer not in {'reference_contract', 'mechanism'}])
+@pytest.mark.parametrize(
+    'task_id',
+    [
+        task
+        for task, p in list_task_metrics().items()
+        if p.variants[p.default_variant].scorer not in {'reference_contract', 'mechanism'}
+    ],
+)
 def test_each_nonchemical_default_dispatches_with_its_declared_input_schema(task_id):
     profile = get_task_metrics(task_id)
     kind = profile.variants[profile.default_variant].scorer
     unit = {'unit': 'source-native'}
     samples = {
-        'regression': ([1., 2.], [1., 2.], unit),
+        'regression': ([1.0, 2.0], [1.0, 2.0], unit),
         'classification': (['a', 'b'], ['a', 'b'], {}),
-        'binary': ([0, 1], [.1, .9], {}),
+        'binary': ([0, 1], [0.1, 0.9], {}),
         'set_recovery': ([{'a'}, {'b'}], [{'a'}, {'b'}], {}),
         'ranked_retrieval': ([{'a': 1, 'b': 0}], [['a']], {}),
         'observed_optimization': ([{'a': 1, 'b': 2}], [['a', 'b']], unit),
         'sequence_recovery': ([['add', 'heat']], [['add', 'heat']], {}),
-        'composition': ([[.5, .5]], [[.5, .5]], unit),
+        'composition': ([[0.5, 0.5]], [[0.5, 0.5]], unit),
         'clustering': ([0, 0, 1, 1], [4, 4, 8, 8], {}),
         'geometry': ([[[0, 0, 0], [1, 0, 0]]], [[[0, 0, 0], [1, 0, 0]]], unit),
         'trajectory': ([[0, 1]], [[0, 1]], {**unit, 'times': [[0, 1]], 'time_unit': 's'}),
-        'control': ([[0, 1]], [[0, 1]], {**unit, 'times': [[0, 1]], 'time_unit': 's', 'actions': [[0, 0]], 'action_unit': 'native-action', 'action_bounds': (0, 1)}),
-        'residue_probabilities': ([[0, 1]], [[.1, .9]], {'threshold': .5, 'bins': 2}),
-        'energy_forces': ({'energy': [1], 'forces': [[[1, 0, 0]]]}, {'energy': [1], 'forces': [[[1, 0, 0]]]}, {'energy_unit': 'eV', 'force_unit': 'eV/angstrom'}),
+        'control': (
+            [[0, 1]],
+            [[0, 1]],
+            {
+                **unit,
+                'times': [[0, 1]],
+                'time_unit': 's',
+                'actions': [[0, 0]],
+                'action_unit': 'native-action',
+                'action_bounds': (0, 1),
+            },
+        ),
+        'residue_probabilities': ([[0, 1]], [[0.1, 0.9]], {'threshold': 0.5, 'bins': 2}),
+        'energy_forces': (
+            {'energy': [1], 'forces': [[[1, 0, 0]]]},
+            {'energy': [1], 'forces': [[[1, 0, 0]]]},
+            {'energy_unit': 'eV', 'force_unit': 'eV/angstrom'},
+        ),
     }
     reference, prediction, context = samples[kind]
     result = evaluate_task(task_id, reference, prediction, **context)
@@ -485,10 +589,45 @@ def test_each_nonchemical_default_dispatches_with_its_declared_input_schema(task
 
 def test_atom_mapping_dispatch_uses_the_existing_symmetry_aware_reference_contract():
     from synrxn.benchmarks.contracts import MAPPING_POLICY, ReferenceRecord, TaskContract
-    contract = TaskContract('mapping.fixture', '1', 'mapping', ('reactants', 'products'), 'complete_correspondence', MAPPING_POLICY, ('test_review',), status='runnable')
-    ref = ReferenceRecord(reference_id='r', observation_id='o', revision=1, source_record_id='s', evidence_tier='test_review', resolution='accepted', evidence_locators=('fixture',), task_eligibility={'mapping': True}, accepted_correspondences=((0, 1),), review_events=({'reviewer': 'fixture'},))
-    instances = [dict(instance_id='i', reference_id='r', reference_revision=1, observation_id='o', inputs={'reactants': 'CC', 'products': 'CC'})]
-    m = evaluate_task('atom_mapping', [ref], [dict(instance_id='i', status='ok', candidates=[[1, 0]])], instances=instances, contract=contract)
+
+    contract = TaskContract(
+        'mapping.fixture',
+        '1',
+        'mapping',
+        ('reactants', 'products'),
+        'complete_correspondence',
+        MAPPING_POLICY,
+        ('test_review',),
+        status='runnable',
+    )
+    ref = ReferenceRecord(
+        reference_id='r',
+        observation_id='o',
+        revision=1,
+        source_record_id='s',
+        evidence_tier='test_review',
+        resolution='accepted',
+        evidence_locators=('fixture',),
+        task_eligibility={'mapping': True},
+        accepted_correspondences=((0, 1),),
+        review_events=({'reviewer': 'fixture'},),
+    )
+    instances = [
+        dict(
+            instance_id='i',
+            reference_id='r',
+            reference_revision=1,
+            observation_id='o',
+            inputs={'reactants': 'CC', 'products': 'CC'},
+        )
+    ]
+    m = evaluate_task(
+        'atom_mapping',
+        [ref],
+        [dict(instance_id='i', status='ok', candidates=[[1, 0]])],
+        instances=instances,
+        contract=contract,
+    )
     assert m['metrics']['top1_accuracy'] == 1
 
 

@@ -228,6 +228,10 @@ th button:hover { color: var(--accent); }
 .grid tr[aria-selected=true] .structure { background: var(--accent-bg); }
 .grid th.structure { z-index: 2; background: var(--subtle); padding-block: 7px; }
 .grid .structure img { display: block; width: 300px; height: 84px; }
+.grid .structure img.cdk { object-fit: contain; mix-blend-mode: multiply; } /* drops the white canvas on a selected row */
+.dark .grid .structure img.cdk { mix-blend-mode: screen; }
+.grid td.structure small { display: block; color: var(--muted); font-size: 12px; text-align: center; }
+.grid th.structure small { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .pager { flex: none; display: flex; align-items: center; gap: 12px; margin: 0 -32px; padding: 8px 32px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .pager > :first-child { margin-right: auto; }
 .pager .control { height: 30px; }
@@ -486,3 +490,5 @@ pre { margin: 0; padding: 14px 16px; background: var(--subtle); overflow-x: auto
 .guide-layout .submit-page table { max-width: 900px; }
 @media (min-width: 901px) { .guide-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; } }
 @media (max-width: 900px) { .guide-nav { order: 0; } .guide-families { display: none; } }
+
+.family-tasks tr.more td { border-top: 0; }

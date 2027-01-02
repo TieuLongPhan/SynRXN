@@ -10,7 +10,14 @@ from synkit.Chem.Reaction.standardize import Standardize
 from synkit.Chem.Reaction.canon_rsmi import CanonRSMI
 log = logging.getLogger(__name__)
 
-def process_aam(entries: Iterable[Dict[str, Any]], *, rxn_fn: Optional[Callable[[Any], Any]]=None, canon_fn: Optional[Callable[[Any], Any]]=None, std: Optional[Standardize]=None, canon: Optional[CanonRSMI]=None, reactions_key: str='reactions', rxn_key: str='rxn', gt_key: str='ground_truth', inplace: bool=False, swallow_exceptions: bool=True, return_failures: bool=False, progress: bool=True, progress_desc: Optional[str]=None, progress_disable: Optional[bool]=False) -> Union[List[Dict[str, Any]], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]:
+
+def process_aam(
+    entries: Iterable[Dict[str, Any]], *, rxn_fn: Optional[Callable[[Any], Any]] = None,
+    canon_fn: Optional[Callable[[Any], Any]] = None, std: Optional[Standardize] = None,
+    canon: Optional[CanonRSMI] = None, reactions_key: str = 'reactions', rxn_key: str = 'rxn',
+    gt_key: str = 'ground_truth', inplace: bool = False, swallow_exceptions: bool = True, return_failures: bool = False,
+    progress: bool = True, progress_desc: Optional[str] = None, progress_disable: Optional[bool] = False
+) -> Union[List[Dict[str, Any]], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]:
     if inplace:
         working: List[Dict[str, Any]] = entries
     else:
@@ -18,7 +25,9 @@ def process_aam(entries: Iterable[Dict[str, Any]], *, rxn_fn: Optional[Callable[
     if rxn_fn is None:
         if std is None:
             std = Standardize()
-        rxn_fn = lambda reactions: std.fit(reactions)
+
+        def rxn_fn(reactions):
+            return std.fit(reactions)
     if canon_fn is None:
         if canon is None:
             canon = CanonRSMI(backend='wl', wl_iterations=3)
@@ -69,4 +78,6 @@ def process_aam(entries: Iterable[Dict[str, Any]], *, rxn_fn: Optional[Callable[
     if return_failures:
         return (processed, failures)
     return processed
+
+
 __configure_runtime(globals(), 'script/process/aam.py')

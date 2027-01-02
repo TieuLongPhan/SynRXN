@@ -167,7 +167,9 @@ async def test_table_and_panel_queries_and_svg_depiction(web_client):
 )
 def test_numbers_stored_as_text_sort_by_value(descending, expected):
     with duckdb.connect() as db:
-        db.execute("CREATE TABLE t AS SELECT * FROM (VALUES ('99'), ('n/a'), ('100'), (NULL), ('9.5'), ('nan'), ('-2')) v(x)")
+        db.execute(
+            "CREATE TABLE t AS SELECT * FROM (VALUES ('99'), ('n/a'), ('100'), (NULL), ('9.5'), ('nan'), ('-2')) v(x)"
+        )
         page = _query_selection_page(
             db, "t", columns=None, filters={}, search_query=None, split_filter=None,
             order_by="x", descending=descending, limit=10, offset=0,

@@ -23,5 +23,5 @@ Submit a result by adding a file such as `submissions/my-method.json`:
 `.github/workflows/leaderboard.yml` runs the same check on every pull request and
 rebuilds the leaderboards after a merge. It does not recompute scores, so a
 submitted result is listed as submitted until a maintainer reruns it.
-`baselines.json` is regenerated from the S3 results table with
-`python synrxn/access/leaderboard.py baselines dashboard/s3/all-results.csv`.
+`baselines.json` is regenerated from the results in `baseline/result` with
+`python synrxn/access/leaderboard.py baselines`.

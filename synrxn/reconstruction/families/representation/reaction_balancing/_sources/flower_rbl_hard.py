@@ -18,7 +18,13 @@ from rdkit import Chem, RDLogger
 
 from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import digest, require, write_json
 from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_center_groups import source_lines
-from synrxn.reconstruction.families.representation.reaction_balancing._sources.flower_rbl import FIELDS as BASE_FIELDS, components, side_signature, side_text, signature
+from synrxn.reconstruction.families.representation.reaction_balancing._sources.flower_rbl import (
+    FIELDS as BASE_FIELDS,
+    components,
+    side_signature,
+    side_text,
+    signature,
+)
 
 SCHEMA = 'synrxn.flower-rbl-hard.v1'
 EXTRA_FIELDS = ('base_r_id', 'variant', 'has_context', 'context_count', 'input_context_count',

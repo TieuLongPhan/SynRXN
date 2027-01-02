@@ -62,7 +62,10 @@ try:
 except Exception:
     ReactionRebalancer = None
     RebalanceConfig = None
-VALIDATION_SET_URL = 'https://raw.githubusercontent.com/TieuLongPhan/SynRBL/refs/heads/main/Data/Validation_set/validation_set.csv'
+VALIDATION_SET_URL = (
+    'https://raw.githubusercontent.com/TieuLongPhan/SynRBL/refs/heads/main/Data/Validation_set/validation_set.csv'
+)
+
 
 def _ensure_pandas():
     try:
@@ -71,12 +74,14 @@ def _ensure_pandas():
         raise RuntimeError('pandas is required but could not be imported') from e
     return pd
 
+
 def _ensure_rdkit():
     try:
         from rdkit import Chem
     except Exception as e:
         raise RuntimeError('rdkit is required but could not be imported') from e
     return Chem
+
 
 def _normalize_to_list(value: Any) -> List[str]:
     if value is None:
@@ -97,6 +102,7 @@ def _normalize_to_list(value: Any) -> List[str]:
         return [s]
     return [str(value)]
 
+
 def _get_first_present(rec: Mapping[str, Any], keys: Iterable[str]) -> Optional[Any]:
     for k in keys:
         if k in rec:
@@ -111,6 +117,7 @@ def _get_first_present(rec: Mapping[str, Any], keys: Iterable[str]) -> Optional[
                 return v
     return None
 
+
 def _split_reaction(reaction: str) -> Tuple[List[str], List[str]]:
     if '>>' in reaction:
         left, right = reaction.split('>>', 1)
@@ -121,6 +128,7 @@ def _split_reaction(reaction: str) -> Tuple[List[str], List[str]]:
     left_mols = [s.strip() for s in left.split('.') if s.strip()]
     right_mols = [s.strip() for s in right.split('.') if s.strip()]
     return (left_mols, right_mols)
+
 
 def _mol_element_counts(smiles: str) -> Dict[str, int]:
     Chem = _ensure_rdkit()
@@ -133,6 +141,7 @@ def _mol_element_counts(smiles: str) -> Dict[str, int]:
         counts[a.GetSymbol()] += 1
     return dict(counts)
 
+
 def _sum_counts(smiles_list: List[str]) -> Dict[str, int]:
     total: Dict[str, int] = defaultdict(int)
     for s in smiles_list:
@@ -140,6 +149,7 @@ def _sum_counts(smiles_list: List[str]) -> Dict[str, int]:
         for el, n in c.items():
             total[el] += n
     return dict(total)
+
 
 def reaction_missing_side(reaction: str) -> str:
     """
@@ -161,6 +171,7 @@ def reaction_missing_side(reaction: str) -> str:
         return 'both'
     return 'one-side'
 
+
 def _reaction_element_delta(reaction: str) -> Dict[str, int]:
     left, right = _split_reaction(reaction)
     total_l: Dict[str, int] = defaultdict(int)
@@ -179,9 +190,11 @@ def _reaction_element_delta(reaction: str) -> Dict[str, int]:
         delta[e] = total_r.get(e, 0) - total_l.get(e, 0)
     return delta
 
+
 def _is_balanced_stoichiometry(reaction: str) -> bool:
     delta = _reaction_element_delta(reaction)
     return all((v == 0 for v in delta.values()))
+
 
 def curate_records(records: List[Dict[str, Any]]):
     """
@@ -195,7 +208,8 @@ def curate_records(records: List[Dict[str, Any]]):
         if rid is None:
             continue
         rxn = _get_first_present(rec, ['input_reaction', 'reactions', 'rxn'])
-        ground_truth = _get_first_present(rec, ['standardized_reactions', 'standardized_reaction', 'new_products', 'ground_truth'])
+        ground_truth = _get_first_present(
+            rec, ['standardized_reactions', 'standardized_reaction', 'new_products', 'ground_truth'])
         curated.append({'R-id': rid, 'rxn': rxn, 'ground_truth': ground_truth})
     df = pd.DataFrame(curated)
     cols = ['R-id', 'rxn', 'ground_truth']
@@ -204,6 +218,7 @@ def curate_records(records: List[Dict[str, Any]]):
             df[c] = None
     df = df[cols]
     return df
+
 
 def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     """
@@ -218,7 +233,10 @@ def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     df.drop_duplicates(subset=['ground_truth'], inplace=True)
     return df
 
-def clean_synrbl(data: Any, *, dataset_include: Optional[Sequence[str]]=None, dataset_exclude: Optional[Sequence[str]]=None, dataset_col_candidates: Sequence[str]=('dataset', 'dataset_name', 'source', 'origin', 'subset')):
+
+def clean_synrbl(data: Any, *, dataset_include: Optional[Sequence[str]] = None,
+                 dataset_exclude: Optional[Sequence[str]] = None,
+                 dataset_col_candidates: Sequence[str] = ('dataset', 'dataset_name', 'source', 'origin', 'subset')):
     """
     Clean SynRBL rebalance results into a tidy DataFrame.
 
@@ -261,7 +279,10 @@ def clean_synrbl(data: Any, *, dataset_include: Optional[Sequence[str]]=None, da
         if rid is None:
             rid = f'R_{idx}'
         rxn = _get_first_present(rec, ['input_reaction', 'reactions', 'rxn', 'reaction_smiles', 'reaction'])
-        ground_truth = _get_first_present(rec, ['standardized_reactions', 'standardized_reaction', 'balanced_reaction', 'new_products', 'ground_truth', 'expected_reaction'])
+        ground_truth = _get_first_present(rec, [
+            'standardized_reactions', 'standardized_reaction', 'balanced_reaction', 'new_products', 'ground_truth',
+            'expected_reaction'
+        ])
         error_msg_parts: List[str] = []
         if rxn is None:
             error_msg_parts.append('missing input_reaction')
@@ -280,7 +301,8 @@ def clean_synrbl(data: Any, *, dataset_include: Optional[Sequence[str]]=None, da
         else:
             error_msg_parts.append('missing ground_truth')
         error_msg = '; '.join(error_msg_parts) if error_msg_parts else None
-        curated.append({'R-id': rid, 'rxn': rxn, 'ground_truth': ground_truth, 'dataset': dataset_val, 'error': error_msg})
+        curated.append(
+            {'R-id': rid, 'rxn': rxn, 'ground_truth': ground_truth, 'dataset': dataset_val, 'error': error_msg})
     result_df = pd.DataFrame(curated)
     cols_order = ['R-id', 'rxn', 'ground_truth', 'dataset', 'error']
     for c in cols_order:
@@ -288,13 +310,29 @@ def clean_synrbl(data: Any, *, dataset_include: Optional[Sequence[str]]=None, da
             result_df[c] = None
     result_df = result_df[cols_order].reset_index(drop=True)
     return result_df
-DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {'uspto_50k': {'src': 'https://raw.githubusercontent.com/TieuLongPhan/SynRBL/refs/heads/main/Data/Raw_data/USPTO/USPTO_50K.csv', 'out': 'Data/rbl/uspto_50k_clean.csv.gz', 'reaction_col': 'reactions', 'make_subsets': True, 'dataset_include': None}}
+
+
+DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {
+    'uspto_50k': {
+        'src': (
+            'https://raw.githubusercontent.com/TieuLongPhan/SynRBL/refs/heads/main/Data/Raw_data/USPTO/USPTO_50K.csv'
+        ),
+        'out': 'Data/rbl/uspto_50k_clean.csv.gz',
+        'reaction_col': 'reactions',
+        'make_subsets': True,
+        'dataset_include': None,
+    }
+}
+
 
 def _load_raw_csv(url_or_path: str):
     pd = _ensure_pandas()
     return pd.read_csv(url_or_path)
 
-def _run_synrbl_on_df(df, *, reaction_col: str, id_col: str='R-id', id_prefix: str='R', n_jobs: int=2, batch_size: int=500, enable_logging: bool=False, use_default_reduction: bool=True) -> List[Dict[str, Any]]:
+
+def _run_synrbl_on_df(df, *, reaction_col: str, id_col: str = 'R-id', id_prefix: str = 'R', n_jobs: int = 2,
+                      batch_size: int = 500, enable_logging: bool = False,
+                      use_default_reduction: bool = True) -> List[Dict[str, Any]]:
     if ReactionRebalancer is None or RebalanceConfig is None:
         raise RuntimeError('synrbl is not importable. Please install it (e.g. `pip install synrbl`).')
     pd = _ensure_pandas()
@@ -302,7 +340,8 @@ def _run_synrbl_on_df(df, *, reaction_col: str, id_col: str='R-id', id_prefix: s
     if id_col not in df_in.columns:
         df_in[id_col] = [f'{id_prefix}_{i}' for i in range(len(df_in))]
     records = df_in.to_dict('records')
-    config = RebalanceConfig(reaction_col=reaction_col, id_col=id_col, n_jobs=n_jobs, batch_size=batch_size, enable_logging=enable_logging, use_default_reduction=use_default_reduction)
+    config = RebalanceConfig(reaction_col=reaction_col, id_col=id_col, n_jobs=n_jobs, batch_size=batch_size,
+                             enable_logging=enable_logging, use_default_reduction=use_default_reduction)
     user_logger = None
     if configure_warnings_and_logs is not None:
         configure_warnings_and_logs(True, True)
@@ -312,11 +351,13 @@ def _run_synrbl_on_df(df, *, reaction_col: str, id_col: str='R-id', id_prefix: s
         return result_records.to_dict('records')
     return list(result_records)
 
+
 def _fallback_save_df_gz(df, out_path: str | Path) -> None:
-    pd = _ensure_pandas()
+    _ensure_pandas()
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False, compression='gzip')
+
 
 def build_subsets_from_rbl_records(rbl_records: List[Dict[str, Any]], name: str) -> Tuple[Any, Any, Any]:
     """
@@ -327,7 +368,7 @@ def build_subsets_from_rbl_records(rbl_records: List[Dict[str, Any]], name: str)
     - mos:    subset of carbon with missing on one side
     - mbs:    remaining carbon (both / balanced)
     """
-    pd = _ensure_pandas()
+    _ensure_pandas()
     carbon: List[Dict[str, Any]] = []
     mnc: List[Dict[str, Any]] = []
     mos: List[Dict[str, Any]] = []
@@ -364,7 +405,10 @@ def build_subsets_from_rbl_records(rbl_records: List[Dict[str, Any]], name: str)
     logger.info('Subsets: MOS=%d, MBS=%d, MNC=%d', len(mos_df), len(mbs_df), len(mnc_df))
     return (mos_df, mbs_df, mnc_df)
 
-def process_single_entry(name: str, src: str, out: str, reaction_col: Optional[str], dataset_include: Optional[Sequence[str]]=None, *, make_subsets: bool=False, dry_run: bool=False, retries: int=1) -> List[Dict[str, Any]]:
+
+def process_single_entry(name: str, src: str, out: str, reaction_col: Optional[str],
+                         dataset_include: Optional[Sequence[str]] = None, *, make_subsets: bool = False,
+                         dry_run: bool = False, retries: int = 1) -> List[Dict[str, Any]]:
     """
     Run pipeline (load -> SynRBL -> clean -> save) for one config entry.
 
@@ -373,7 +417,7 @@ def process_single_entry(name: str, src: str, out: str, reaction_col: Optional[s
       - optionally: name_mos, name_mbs, name_mnc
     """
     saver = save_df_gz or _fallback_save_df_gz
-    pd = _ensure_pandas()
+    _ensure_pandas()
     if reaction_col is None:
         raise ValueError(f"Config entry '{name}' does not define 'reaction_col'. Please specify it explicitly.")
     start = time.time()
@@ -422,14 +466,30 @@ def process_single_entry(name: str, src: str, out: str, reaction_col: Optional[s
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
     rows: List[Dict[str, Any]] = []
-    rows.append({'name': name, 'src': src, 'out': out, 'status': status, 'message': message, 'input_size': int(input_size) if input_size is not None and (not (isinstance(input_size, float) and math.isnan(input_size))) else None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': bool(saved_main), 'time_s': time_s})
+    rows.append({
+        'name': name, 'src': src, 'out': out, 'status': status, 'message': message,
+        'input_size': int(input_size) if input_size is not None and
+        (not (isinstance(input_size, float) and math.isnan(input_size))) else None,
+        'processed_items': int(processed_count) if processed_count is not None else None, 'saved': bool(saved_main),
+        'time_s': time_s
+    })
     if make_subsets and (not dry_run) and (mos_df is not None) and (mos_path is not None):
-        rows.append({'name': f'{name}_mos', 'src': src, 'out': str(mos_path), 'status': 'success', 'message': '', 'input_size': None, 'processed_items': int(len(mos_df)), 'saved': True, 'time_s': time_s})
+        rows.append({
+            'name': f'{name}_mos', 'src': src, 'out': str(mos_path), 'status': 'success', 'message': '',
+            'input_size': None, 'processed_items': int(len(mos_df)), 'saved': True, 'time_s': time_s
+        })
     if make_subsets and (not dry_run) and (mbs_df is not None) and (mbs_path is not None):
-        rows.append({'name': f'{name}_mbs', 'src': src, 'out': str(mbs_path), 'status': 'success', 'message': '', 'input_size': None, 'processed_items': int(len(mbs_df)), 'saved': True, 'time_s': time_s})
+        rows.append({
+            'name': f'{name}_mbs', 'src': src, 'out': str(mbs_path), 'status': 'success', 'message': '',
+            'input_size': None, 'processed_items': int(len(mbs_df)), 'saved': True, 'time_s': time_s
+        })
     if make_subsets and (not dry_run) and (mnc_df is not None) and (mnc_path is not None):
-        rows.append({'name': f'{name}_mnc', 'src': src, 'out': str(mnc_path), 'status': 'success', 'message': '', 'input_size': None, 'processed_items': int(len(mnc_df)), 'saved': True, 'time_s': time_s})
+        rows.append({
+            'name': f'{name}_mnc', 'src': src, 'out': str(mnc_path), 'status': 'success', 'message': '',
+            'input_size': None, 'processed_items': int(len(mnc_df)), 'saved': True, 'time_s': time_s
+        })
     return rows
+
 
 def _extract_first_str(value: Any) -> Optional[str]:
     """
@@ -459,7 +519,9 @@ def _extract_first_str(value: Any) -> Optional[str]:
     s = str(value).strip()
     return s if s else None
 
-def clean_synrbl_complex(data: pd.DataFrame, std: Optional[Any]=None, drop_cols: Optional[List[str]]=None, dataset_include: Optional[Iterable[str]]=None) -> pd.DataFrame:
+
+def clean_synrbl_complex(data: pd.DataFrame, std: Optional[Any] = None, drop_cols: Optional[List[str]] = None,
+                         dataset_include: Optional[Iterable[str]] = None) -> pd.DataFrame:
     """
     Clean and curate a SynRBL dataframe for the complex dataset.
     """
@@ -535,7 +597,8 @@ def clean_synrbl_complex(data: pd.DataFrame, std: Optional[Any]=None, drop_cols:
     result_df = result_df.reset_index(drop=True)
     return result_df
 
-def build_complex_dataset(*, dry_run: bool=False) -> Dict[str, Any]:
+
+def build_complex_dataset(*, dry_run: bool = False) -> Dict[str, Any]:
     """
     Build the "complex" dataset from the SynRBL validation set.
 
@@ -576,7 +639,12 @@ def build_complex_dataset(*, dry_run: bool=False) -> Dict[str, Any]:
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': VALIDATION_SET_URL, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': VALIDATION_SET_URL, 'out': str(out_path), 'status': status, 'message': message,
+        'input_size': None, 'processed_items': int(processed_count) if processed_count is not None else None,
+        'saved': status == 'success' and (not dry_run), 'time_s': time_s
+    }
+
 
 def _print_summary_table(results: List[Dict[str, Any]]) -> None:
     cols = ['name', 'status', 'input_size', 'processed_items', 'saved', 'out', 'time_s', 'message']
@@ -592,24 +660,31 @@ def _print_summary_table(results: List[Dict[str, Any]]) -> None:
                 df[c] = None
         print(df[cols].to_string(index=False))
 
+
 def parse_args():
     p = argparse.ArgumentParser(description='Build reaction-balancing (RBL) datasets using SynRBL.')
     p.add_argument('--config', help='JSON/YAML config overriding DEFAULT_CONFIG (same structure).')
     p.add_argument('--entries', help='Comma-separated subset of config keys to process (default: all).')
-    p.add_argument('--src', help='Single-source raw CSV path/URL (overrides config); must be used with --out and --reaction-col.')
+    p.add_argument(
+        '--src', help='Single-source raw CSV path/URL (overrides config); must be used with --out and --reaction-col.')
     p.add_argument('--out', help='Output path for --src (required when --src is used).')
     p.add_argument('--reaction-col', help='Column name containing reaction SMILES for --src.')
-    p.add_argument('--dataset-include', help="Comma-separated dataset labels to include (e.g. 'golden_dataset,Jaworski').")
+    p.add_argument('--dataset-include',
+                   help="Comma-separated dataset labels to include (e.g. 'golden_dataset,Jaworski').")
     p.add_argument('--dry-run', action='store_true', help='Do everything except saving files.')
     p.add_argument('--retries', type=int, default=1, help='Retries for load/curate (default: 1).')
     p.add_argument('--log-level', default='INFO', help='Logging level (DEBUG/INFO/WARNING/ERROR).')
-    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/rbl_summary.csv.gz', help='Path to write summary CSV (gzipped).')
-    p.add_argument('--no-complex', action='store_true', help='Skip building the complex dataset from the validation set.')
+    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/rbl_summary.csv.gz',
+                   help='Path to write summary CSV (gzipped).')
+    p.add_argument('--no-complex', action='store_true',
+                   help='Skip building the complex dataset from the validation set.')
     return p.parse_args()
+
 
 def main():
     args = parse_args()
-    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), format='%(asctime)s %(levelname)s - %(message)s')
+    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO),
+                        format='%(asctime)s %(levelname)s - %(message)s')
     logger.info('build_rbl_dataset starting')
     pd = _ensure_pandas()
     results: List[Dict[str, Any]] = []
@@ -619,7 +694,9 @@ def main():
         if not args.reaction_col:
             raise SystemExit('When --src is provided, you must also specify --reaction-col.')
         dataset_include = _normalize_to_list(args.dataset_include) if args.dataset_include else None
-        rows = process_single_entry('single', args.src, args.out, reaction_col=args.reaction_col, dataset_include=dataset_include, make_subsets=False, dry_run=args.dry_run, retries=args.retries)
+        rows = process_single_entry('single', args.src, args.out, reaction_col=args.reaction_col,
+                                    dataset_include=dataset_include, make_subsets=False, dry_run=args.dry_run,
+                                    retries=args.retries)
         results.extend(rows)
     else:
         if args.config:
@@ -657,16 +734,21 @@ def main():
             reaction_col = info.get('reaction_col')
             dataset_include = info.get('dataset_include')
             make_subsets = bool(info.get('make_subsets', False))
-            logger.info("Entry '%s': %s -> %s (reaction_col=%r, make_subsets=%s)", name, src, out, reaction_col, make_subsets)
+            logger.info("Entry '%s': %s -> %s (reaction_col=%r, make_subsets=%s)", name, src, out, reaction_col,
+                        make_subsets)
             try:
-                rows = process_single_entry(name, src, out, reaction_col=reaction_col, dataset_include=dataset_include, make_subsets=make_subsets, dry_run=args.dry_run, retries=args.retries)
+                rows = process_single_entry(name, src, out, reaction_col=reaction_col, dataset_include=dataset_include,
+                                            make_subsets=make_subsets, dry_run=args.dry_run, retries=args.retries)
                 results.extend(rows)
             except Exception as exc:
                 msg = str(exc)
                 if len(msg) > 400:
                     msg = msg[:400] + '...(truncated)'
                 logger.exception('Failed to process entry %s: %s', name, exc)
-                results.append({'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'input_size': None, 'processed_items': None, 'saved': False, 'time_s': None})
+                results.append({
+                    'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'input_size': None,
+                    'processed_items': None, 'saved': False, 'time_s': None
+                })
     if not args.no_complex:
         logger.info('Building complex dataset from validation set...')
         complex_row = build_complex_dataset(dry_run=args.dry_run)
@@ -681,6 +763,8 @@ def main():
     except Exception:
         logger.exception('Failed to write summary CSV; printing only.')
     logger.info('build_rbl_dataset finished')
+
+
 __configure_runtime(globals(), 'script/build_rbl_dataset.py')
 if __name__ == '__main__':
     main()

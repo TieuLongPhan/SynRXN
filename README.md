@@ -69,7 +69,7 @@ Open <http://127.0.0.1:8000>. The documentation is at `/docs/` and the REST API 
 
 ## Leaderboards
 
-There are 114 leaderboards on 24 of the tasks. Each one ranks a method, an alternative
+There are 130 leaderboards on 29 of the tasks. Each one ranks a method, an alternative
 and a control on the same test examples. To add your method, put one JSON file in
 [leaderboard/submissions](leaderboard/) and open a pull request.
 

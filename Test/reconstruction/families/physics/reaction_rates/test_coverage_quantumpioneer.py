@@ -28,7 +28,9 @@ class QuantumPioneerQualification(unittest.TestCase):
         self.assertEqual(table["rows"], 166158)
         self.assertEqual(table["target_units"]["k_298"], "m^3/(mol*s)")
         groups = {}
-        with (module.ROOT / table["path"]).open() as prepared, (module.RAW / "quantumpioneer_kinetics_dataset.csv").open() as native:
+        with (module.ROOT / table["path"]).open() as prepared, (
+            module.RAW / "quantumpioneer_kinetics_dataset.csv"
+        ).open() as native:
             outputs, originals = csv.DictReader(prepared), csv.DictReader(native)
             count = 0
             for count, (row, original) in enumerate(zip(outputs, originals, strict=True), 1):
@@ -38,7 +40,16 @@ class QuantumPioneerQualification(unittest.TestCase):
                 self.assertGreater(float(row["k_298"]), 0)
                 self.assertAlmostEqual(float(row["log10_k_298"]), math.log10(float(original["k_298"])), places=12)
                 self.assertEqual(row["reference_kind"], "computed_transition_state_theory")
-                for key in ["barrier", "deltaHrxn", "deltaHrxn298", "deltaGrxn298", "A_low", "Ea_low", "A_high", "Ea_high"]:
+                for key in [
+                    "barrier",
+                    "deltaHrxn",
+                    "deltaHrxn298",
+                    "deltaGrxn298",
+                    "A_low",
+                    "Ea_low",
+                    "A_high",
+                    "Ea_high",
+                ]:
                     self.assertEqual(float(row[key]), float(original[key]))
                 group = row["reactant_pair_group"]
                 groups.setdefault(group, row["proposed_split"])
@@ -49,9 +60,14 @@ class QuantumPioneerQualification(unittest.TestCase):
     def test_rate_fit_and_thermo_labels_never_become_rate_prediction_inputs(self):
         fields = self.catalog["tables"][0]["task_fields"]
         rate_inputs = set(fields["reaction_rates"]["inputs"])
-        self.assertTrue(rate_inputs.isdisjoint({"k_298", "log10_k_298", "A_low", "Ea_low", "A_high", "Ea_high", "barrier", "deltaHrxn", "deltaGrxn298"}))
+        self.assertTrue(
+            rate_inputs.isdisjoint(
+                {"k_298", "log10_k_298", "A_low", "Ea_low", "A_high", "Ea_high", "barrier", "deltaHrxn", "deltaGrxn298"}
+            )
+        )
         self.assertEqual(fields["activation_barrier"]["targets"], ["barrier"])
         self.assertEqual(set(fields["reaction_energetics"]["targets"]), {"deltaHrxn", "deltaHrxn298", "deltaGrxn298"})
 
 
-if __name__ == "__main__": unittest.main()
+if __name__ == "__main__":
+    unittest.main()

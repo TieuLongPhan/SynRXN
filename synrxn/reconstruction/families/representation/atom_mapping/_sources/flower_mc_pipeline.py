@@ -16,7 +16,11 @@ import networkx as nx
 from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import require, write_json
 from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_export import pathway_endpoints
 from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_store import DiskClusters, set_meta
-from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import growing_centers, mechanistic_center, pathway_mtg
+from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+    growing_centers,
+    mechanistic_center,
+    pathway_mtg,
+)
 
 MAP = re.compile(r':(\d+)\]')
 GROUP = re.compile(r'\d+(?:::pd\d+)?\Z')

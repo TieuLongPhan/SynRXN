@@ -32,8 +32,11 @@ def main(argv=None):
     if args.prepare_source:
         if args.source.name != 'flower':
             parser.error('--prepare-source requires a source directory named flower')
-        subprocess.run([sys.executable, '-m', 'synrxn.reconstruction.families.representation.atom_mapping._sources.aam_benchmark', '--datasets', 'flower',
-                        '--output', str(args.source.parent)], cwd=ROOT, check=True)
+        subprocess.run([
+            sys.executable, '-m', 'synrxn.reconstruction.families.representation.atom_mapping._sources.aam_benchmark',
+            '--datasets', 'flower', '--output',
+            str(args.source.parent)
+        ], cwd=ROOT, check=True)
     root = args.output or repo_path('Data/tables/development/rbl')
     if args.all:
         selected = [('base', root / 'flower'), ('hard', root / 'flower-hard')]
@@ -55,7 +58,9 @@ def main(argv=None):
 
 def build_hard_variant(source, base, dump, output, workers):
     """Import the raw-context processor only when rebuilding the hard variant."""
-    from synrxn.reconstruction.families.representation.reaction_balancing._sources.flower_rbl_hard import build as build_hard
+    from synrxn.reconstruction.families.representation.reaction_balancing._sources.flower_rbl_hard import (
+        build as build_hard)
+
     return build_hard(source, base, dump, output, workers)
 
 

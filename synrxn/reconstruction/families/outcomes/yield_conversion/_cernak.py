@@ -29,9 +29,12 @@ def ord_cernak(ctx):
                         times.append(outcome["reaction_time"])
                     for product in outcome.get("products", []):
                         if product.get("is_desired_product"):
-                            products.extend(v["value"] for v in product.get("identifiers", []) if v.get("type") == "SMILES")
+                            products.extend(v["value"] for v in product.get("identifiers", [])
+                                            if v.get("type") == "SMILES")
                             measurements.extend(m for m in product.get("measurements", []) if m.get("type") == "YIELD")
-                yields = [m["percentage"]["value"] for m in measurements if "percentage" in m and "value" in m["percentage"]]
+                yields = [
+                    m["percentage"]["value"] for m in measurements if "percentage" in m and "value" in m["percentage"]
+                ]
                 targets = {"yield_measurements": measurements}
                 if len(yields) == 1:
                     targets["assay_yield_pct"] = yields[0]
@@ -47,5 +50,5 @@ def ord_cernak(ctx):
         key: {"inputs": fields, "targets": ["assay_yield_pct"]}
         for key in ["yield_conversion", "condition_ranking", "sequential_optimization"]},
         units={"assay_yield_pct": "percent (assay yield)"},
-        qualification="UPLC assay yields are selected by ORD measurement type and desired-product flag. Area and internal-standard measurements remain native metadata.")
-
+        qualification="UPLC assay yields are selected by ORD measurement type and desired-product flag. Area and "
+        "internal-standard measurements remain native metadata.")

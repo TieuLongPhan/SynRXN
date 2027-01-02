@@ -30,7 +30,9 @@ class PhysicsQualification(unittest.TestCase):
             self.assertTrue(table["source_url"].startswith("https://"))
             for contract in table["task_fields"].values():
                 self.assertFalse(set(contract["inputs"]) & set(contract["targets"]))
-                self.assertTrue(set(contract["inputs"] + contract["targets"] + contract["group_fields"]) <= set(table["columns"]))
+                self.assertTrue(
+                    set(contract["inputs"] + contract["targets"] + contract["group_fields"]) <= set(table["columns"])
+                )
 
     def test_actual_data_grants_and_notices_allow_redistribution(self):
         for source in self.catalog["sources"]:
@@ -44,7 +46,9 @@ class PhysicsQualification(unittest.TestCase):
             if source["id"] != "ChemSINDy2026":
                 declaration = json.loads((physics.ROOT / rights["grant_snapshot"]["path"]).read_text())
                 self.assertTrue(declaration["files"])
-                self.assertEqual(declaration["license"]["name"], "MIT" if source["id"] == "Transition1x2022" else "CC BY 4.0")
+                self.assertEqual(
+                    declaration["license"]["name"], "MIT" if source["id"] == "Transition1x2022" else "CC BY 4.0"
+                )
 
     def test_complete_orgreact_triplets_preserve_geometry_and_missing_context(self):
         rows = self.read("orgreact_ts_geometry")
@@ -119,7 +123,9 @@ class PhysicsQualification(unittest.TestCase):
             inputs = physics.load_reactive_configuration(row, 0)
             self.assertEqual(set(inputs), {"atomic_numbers", "positions_A", "theory"})
             self.assertEqual(len(inputs["atomic_numbers"]), len(inputs["positions_A"]))
-            loaded_inputs, targets = physics.load_reactive_configuration(row, int(row["configuration_count"])-1, include_targets=True)
+            loaded_inputs, targets = physics.load_reactive_configuration(
+                row, int(row["configuration_count"]) - 1, include_targets=True
+            )
             self.assertTrue(np.isfinite(targets["energy_eV"]))
             self.assertEqual(len(loaded_inputs["positions_A"]), len(targets["forces_eV_per_A"]))
             with self.assertRaises(IndexError):

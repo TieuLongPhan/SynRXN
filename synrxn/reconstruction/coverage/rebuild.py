@@ -83,8 +83,12 @@ def rebuild(output, repo=REPO, adapters=None):
     if adapters is not None and not output_branches:
         raise ValueError('No source catalogues belong to the selected adapters')
     output = output.resolve()
-    protected = [repo / name for name in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature']]
-    if output == repo or any(output.is_relative_to(path) for path in protected) or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
+    protected = [
+        repo / name for name in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature']
+    ]
+    if output == repo or any(output.is_relative_to(path)
+                             for path in protected) or (output.exists() and
+                                                        (not output.is_dir() or any(output.iterdir()))):
         raise ValueError('Use a new or empty output directory outside source/data trees')
     workspace = output / 'workspace'
     workspace.mkdir(parents=True)
@@ -121,8 +125,8 @@ def rebuild(output, repo=REPO, adapters=None):
         for name in ['coverage', 'synrxn2']:
             source = physical_path(f'Data/raw/{name}', repo)
             if source.exists():
-                shutil.copytree(source, workspace / 'Data/raw' / name,
-                                copy_function=link_input, ignore=shutil.ignore_patterns('.ranges', '*.parts', '*.partial'))
+                shutil.copytree(source, workspace / 'Data/raw' / name, copy_function=link_input,
+                                ignore=shutil.ignore_patterns('.ranges', '*.parts', '*.partial'))
         expansion = workspace / 'Data/expansion'
         expansion.mkdir()
         frozen = physical_path('Data/expansion', repo)
@@ -154,7 +158,8 @@ def rebuild(output, repo=REPO, adapters=None):
             command = [sys.executable, str(workspace / 'kdd/coverage/adapters' / (name + '.py'))]
             print('Rebuilding ' + name, flush=True)
             with (output / (name + '.log')).open('w') as log:
-                completed = subprocess.run(command, cwd=workspace, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=1800)
+                completed = subprocess.run(command, cwd=workspace, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                           timeout=1800)
             steps.append({'adapter': name, 'command': command, 'returncode': completed.returncode})
             if completed.returncode:
                 break
@@ -183,15 +188,21 @@ def rebuild(output, repo=REPO, adapters=None):
             changed.append(str(source.relative_to(repo)))
     if changed:
         errors.append('Native inputs changed during isolated rebuilding')
-    status = 'passed' if not errors and len(steps) == len(selected) and all(s['returncode'] == 0 for s in steps) and all(c['status'] == 'verified' for c in comparisons) else 'failed'
-    manifest = {'schema': 'synrxn.coverage-rebuild.v1', 'status': status, 'network': 'offline; --fetch never used',
-                'scope': 'all_coverage_adapters' if adapters is None else 'selected_adapters_only',
-                'selected_adapters': list(selected),
-                'output_adapter_closure': sorted(output_owners),
-                'steps': steps, 'comparisons': comparisons, 'errors': errors, 'changed_native_inputs': changed, 'verified_files': sum(c['status'] == 'verified' for c in comparisons),
-                'failed_files': [c['path'] for c in comparisons if c['status'] != 'verified']}
+    status = 'passed' if not errors and len(steps) == len(selected) and all(
+        s['returncode'] == 0 for s in steps) and all(c['status'] == 'verified' for c in comparisons) else 'failed'
+    manifest = {
+        'schema': 'synrxn.coverage-rebuild.v1', 'status': status, 'network': 'offline; --fetch never used',
+        'scope': 'all_coverage_adapters' if adapters is None else 'selected_adapters_only',
+        'selected_adapters': list(selected), 'output_adapter_closure': sorted(output_owners), 'steps': steps,
+        'comparisons': comparisons, 'errors': errors, 'changed_native_inputs': changed,
+        'verified_files': sum(c['status'] == 'verified' for c in comparisons),
+        'failed_files': [c['path'] for c in comparisons if c['status'] != 'verified']
+    }
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print(json.dumps({'status': status, 'verified_files': manifest['verified_files'], 'failed_files': manifest['failed_files']}), flush=True)
+    print(
+        json.dumps(
+            {'status': status, 'verified_files': manifest['verified_files'], 'failed_files': manifest['failed_files']}),
+        flush=True)
     return manifest
 
 

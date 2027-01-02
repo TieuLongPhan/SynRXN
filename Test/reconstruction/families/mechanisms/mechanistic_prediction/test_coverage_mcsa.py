@@ -25,12 +25,20 @@ class MCSACoverageTest(unittest.TestCase):
             fields = table["task_fields"]["mechanistic_prediction"]
             self.assertEqual(fields["inputs"], ["reaction_smiles"])
             self.assertTrue(set(fields["targets"]) <= set(fields["withheld_reference_columns"]))
-            for metadata in ["source_context_json", "native_index_json", "source_ids_json", "verification_level", "development_exposed"]:
+            for metadata in [
+                "source_context_json",
+                "native_index_json",
+                "source_ids_json",
+                "verification_level",
+                "development_exposed",
+            ]:
                 self.assertIn(metadata, fields["withheld_reference_columns"])
                 self.assertNotIn(metadata, fields["inputs"])
             self.assertEqual(table["native_split_status"], "unassigned")
             self.assertFalse(table["independent_dataset"])
-            self.assertEqual(table["role"], "primary" if table["id"] == "mcsa_observed_mechanisms" else "overlapping_view")
+            self.assertEqual(
+                table["role"], "primary" if table["id"] == "mcsa_observed_mechanisms" else "overlapping_view"
+            )
 
     def test_same_native_proposal_keeps_group_across_views(self):
         lock = json.loads(mcsa.LOCK.read_text())

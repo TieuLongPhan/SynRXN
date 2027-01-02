@@ -44,14 +44,13 @@ __source_file__ = __historical_file('script/build_synthesis_dataset.py')
 import argparse
 import io
 import logging
-import math
 import re
 import sys
 import tarfile
 import traceback
 import zipfile
 from synrxn.reconstruction.paths import HistoricalPath as Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 import requests
 import pandas as pd
 import numpy as np
@@ -65,13 +64,16 @@ try:
 except Exception:
     save_df_gz = None
 
+
 def _fallback_save_df_gz(df: pd.DataFrame, out_path: str | Path) -> None:
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False, compression='gzip')
 
+
 def _get_saver():
     return save_df_gz or _fallback_save_df_gz
+
 
 def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     """
@@ -84,7 +86,10 @@ def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     df.insert(0, 'r_id', [f'{prefix}_{i + 1}' for i in range(len(df))])
     df.drop(columns=['R-id'], inplace=True)
     return df
+
+
 DEFAULT_PATTERNS = {'raw_train': 'train', 'raw_val': 'valid', 'raw_valid': 'valid', 'raw_test': 'test'}
+
 
 def _normalize_dropbox_url(url: str) -> str:
     if 'dropbox.com' not in url:
@@ -95,17 +100,22 @@ def _normalize_dropbox_url(url: str) -> str:
         return url
     return url + ('&dl=1' if '?' in url else '?dl=1')
 
+
 def _find_member_for_pattern(namelist: Iterable[str], token: str) -> Optional[str]:
     token_l = token.lower()
     for nm in namelist:
-        if nm.lower().endswith(token_l) or nm.lower().endswith(token_l + '.csv') or nm.lower().endswith(token_l + '.txt'):
+        if nm.lower().endswith(token_l) or nm.lower().endswith(token_l + '.csv') or nm.lower().endswith(token_l +
+                                                                                                        '.txt'):
             return nm
     for nm in namelist:
         if token_l in nm.lower():
             return nm
     return None
 
-def download_and_combine_raw_splits(url: str, patterns: Optional[Dict[str, str]]=None, *, encoding: str='utf-8', treat_txt_as_lines: bool=True, save_csv: Optional[str]=None, timeout: int=60) -> pd.DataFrame:
+
+def download_and_combine_raw_splits(url: str, patterns: Optional[Dict[str, str]] = None, *, encoding: str = 'utf-8',
+                                    treat_txt_as_lines: bool = True, save_csv: Optional[str] = None,
+                                    timeout: int = 60) -> pd.DataFrame:
     if patterns is None:
         patterns = DEFAULT_PATTERNS
     url = _normalize_dropbox_url(url)
@@ -178,7 +188,11 @@ def download_and_combine_raw_splits(url: str, patterns: Optional[Dict[str, str]]
             df.to_csv(save_csv, index=False)
         return df
 
-def curate_uspto_minimal(df_or_path: Union[pd.DataFrame, str], id_col: str='id', rxn_col: str='reactants>reagents>production', split_col: str='split', zero_based_rid: bool=True, drop_original_rxn: bool=True, encoding: str='utf-8') -> pd.DataFrame:
+
+def curate_uspto_minimal(df_or_path: Union[pd.DataFrame,
+                                           str], id_col: str = 'id', rxn_col: str = 'reactants>reagents>production',
+                         split_col: str = 'split', zero_based_rid: bool = True, drop_original_rxn: bool = True,
+                         encoding: str = 'utf-8') -> pd.DataFrame:
     if isinstance(df_or_path, str):
         df = pd.read_csv(df_or_path, encoding=encoding)
     else:
@@ -217,8 +231,11 @@ def curate_uspto_minimal(df_or_path: Union[pd.DataFrame, str], id_col: str='id',
         out_split = pd.Series([None] * len(df), name='split')
     out = pd.DataFrame({'R-id': df['R-id'], 'aam': df['aam'], 'split': out_split, 'source': df['source']})
     return out
+
+
 _WORKER_STD = None
 _WORKER_CANON = None
+
 
 def _create_worker_instances(std_factory=None, canon_factory=None):
     """Create or return cached Standardize/CanonRSMI instances inside a worker."""
@@ -236,6 +253,7 @@ def _create_worker_instances(std_factory=None, canon_factory=None):
             _WORKER_STD = Standardize()
             _WORKER_CANON = CanonRSMI()
     return (_WORKER_STD, _WORKER_CANON)
+
 
 def _canonicalise_value_worker_v2(idx, original_value, aam_col, std_factory, canon_factory):
     """
@@ -314,7 +332,11 @@ def _canonicalise_value_worker_v2(idx, original_value, aam_col, std_factory, can
         tb = traceback.format_exc(limit=6)
         return (idx, None, f'unexpected error: {e}\n{tb}')
 
-def fix_aam(df: pd.DataFrame, std=None, canon=None, aam_col: str='aam', out_col: Optional[str]=None, overwrite: bool=True, show_progress: bool=False, stop_on_error: bool=False, n_jobs: int=1, backend: str='loky', std_factory=None, canon_factory=None, batch_size: int=1) -> Tuple[pd.DataFrame, pd.DataFrame]:
+
+def fix_aam(df: pd.DataFrame, std=None, canon=None, aam_col: str = 'aam', out_col: Optional[str] = None,
+            overwrite: bool = True, show_progress: bool = False, stop_on_error: bool = False, n_jobs: int = 1,
+            backend: str = 'loky', std_factory=None, canon_factory=None,
+            batch_size: int = 1) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Parallel canonicalisation using std.fit(..., remove_aam=False) and canon.canonicalise(...).canonical_rsmi.
 
@@ -398,7 +420,11 @@ def fix_aam(df: pd.DataFrame, std=None, canon=None, aam_col: str='aam', out_col:
             fixed, err = _canonicalise_one_serial(original)
             out_df.at[idx, out_col] = fixed
             if err is not None:
-                errors.append({'index': idx, 'R-id': out_df.at[idx, 'R-id'] if 'R-id' in out_df.columns else None, 'source': out_df.at[idx, 'source'] if 'source' in out_df.columns else None, 'original': original, 'error': err})
+                errors.append({
+                    'index': idx, 'R-id': out_df.at[idx, 'R-id'] if 'R-id' in out_df.columns else None,
+                    'source': out_df.at[idx, 'source'] if 'source' in out_df.columns else None, 'original': original,
+                    'error': err
+                })
                 if stop_on_error:
                     raise RuntimeError(f'Row {idx} failed: {err}; original={original}')
         errors_df = pd.DataFrame(errors)
@@ -407,13 +433,19 @@ def fix_aam(df: pd.DataFrame, std=None, canon=None, aam_col: str='aam', out_col:
             out_df.drop(columns=[out_col], inplace=True)
         return (out_df, errors_df)
     tasks = [(int(idx), df.at[idx, aam_col]) for idx in df.index]
-    results = Parallel(n_jobs=n_jobs, backend=backend, batch_size=batch_size)((delayed(_canonicalise_value_worker_v2)(idx, original, aam_col, std_factory, canon_factory) for idx, original in tasks))
+    results = Parallel(n_jobs=n_jobs, backend=backend, batch_size=batch_size)(
+        (delayed(_canonicalise_value_worker_v2)(idx, original, aam_col, std_factory, canon_factory)
+         for idx, original in tasks))
     out_df = df.copy()
     errors: List[Dict[str, Any]] = []
     for idx, canonical_string, err in results:
         out_df.at[idx, out_col] = canonical_string
         if err is not None:
-            errors.append({'index': idx, 'R-id': out_df.at[idx, 'R-id'] if 'R-id' in out_df.columns else None, 'source': out_df.at[idx, 'source'] if 'source' in out_df.columns else None, 'original': df.at[idx, aam_col], 'error': err})
+            errors.append({
+                'index': idx, 'R-id': out_df.at[idx, 'R-id'] if 'R-id' in out_df.columns else None,
+                'source': out_df.at[idx, 'source'] if 'source' in out_df.columns else None,
+                'original': df.at[idx, aam_col], 'error': err
+            })
     errors_df = pd.DataFrame(errors)
     if stop_on_error and (not errors_df.empty):
         sample = errors_df.iloc[0].to_dict()
@@ -422,9 +454,12 @@ def fix_aam(df: pd.DataFrame, std=None, canon=None, aam_col: str='aam', out_col:
         out_df[aam_col] = out_df[out_col]
         out_df.drop(columns=[out_col], inplace=True)
     return (out_df, errors_df)
+
+
 RC_PATTERN = re.compile('^\\d+-\\d+(?:;\\d+-\\d+)*$')
 
-def _parse_rc_string_to_tuples(rc: str, zero_index: bool=False) -> Optional[List[Tuple[int, int]]]:
+
+def _parse_rc_string_to_tuples(rc: str, zero_index: bool = False) -> Optional[List[Tuple[int, int]]]:
     """'15-19;6-15;6-8' -> [(15,19),(6,15),(6,8)] (or zero-indexed)."""
     if not rc:
         return None
@@ -444,7 +479,10 @@ def _parse_rc_string_to_tuples(rc: str, zero_index: bool=False) -> Optional[List
         parsed.append((ai, bi))
     return parsed
 
-def process_uspto_mt(url: str, files_map: Optional[Dict[str, str]]=None, *, encoding: str='utf-8', strip_lines: bool=True, zero_index: bool=False, save_csv: Optional[str]=None, timeout: int=30) -> pd.DataFrame:
+
+def process_uspto_mt(url: str, files_map: Optional[Dict[str, str]] = None, *, encoding: str = 'utf-8',
+                     strip_lines: bool = True, zero_index: bool = False, save_csv: Optional[str] = None,
+                     timeout: int = 30) -> pd.DataFrame:
     """
     Download ZIP at `url`, extract split files and return DataFrame with columns:
       - aam   : reaction string (line content without trailing rc token)
@@ -499,7 +537,10 @@ def process_uspto_mt(url: str, files_map: Optional[Dict[str, str]]=None, *, enco
         df.to_csv(save_csv, index=False)
     return df
 
-def load_reagents_from_tar_url(url: str, sep: Optional[str]=None, names: Optional[list]=None, encoding: str='utf-8', timeout: int=60, max_in_memory_bytes: int=300 * 1024 * 1024) -> Dict[str, pd.DataFrame]:
+
+def load_reagents_from_tar_url(url: str, sep: Optional[str] = None, names: Optional[list] = None,
+                               encoding: str = 'utf-8', timeout: int = 60,
+                               max_in_memory_bytes: int = 300 * 1024 * 1024) -> Dict[str, pd.DataFrame]:
     resp = requests.get(url, stream=True, timeout=timeout)
     resp.raise_for_status()
     results: Dict[str, pd.DataFrame] = {}
@@ -540,7 +581,9 @@ def load_reagents_from_tar_url(url: str, sep: Optional[str]=None, names: Optiona
             results[member_name] = df
     return results
 
-def combine_reagents_dict(dfs: Dict[str, pd.DataFrame], std, prefix: str='data/USPTO_500_MT/Reagents/') -> pd.DataFrame:
+
+def combine_reagents_dict(dfs: Dict[str, pd.DataFrame], std,
+                          prefix: str = 'data/USPTO_500_MT/Reagents/') -> pd.DataFrame:
     mapping: Dict[str, Dict[str, pd.DataFrame]] = {}
     for k, df in dfs.items():
         name = k[len(prefix):] if k.startswith(prefix) else k.split('/')[-1]
@@ -576,7 +619,9 @@ def combine_reagents_dict(dfs: Dict[str, pd.DataFrame], std, prefix: str='data/U
             rows.append({'rxn': std_rxn, 'reagent': reagent, 'split': split})
     return pd.DataFrame(rows)[['rxn', 'reagent', 'split']]
 
-def build_uspto_50k(name: str, url: str, out_path: str | Path, *, n_jobs: int=4, dry_run: bool=False) -> Dict[str, Any]:
+
+def build_uspto_50k(name: str, url: str, out_path: str | Path, *, n_jobs: int = 4,
+                    dry_run: bool = False) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -614,9 +659,15 @@ def build_uspto_50k(name: str, url: str, out_path: str | Path, *, n_jobs: int=4,
     time_s = round(end_t - start_t, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success'
+        and (not dry_run), 'time_s': time_s
+    }
 
-def build_uspto_mit(name: str, url: str, out_path: str | Path, *, n_jobs: int=4, dry_run: bool=False) -> Dict[str, Any]:
+
+def build_uspto_mit(name: str, url: str, out_path: str | Path, *, n_jobs: int = 4,
+                    dry_run: bool = False) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -654,9 +705,14 @@ def build_uspto_mit(name: str, url: str, out_path: str | Path, *, n_jobs: int=4,
     time_s = round(end_t - start_t, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success'
+        and (not dry_run), 'time_s': time_s
+    }
 
-def build_uspto_500(name: str, url: str, out_path: str | Path, *, dry_run: bool=False) -> Dict[str, Any]:
+
+def build_uspto_500(name: str, url: str, out_path: str | Path, *, dry_run: bool = False) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -688,8 +744,31 @@ def build_uspto_500(name: str, url: str, out_path: str | Path, *, dry_run: bool=
     time_s = round(end_t - start_t, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
-DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {'uspto_50k': {'kind': 'uspto_50k', 'src': 'https://www.dropbox.com/scl/fo/df10x2546d7a0483tousa/AGhjiD7hSUY4AmQJd3DrUQE/USPTO_50K_data?dl=0&rlkey=n2s3kn34bnfkzkmii4jeb9woy&subfolder_nav_tracking=1', 'out': 'Data/synthesis/uspto_50k.csv.gz'}, 'uspto_mit': {'kind': 'uspto_mit', 'src': 'https://github.com/wengong-jin/nips17-rexgen/raw/refs/heads/master/USPTO/data.zip', 'out': 'Data/synthesis/uspto_mit.csv.gz'}, 'uspto_500': {'kind': 'uspto_500', 'src': 'https://yzhang.hpc.nyu.edu/T5Chem/data/USPTO_500_MT.tar.bz2', 'out': 'Data/synthesis/uspto_500.csv.gz'}}
+    return {
+        'name': name, 'src': url, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': int(processed_count) if processed_count is not None else None, 'saved': status == 'success'
+        and (not dry_run), 'time_s': time_s
+    }
+
+
+DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {
+    'uspto_50k': {
+        'kind': 'uspto_50k',
+        'src': 'https://www.dropbox.com/scl/fo/df10x2546d7a0483tousa/AGhjiD7hSUY4AmQJd3DrUQE/USPTO_50K_data?dl=0&rlkey=n2s3kn34bnfkzkmii4jeb9woy&subfolder_nav_tracking=1',  # noqa: E501
+        'out': 'Data/synthesis/uspto_50k.csv.gz',
+    },
+    'uspto_mit': {
+        'kind': 'uspto_mit',
+        'src': 'https://github.com/wengong-jin/nips17-rexgen/raw/refs/heads/master/USPTO/data.zip',
+        'out': 'Data/synthesis/uspto_mit.csv.gz',
+    },
+    'uspto_500': {
+        'kind': 'uspto_500',
+        'src': 'https://yzhang.hpc.nyu.edu/T5Chem/data/USPTO_500_MT.tar.bz2',
+        'out': 'Data/synthesis/uspto_500.csv.gz',
+    },
+}
+
 
 def _print_summary_table(results: List[Dict[str, Any]]) -> None:
     cols = ['name', 'status', 'processed_items', 'saved', 'out', 'time_s', 'message']
@@ -704,18 +783,24 @@ def _print_summary_table(results: List[Dict[str, Any]]) -> None:
     except Exception:
         print(df[cols].to_string(index=False))
 
+
 def parse_args():
     p = argparse.ArgumentParser(description='Build synthesis datasets (USPTO 50k, MIT, USPTO 500).')
-    p.add_argument('--entries', help='Comma-separated subset of datasets to build (default: all). Choices: uspto_50k,uspto_mit,uspto_500')
+    p.add_argument(
+        '--entries',
+        help='Comma-separated subset of datasets to build (default: all). Choices: uspto_50k,uspto_mit,uspto_500')
     p.add_argument('--n-jobs', type=int, default=4, help='Number of jobs for canonicalisation (USPTO 50k / MIT).')
     p.add_argument('--dry-run', action='store_true', help='Do everything except saving files.')
     p.add_argument('--log-level', default='INFO', help='Logging level (DEBUG/INFO/WARNING/ERROR).')
-    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/synthesis_summary.csv.gz', help='Path to write summary CSV (gzipped).')
+    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/synthesis_summary.csv.gz',
+                   help='Path to write summary CSV (gzipped).')
     return p.parse_args()
+
 
 def main():
     args = parse_args()
-    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), format='%(asctime)s %(levelname)s - %(message)s')
+    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO),
+                        format='%(asctime)s %(levelname)s - %(message)s')
     logger.info('build_synthesis_dataset starting')
     cfg = DEFAULT_CONFIG.copy()
     entries: Optional[List[str]] = None
@@ -745,7 +830,10 @@ def main():
             if len(msg) > 400:
                 msg = msg[:400] + '...(truncated)'
             logger.exception('Failed to build dataset %s: %s', name, exc)
-            row = {'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'processed_items': None, 'saved': False, 'time_s': None}
+            row = {
+                'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'processed_items': None,
+                'saved': False, 'time_s': None
+            }
         results.append(row)
     _print_summary_table(results)
     try:
@@ -757,6 +845,8 @@ def main():
     except Exception:
         logger.exception('Failed to write summary CSV; printing only.')
     logger.info('build_synthesis_dataset finished')
+
+
 __configure_runtime(globals(), 'script/build_synthesis_dataset.py')
 if __name__ == '__main__':
     main()

@@ -33,13 +33,16 @@ def entry_sources(registry):
             path = Path(family_id, task_id, f'{stem}.py')
             if path in entries:
                 raise ValueError(f'Duplicate table module path: {path}')
+            call = f'    return table_main({family_id!r}, {task_id!r}, {table!r}, argv)'
+            if len(call) > 120:
+                call = call.replace(', (', ',\n                      (', 1)
             entries[path] = (
                 GENERATED
                 + '"""Build or verify the source table for this task."""\n'
                 + 'from synrxn.reconstruction.families._selection import table_main\n\n\n'
                 + 'def main(argv=None):\n'
                 + '    """Run this table binding."""\n'
-                + f'    return table_main({family_id!r}, {task_id!r}, {table!r}, argv)\n\n\n'
+                + call + '\n\n\n'
                 + 'if __name__ == "__main__":\n'
                 + '    raise SystemExit(main())\n'
             )

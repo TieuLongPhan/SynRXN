@@ -135,7 +135,9 @@ def main(argv=None):
              'Reproduction and interpretation', '--------------------------------', '',
              'The pinned first-reference build is documented in Data/metadata/reconstruction/metamdb/processing.rst.',
              'The overlap method and partial-ITS/H/stereo treatment are in overlap-method.rst.',
-             'Run synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_overlap into a fresh folder, then synrxn.reconstruction.families.representation.atom_mapping._sources.report_aam_overlap.',
+             'Run synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_overlap into a '
+             'fresh folder, then '
+             'synrxn.reconstruction.families.representation.atom_mapping._sources.report_aam_overlap.',
              'Exact identities ignore stereochemistry and preserve tautomers, protonation and isotopes.',
              'Other audit modes remove unchanged spectators and optionally allow reversal.',
              'No records were deleted, deduplicated, reassigned a reference, or given new splits.',

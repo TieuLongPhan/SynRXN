@@ -1,0 +1,96 @@
+[
+  {
+    "id": "impurity_prediction/Benzaldehyde fraction MAE",
+    "task": "impurity_prediction",
+    "family": "selectivity",
+    "dataset": "PBA benzaldehyde side products",
+    "endpoint": "Benzaldehyde fraction MAE",
+    "metric": "Benzaldehyde fraction MAE",
+    "unit": "percentage points",
+    "better": "Lower",
+    "stage": "Limited",
+    "items": 756,
+    "groups": 31,
+    "group_unit": "metal sets",
+    "population": "All eligible observations",
+    "split": "Five folds grouped by the set of metals present on the first site.",
+    "notes": "Predict the fitted benzaldehyde percentage of styrene, styrene oxide and benzaldehyde combined. The models use seven metal fractions. The control uses the training median. Each held-out metal set includes all its compositions and second-site mixtures. The reaction protocol is fixed.",
+    "evidence": "SynRXN 1.5.0 experimental references",
+    "entries": [
+      {
+        "method": "Random forest",
+        "role": "Proposed method",
+        "status": "reference",
+        "score": 1.0194024829536705,
+        "rank": 1
+      },
+      {
+        "method": "Ridge",
+        "role": "Alternative method",
+        "status": "reference",
+        "score": 1.8040042359074058,
+        "rank": 2
+      },
+      {
+        "method": "Training median",
+        "role": "Control",
+        "status": "reference",
+        "score": 1.8450053928386243,
+        "rank": 3
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "impurity_prediction/Formula recall@5",
+    "task": "impurity_prediction",
+    "family": "selectivity",
+    "dataset": "Solid-state reported impurity phases",
+    "endpoint": "Formula recall@5",
+    "metric": "Formula recall@5",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Limited",
+    "items": 7261,
+    "groups": 4789,
+    "group_unit": "linked groups",
+    "population": "All eligible observations",
+    "split": "Five folds with linked publications and reaction identities kept together.",
+    "notes": "Average recall of reported formulas per recipe. Retrieve 20 nearest recipes by cosine similarity of precursor and target formula and element TF-IDF tokens. Sum similarity by reported formula. The alternative prioritizes precursor formulas. Both fill empty slots with frequent training formulas. Random ranking uses seed 42. Unreported phases are unknown.",
+    "evidence": "SynRXN 1.5.0 experimental references",
+    "entries": [
+      {
+        "method": "Composition retrieval",
+        "role": "Proposed method",
+        "status": "reference",
+        "score": 44.02896098530309,
+        "rank": 1
+      },
+      {
+        "method": "Precursor carryover",
+        "role": "Alternative method",
+        "status": "reference",
+        "score": 25.237800119359132,
+        "rank": 2
+      },
+      {
+        "method": "Random formulas",
+        "role": "Control",
+        "status": "reference",
+        "score": 0.09411008584676124,
+        "rank": 3
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  }
+]

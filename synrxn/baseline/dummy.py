@@ -67,11 +67,26 @@ _STRATEGIES = {
     "residue_probabilities": ("train_prior", "uniform_probability", "random_probability"),
 }
 _SPECIALIZED = {
-    "reference_contract": "Chemical candidates must satisfy the typed correspondence/product contract; use a specialized adapter, such as the existing forward retrieval control.",
-    "mechanism": "Mechanism candidates require typed records, endpoint policies and strict chemical replay; random events are not a qualified mechanism baseline.",
-    "geometry": "Geometry controls require atom correspondence, coordinate units and a declared physical template; arbitrary coordinates are not a qualified TS baseline.",
-    "control": "A controller must generate actual held-out plant/simulator rollouts; copying desired traces or randomizing recorded states is not a controller baseline.",
-    "energy_forces": "Energy/force controls require configuration, atom-count and native-unit adapters; independent random numbers do not define a consistent reactive potential.",
+    "reference_contract": (
+        "Chemical candidates must satisfy the typed correspondence/product contract; use a specialized adapter, such as"
+        " the existing forward retrieval control."
+    ),
+    "mechanism": (
+        "Mechanism candidates require typed records, endpoint policies and strict chemical replay; random events are"
+        " not a qualified mechanism baseline."
+    ),
+    "geometry": (
+        "Geometry controls require atom correspondence, coordinate units and a declared physical template; arbitrary"
+        " coordinates are not a qualified TS baseline."
+    ),
+    "control": (
+        "A controller must generate actual held-out plant/simulator rollouts; copying desired traces or randomizing"
+        " recorded states is not a controller baseline."
+    ),
+    "energy_forces": (
+        "Energy/force controls require configuration, atom-count and native-unit adapters; independent random numbers"
+        " do not define a consistent reactive potential."
+    ),
 }
 
 
@@ -95,22 +110,48 @@ def get_dummy_protocol(task_id: str, variant: str | None = None) -> DummyProtoco
         strategies += ("zero_change",)
     requirements = ["Fit target statistics and label frequencies using training records only."]
     if scorer in {"ranked_retrieval", "observed_optimization"}:
-        requirements.append("Supply available candidate IDs without relevance labels or oracle response values; order is sampled without replacement.")
-        requirements.append("Candidate availability is a separate source contract; unreported associations are unknown, not confirmed negatives.")
+        requirements.append(
+            "Supply available candidate IDs without relevance labels or oracle response values; order is sampled"
+            " without replacement."
+        )
+        requirements.append(
+            "Candidate availability is a separate source contract; unreported associations are unknown, not confirmed"
+            " negatives."
+        )
     if "causal_persistence" in strategies:
-        requirements.append("Supply only the last permitted observed state, plus requested horizon lengths for trajectory outputs; no future targets.")
+        requirements.append(
+            "Supply only the last permitted observed state, plus requested horizon lengths for trajectory outputs; no"
+            " future targets."
+        )
     if scorer == "residue_probabilities":
-        requirements.append("Supply eligible residue counts and complete training residue labels; retain protein grouping in evaluation.")
+        requirements.append(
+            "Supply eligible residue counts and complete training residue labels; retain protein grouping in"
+            " evaluation."
+        )
     if scorer == "composition":
-        requirements.append("Pin component order and native scale upstream; no normalization or missing-mass imputation is performed.")
+        requirements.append(
+            "Pin component order and native scale upstream; no normalization or missing-mass imputation is performed."
+        )
     if "zero_change" in strategies:
-        requirements.append("The zero-change control predicts a native mutation delta of zero; no training targets or wild-type test measurements are needed.")
+        requirements.append(
+            "The zero-change control predicts a native mutation delta of zero; no training targets or wild-type test"
+            " measurements are needed."
+        )
     return DummyProtocol(
-        task_id, selected, task.family_id, scorer, strategies,
+        task_id,
+        selected,
+        task.family_id,
+        scorer,
+        strategies,
         "generic_control" if strategies else "specialized_adapter_required",
         tuple(requirements),
-        _SPECIALIZED.get(scorer, "A weak statistical control, not a chemical validity guarantee or evidence that a table is benchmark-ready.")
-        + " " + task.qualification,
+        _SPECIALIZED.get(
+            scorer,
+            "A weak statistical control, not a chemical validity guarantee or evidence that a table is"
+            " benchmark-ready.",
+        )
+        + " "
+        + task.qualification,
     )
 
 
@@ -121,7 +162,7 @@ def list_dummy_protocols(family_id: str | None = None) -> dict[str, dict[str, Du
     :return: Task identifiers mapped to variant-specific profiles.
     """
     return {task_id: {variant: get_dummy_protocol(task_id, variant)
-                     for variant in task.variants}
+                      for variant in task.variants}
             for task_id, task in list_task_metrics(family_id).items()}
 
 

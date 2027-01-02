@@ -1,5 +1,5 @@
 {
- "source": "all-results.csv",
+ "source": "baseline/result",
  "evaluations": [
   {
    "id": "1-atom_mapping/Heavy-atom agreement on comparable inputs",
@@ -27,14 +27,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 26.64117272147865,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 13.957934990439771,
      "status": "reference",
@@ -74,14 +74,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 63.108108108108105,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 19.72972972972973,
      "status": "reference",
@@ -121,14 +121,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 32.82742406112895,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 8.147028570229024,
      "status": "reference",
@@ -168,14 +168,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 49.633846551947215,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 3.14659076206495,
      "status": "reference",
@@ -215,14 +215,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 67.58975162930281,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 35.166065709614564,
      "status": "reference",
@@ -255,7 +255,7 @@
    "notes": "The pilot credited the best recorded alternative. New scores use every test record and release splits. Release split, canonical pair purge. Score every labeled test row.",
    "entries": [
     {
-     "method": "SynRFP exact Tanimoto retrieval",
+     "method": "SynRFP Tanimoto retrieval",
      "role": "Proposed method",
      "score": 58.29313437529033,
      "status": "reference",
@@ -302,7 +302,7 @@
    "notes": "The source has no patent identifiers. Removing overlapping endpoints and repeated procedure text cannot establish patent independence. Release split, exclude shared procedure text and canonical pairs from training. All 274,439 procedure and action texts match OpenExp. 61 test procedures appeared in the original training set. After removing training matches, none of the retrieved examples repeats the test procedure text.",
    "entries": [
     {
-     "method": "SynRFP exact Tanimoto retrieval",
+     "method": "SynRFP Tanimoto retrieval",
      "role": "Proposed method",
      "score": 0.7839465985462114,
      "status": "reference",
@@ -356,7 +356,7 @@
      "rank": 1
     },
     {
-     "method": "SynRFP exact Tanimoto retrieval",
+     "method": "SynRFP Tanimoto retrieval",
      "role": "Proposed method",
      "score": 41.2942334794108,
      "status": "reference",
@@ -443,7 +443,7 @@
    "notes": "CSV contains per-query hits and exact random expectations. Blank labels omitted.",
    "entries": [
     {
-     "method": "Local WL atom logistic regression",
+     "method": "Local WL logistic regression",
      "role": "Proposed method",
      "score": 65.38461538461539,
      "status": "reference",
@@ -490,7 +490,7 @@
    "notes": "",
    "entries": [
     {
-     "method": "Rank by SynRFP + MLP response",
+     "method": "SynRFP + MLP ranking",
      "role": "Proposed method",
      "score": 11.726600045744682,
      "status": "reference",
@@ -1014,7 +1014,7 @@
      "rank": 1
     },
     {
-     "method": "SynRFP + recorded settings + MLP",
+     "method": "SynRFP + settings + MLP",
      "role": "Proposed method",
      "score": 20.088537442245563,
      "status": "reference",
@@ -1101,7 +1101,7 @@
    "notes": "Release 40% sequence clusters. No pH or temperature. Retained log targets.",
    "entries": [
     {
-     "method": "Protein trigrams + Morgan counts + ridge",
+     "method": "Trigram + Morgan ridge",
      "role": "Proposed method",
      "score": 1.053340312716093,
      "status": "reference",
@@ -1148,7 +1148,7 @@
    "notes": "Release 40% sequence clusters. No pH or temperature. Retained log targets.",
    "entries": [
     {
-     "method": "Protein trigrams + Morgan counts + ridge",
+     "method": "Trigram + Morgan ridge",
      "role": "Proposed method",
      "score": 0.8061147937382054,
      "status": "reference",
@@ -1195,7 +1195,7 @@
    "notes": "Top five distinct training catalysts. Recovery of recorded choices only. Checked all 49,876 rows. No target catalyst matched a complete reactant, product or reagent component after removing atom maps. This test cannot rule out indirect clues.",
    "entries": [
     {
-     "method": "Masked context, nearest training catalysts",
+     "method": "Nearest training catalysts",
      "role": "Proposed method",
      "score": 74.47017028053412,
      "status": "reference",
@@ -1806,7 +1806,7 @@
    "notes": "",
    "entries": [
     {
-     "method": "Rank by SynRFP + MLP response",
+     "method": "SynRFP + MLP ranking",
      "role": "Proposed method",
      "score": 13.69047619047619,
      "status": "reference",
@@ -1994,7 +1994,7 @@
    "notes": "",
    "entries": [
     {
-     "method": "Rank by SynRFP + MLP response",
+     "method": "SynRFP + MLP ranking",
      "role": "Proposed method",
      "score": 28.428571428571427,
      "status": "reference",
@@ -2135,7 +2135,7 @@
    "notes": "",
    "entries": [
     {
-     "method": "Rank by SynRFP + MLP response",
+     "method": "SynRFP + MLP ranking",
      "role": "Proposed method",
      "score": 28.6,
      "status": "reference",
@@ -2283,7 +2283,7 @@
      "rank": 1
     },
     {
-     "method": "Rank by SynRFP + MLP response",
+     "method": "SynRFP + MLP ranking",
      "role": "Proposed method",
      "score": 21.458333333333332,
      "status": "reference",
@@ -2424,7 +2424,7 @@
      "rank": 1
     },
     {
-     "method": "Local WL atom logistic regression",
+     "method": "Local WL logistic regression",
      "role": "Proposed method",
      "score": 62.82051282051282,
      "status": "reference",
@@ -2478,7 +2478,7 @@
      "rank": 2
     },
     {
-     "method": "Rank by SynRFP + MLP response with temperature and time",
+     "method": "SynRFP + MLP ranking (with T, time)",
      "role": "Proposed method",
      "score": 86.0586435,
      "status": "reference",
@@ -3176,14 +3176,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 27.85388127853881,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 15.981735159817351,
      "status": "reference",
@@ -3223,14 +3223,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 47.362385321100916,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 13.53211009174312,
      "status": "reference",
@@ -3270,14 +3270,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 27.956989247311828,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 6.720430107526882,
      "status": "reference",
@@ -3317,14 +3317,14 @@
      "rank": 1
     },
     {
-     "method": "Iterative element-constrained linear assignment with neighbor conservation",
+     "method": "PMCD-style assignment",
      "role": "Alternative method",
      "score": 61.36752136752137,
      "status": "reference",
      "rank": 2
     },
     {
-     "method": "First unused atom of the same element and isotope",
+     "method": "First match by element",
      "role": "Control",
      "score": 4.854700854700854,
      "status": "reference",
@@ -3505,7 +3505,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.16302166846364327,
      "status": "reference",
@@ -3552,7 +3552,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.15433274137435424,
      "status": "reference",
@@ -3599,7 +3599,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.13692750134653403,
      "status": "reference",
@@ -3693,7 +3693,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.22979344770397045,
      "status": "reference",
@@ -3787,7 +3787,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.1786758520358091,
      "status": "reference",
@@ -3975,7 +3975,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.07818516115678253,
      "status": "reference",
@@ -4022,7 +4022,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.07840814692249795,
      "status": "reference",
@@ -4069,7 +4069,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.003022735465483535,
      "status": "reference",
@@ -4163,7 +4163,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.08626367278961913,
      "status": "reference",
@@ -4257,7 +4257,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.06853545171904939,
      "status": "reference",
@@ -4351,7 +4351,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.1635675207550769,
      "status": "reference",
@@ -4445,7 +4445,7 @@
      "rank": 1
     },
     {
-     "method": "Projected character n-grams + k-means",
+     "method": "Character n-gram k-means",
      "role": "Alternative method",
      "score": 0.07528303757891369,
      "status": "reference",
@@ -4781,7 +4781,7 @@
      "rank": 2
     },
     {
-     "method": "Substrate fingerprint + enzyme identity + ridge",
+     "method": "Substrate + enzyme ridge",
      "role": "Proposed method",
      "score": 0.07771754503990652,
      "status": "reference",
@@ -4962,7 +4962,7 @@
      "rank": 1
     },
     {
-     "method": "Most frequent training edit for the same element and charge deficit",
+     "method": "Frequent edit per deficit",
      "role": "Alternative method",
      "score": 99.02912621359224,
      "status": "reference",
@@ -5002,7 +5002,7 @@
    "notes": "All 33,147 rows were checked. The 6,533 held-out rows give 6,531 distinct incomplete equations. Any recorded balanced answer counts. SynRBL uses its packaged rules and model. Only the alternative fits edits on the training split. The control returns each incomplete equation unchanged. Missing answers count as misses. For 6,530 of 6,531 test inputs, the same imbalance in element counts and net charge occurred in training. The alternative can reuse edits for those imbalances. Element and net charge conservation across all test inputs was 100.000%, 0.000%, 99.985% for SynRBL, the control and the alternative, respectively. SynRBL returned a solved equation for 6,531 of 6,531 inputs. These selected references do not establish accuracy on arbitrary patent reactions. SynRBL warned that its bundled confidence estimator was saved with older library versions. The confidence cutoff was zero. The run does not assess confidence calibration. 3,218 SynRBL misses differ only in how a hydrogen halide is written, for example HCl versus separate H+ and Cl− ions. These conserve elements and charge but count as exact-match misses. 6 MNC equations occur twice. The duplicate answers agree after sorting components. The published MNC comparison used a different population and canonicalization.",
    "entries": [
     {
-     "method": "Most frequent training edit for the same element and charge deficit",
+     "method": "Frequent edit per deficit",
      "role": "Alternative method",
      "score": 99.92344204562855,
      "status": "reference",
@@ -5056,7 +5056,7 @@
      "rank": 1
     },
     {
-     "method": "Most frequent training edit for the same element and charge deficit",
+     "method": "Frequent edit per deficit",
      "role": "Alternative method",
      "score": 89.69818913480886,
      "status": "reference",
@@ -5096,7 +5096,7 @@
    "notes": "The pilot credited the best recorded alternative. New scores use every test record and release splits. Release split, canonical pair purge. Score every labeled test row.",
    "entries": [
     {
-     "method": "SynRFP exact Tanimoto retrieval",
+     "method": "SynRFP Tanimoto retrieval",
      "role": "Proposed method",
      "score": 54.105527826772246,
      "status": "reference",
@@ -5197,7 +5197,7 @@
      "rank": 1
     },
     {
-     "method": "Uniform applicable training template",
+     "method": "Random applicable template",
      "role": "Control",
      "score": 19.710454450777977,
      "status": "reference",
@@ -5338,7 +5338,7 @@
      "rank": 1
     },
     {
-     "method": "Uniform applicable training template",
+     "method": "Random applicable template",
      "role": "Control",
      "score": 0.6508412166058295,
      "status": "reference",
@@ -5357,6 +5357,807 @@
     "lower": 0.3894201117604581,
     "upper": 0.5599054007240111,
     "draws": 2000.0
+   }
+  },
+  {
+   "id": "96-reaction_network_modeling/Directed edge micro F1",
+   "task": "reaction_network_modeling",
+   "family": "mechanisms",
+   "dataset": "ChemSINDy reference trajectories",
+   "endpoint": "Directed edge micro F1",
+   "metric": "Directed edge micro F1",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Limited",
+   "items": 14.0,
+   "groups": 2.0,
+   "group_unit": "mechanism families",
+   "population": "14 trajectories",
+   "split": "Leave one complete trajectory out within each mechanism family.",
+   "evidence": "ChemSINDy simulated networks and concentrations",
+   "notes": "Fit on the other five M1 or seven M20 trajectories. Infer conservation laws and fit nonnegative rates for unary and binary complexes. Sparse mass action keeps rates above 5% of the largest fitted rate. The alternative keeps rates above 1e-8. The control holds concentrations at their initial values. These are noiseless simulations from two families.",
+   "entries": [
+    {
+     "method": "Sparse mass action",
+     "role": "Proposed method",
+     "score": 100.0,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Unpruned mass action",
+     "role": "Alternative method",
+     "score": 45.714285714285715,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "No reaction",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": 100.0,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "96-reaction_network_modeling/Species trajectory macro RMSE",
+   "task": "reaction_network_modeling",
+   "family": "mechanisms",
+   "dataset": "ChemSINDy reference trajectories",
+   "endpoint": "Species trajectory macro RMSE",
+   "metric": "Species trajectory macro RMSE",
+   "unit": "arbitrary concentration",
+   "better": "Lower",
+   "stage": "Limited",
+   "items": 14.0,
+   "groups": 2.0,
+   "group_unit": "mechanism families",
+   "population": "14 trajectories",
+   "split": "Leave one complete trajectory out within each mechanism family.",
+   "evidence": "ChemSINDy simulated networks and concentrations",
+   "notes": "Fit on the other five M1 or seven M20 trajectories. Infer conservation laws and fit nonnegative rates for unary and binary complexes. Sparse mass action keeps rates above 5% of the largest fitted rate. The alternative keeps rates above 1e-8. The control holds concentrations at their initial values. These are noiseless simulations from two families.",
+   "entries": [
+    {
+     "method": "Unpruned mass action",
+     "role": "Alternative method",
+     "score": 0.000134680202067607,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Sparse mass action",
+     "role": "Proposed method",
+     "score": 0.00043015288700707375,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "No reaction",
+     "role": "Control",
+     "score": 0.29443627681625756,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": 0.29400612392925046,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "literature_extraction/Entity span and type micro F1",
+   "task": "literature_extraction",
+   "family": "data",
+   "dataset": "EnzChemRED",
+   "endpoint": "Entity span and type micro F1",
+   "metric": "Entity span and type micro F1",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Reference",
+   "items": 109.0,
+   "groups": 109.0,
+   "group_unit": "document",
+   "population": "109",
+   "split": "Official test split, 109 documents with titles and abstracts.",
+   "evidence": "Saved responses, rescored locally without model calls",
+   "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. An entity matches when its text, type and location agree. Valid responses: Claude Haiku 5.5 109 of 109; Gemini 4 Hydrogen (low effort) 109 of 109; GPT-5.6 Luna (low effort) 109 of 109.",
+   "entries": [
+    {
+     "method": "Gemini 4 Hydrogen (low effort)",
+     "role": "Proposed method",
+     "score": 84.94741798775702,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Claude Haiku 5.5",
+     "role": "Proposed method",
+     "score": 75.50030321406913,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "GPT-5.6 Luna (low effort)",
+     "role": "Proposed method",
+     "score": 63.16127994854478,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "literature_extraction/Relation micro F1",
+   "task": "literature_extraction",
+   "family": "data",
+   "dataset": "EnzChemRED",
+   "endpoint": "Relation micro F1",
+   "metric": "Relation micro F1",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Reference",
+   "items": 109.0,
+   "groups": 109.0,
+   "group_unit": "document",
+   "population": "109",
+   "split": "Official test split, 109 documents with titles and abstracts.",
+   "evidence": "Saved responses, rescored locally without model calls",
+   "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. A relation matches on its type, both chemical mentions in either order and the converter mentions. Valid responses: Claude Haiku 5.5 108 of 109; Gemini 4 Hydrogen (low effort) 109 of 109; GPT-5.6 Luna (low effort) 106 of 109.",
+   "entries": [
+    {
+     "method": "Gemini 4 Hydrogen (low effort)",
+     "role": "Proposed method",
+     "score": 51.85995623632385,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Claude Haiku 5.5",
+     "role": "Proposed method",
+     "score": 29.09880564603692,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "GPT-5.6 Luna (low effort)",
+     "role": "Proposed method",
+     "score": 16.733870967741936,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "reaction_record_curation/Relation restoration micro F1",
+   "task": "reaction_record_curation",
+   "family": "data",
+   "dataset": "EnzChemRED",
+   "endpoint": "Relation restoration micro F1",
+   "metric": "Relation restoration micro F1",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Reference",
+   "items": 211.0,
+   "groups": 211.0,
+   "group_unit": "record",
+   "population": "211",
+   "split": "Curation split, 109 clean records and 102 records with one deleted relation.",
+   "evidence": "Saved responses, rescored locally without model calls",
+   "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. The reference edit is the one deleted relation. Valid responses: Claude Haiku 5.5 209 of 211; Gemini 4 Hydrogen (low effort) 211 of 211; GPT-5.6 Luna (low effort) 211 of 211.",
+   "entries": [
+    {
+     "method": "Gemini 4 Hydrogen (low effort)",
+     "role": "Proposed method",
+     "score": 67.56756756756756,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "GPT-5.6 Luna (low effort)",
+     "role": "Proposed method",
+     "score": 33.6996336996337,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Claude Haiku 5.5",
+     "role": "Proposed method",
+     "score": 30.53435114503817,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_random",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Random split (5-fold, SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 770.0,
+   "groups": 770.0,
+   "group_unit": "test record",
+   "population": "770",
+   "split": "Five rotating 80/10/10 folds (1,232 train / 154 val / 154 test per fold; 770 total test evaluations) from SynElectra data/benchmark/synepd/random/.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 36.06 ± 0.40%, macro: 36.16 ± 0.40%, Bag@1 micro: 39.91 ± 0.52%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 36.06060606060606,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 23.506493506493506,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 10.0,
+     "status": "reference",
+     "rank": 3
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.7792207792207793,
+     "status": "reference",
+     "rank": 4
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_reaction_center",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Reaction-centre split (5-fold, SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 770.0,
+   "groups": 770.0,
+   "group_unit": "test record",
+   "population": "770",
+   "split": "Five rotating 80/10/10 folds grouped by reaction centre (1,232 train / 154 val / 154 test per fold; 770 total test evaluations) from SynElectra data/benchmark/synepd/reaction_center/.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 36.02 ± 0.92%, macro: 36.49 ± 0.90%, Bag@1 micro: 39.35 ± 1.01%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 36.01731601731602,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 27.142857142857146,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 10.519480519480519,
+     "status": "reference",
+     "rank": 3
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.5194805194805194,
+     "status": "reference",
+     "rank": 4
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_center_length",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Centre-length OOD split (SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 414.0,
+   "groups": 414.0,
+   "group_unit": "test record",
+   "population": "414",
+   "split": "Fixed OOD split (1,065 train / 56 val / 414 test; train/val 1–4 arrows, test ≥5 arrows) from SynElectra data/benchmark/synepd/center_length.json.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 6.12 ± 1.24%, macro: 6.04 ± 1.27%, Bag@1 micro: 8.05 ± 1.19%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 6.119162640901771,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_step_junction",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Step-junction OOD split (SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 163.0,
+   "groups": 163.0,
+   "group_unit": "test record",
+   "population": "163",
+   "split": "Fixed OOD split holding out unseen step junctions (1,219 train / 157 val / 163 test) from SynElectra data/benchmark/synepd/step_junction.json.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 4.29 ± 1.23%, macro: 4.29 ± 1.23%, Bag@1 micro: 5.73 ± 0.94%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 4.294478527607362,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 0.6134969325153374,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 3
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_primitive_arrow",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Primitive-arrow OOD split (SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 208.0,
+   "groups": 208.0,
+   "group_unit": "test record",
+   "population": "208",
+   "split": "Fixed OOD split holding out a primitive arrow type (1,194 train / 133 val / 208 test) from SynElectra data/benchmark/synepd/primitive_arrow.json.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 3.04 ± 0.56%, macro: 3.10 ± 0.57%, Bag@1 micro: 3.37 ± 0.48%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 3.044871794871795,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_transient",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Transient OOD split (SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 134.0,
+   "groups": 134.0,
+   "group_unit": "test record",
+   "population": "134",
+   "split": "Fixed OOD split holding out transient intermediates (1,339 train / 67 val / 134 test) from SynElectra data/benchmark/synepd/transient.json.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 11.44 ± 0.43%, macro: 11.62 ± 0.16%, Bag@1 micro: 12.19 ± 0.43%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 11.44278606965174,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 2.2388059701492535,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 1.4925373134328357,
+     "status": "reference",
+     "rank": 3
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 4
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "mechanistic_prediction/synepd_arrow_composition",
+   "task": "mechanistic_prediction",
+   "family": "mechanisms",
+   "dataset": "SynEPD polar mechanism annotations",
+   "endpoint": "Arrow-composition OOD split (SynEPD-1540) — Top-1 arrow order",
+   "metric": "Top-1 path recovery",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Compared",
+   "items": 161.0,
+   "groups": 161.0,
+   "group_unit": "test record",
+   "population": "161",
+   "split": "Fixed OOD split holding out arrow-type compositions (1,219 train / 160 val / 161 test) from SynElectra data/benchmark/synepd/arrow_composition.json.",
+   "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40–42); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+   "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean ± SD (seeds 40–42) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 45.76 ± 0.36%, macro: 45.76 ± 0.36%, Bag@1 micro: 46.79 ± 0.36%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+   "entries": [
+    {
+     "method": "ChRIMP",
+     "role": "Proposed method",
+     "score": 45.75569358178054,
+     "status": "reference",
+     "rank": 1
+    },
+    {
+     "method": "Edit template transfer",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Local environment retrieval",
+     "role": "Alternative method",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    },
+    {
+     "method": "Most frequent applicable template",
+     "role": "Control",
+     "score": 0.0,
+     "status": "reference",
+     "rank": 2
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "reaction_retrieval/EnzChemRED Recall@5",
+   "task": "reaction_retrieval",
+   "family": "representation",
+   "dataset": "EnzChemRED precedent queries",
+   "endpoint": "Recall@5",
+   "metric": "Recall@5",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Limited",
+   "items": 261,
+   "groups": 261,
+   "group_unit": "chemical pair",
+   "population": "Test queries",
+   "split": "Published test pairs against the full document gallery.",
+   "evidence": "Expert-linked conversion documents",
+   "notes": "Rank titles and abstracts using the supplied chemical names. Character TF-IDF uses 3–5 character sequences and word TF-IDF uses unigrams and bigrams. Ties use document ID order. Random ranking uses seed 42. Documents can overlap across query splits. Unjudged papers have unknown relevance. Both scores average over queries and use only known links.",
+   "entries": [
+    {
+     "method": "Word TF-IDF",
+     "role": "Alternative method",
+     "status": "reference",
+     "score": 95.54095967889072,
+     "rank": 1
+    },
+    {
+     "method": "Character TF-IDF",
+     "role": "Proposed method",
+     "status": "reference",
+     "score": 94.04944353220215,
+     "rank": 2
+    },
+    {
+     "method": "Random ranking",
+     "role": "Control",
+     "status": "reference",
+     "score": 0.09578544061302681,
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "reaction_retrieval/EnzChemRED MRR@5",
+   "task": "reaction_retrieval",
+   "family": "representation",
+   "dataset": "EnzChemRED precedent queries",
+   "endpoint": "MRR@5",
+   "metric": "MRR@5",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Limited",
+   "items": 261,
+   "groups": 261,
+   "group_unit": "chemical pair",
+   "population": "Test queries",
+   "split": "Published test pairs against the full document gallery.",
+   "evidence": "Expert-linked conversion documents",
+   "notes": "Rank titles and abstracts using the supplied chemical names. Character TF-IDF uses 3–5 character sequences and word TF-IDF uses unigrams and bigrams. Ties use document ID order. Random ranking uses seed 42. Documents can overlap across query splits. Unjudged papers have unknown relevance. Both scores average over queries and use only known links.",
+   "entries": [
+    {
+     "method": "Word TF-IDF",
+     "role": "Alternative method",
+     "status": "reference",
+     "score": 88.50574712643679,
+     "rank": 1
+    },
+    {
+     "method": "Character TF-IDF",
+     "role": "Proposed method",
+     "status": "reference",
+     "score": 84.27203065134098,
+     "rank": 2
+    },
+    {
+     "method": "Random ranking",
+     "role": "Control",
+     "status": "reference",
+     "score": 0.12771392081736907,
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "impurity_prediction/Benzaldehyde fraction MAE",
+   "task": "impurity_prediction",
+   "family": "selectivity",
+   "dataset": "PBA benzaldehyde side products",
+   "endpoint": "Benzaldehyde fraction MAE",
+   "metric": "Benzaldehyde fraction MAE",
+   "unit": "percentage points",
+   "better": "Lower",
+   "stage": "Limited",
+   "items": 756,
+   "groups": 31,
+   "group_unit": "metal sets",
+   "population": "All eligible observations",
+   "split": "Five folds grouped by the set of metals present on the first site.",
+   "notes": "Predict the fitted benzaldehyde percentage of styrene, styrene oxide and benzaldehyde combined. The models use seven metal fractions. The control uses the training median. Each held-out metal set includes all its compositions and second-site mixtures. The reaction protocol is fixed.",
+   "evidence": "SynRXN 1.5.0 experimental references",
+   "entries": [
+    {
+     "method": "Random forest",
+     "role": "Proposed method",
+     "status": "reference",
+     "score": 1.0194024829536705,
+     "rank": 1
+    },
+    {
+     "method": "Ridge",
+     "role": "Alternative method",
+     "status": "reference",
+     "score": 1.8040042359074058,
+     "rank": 2
+    },
+    {
+     "method": "Training median",
+     "role": "Control",
+     "status": "reference",
+     "score": 1.8450053928386243,
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
+   }
+  },
+  {
+   "id": "impurity_prediction/Formula recall@5",
+   "task": "impurity_prediction",
+   "family": "selectivity",
+   "dataset": "Solid-state reported impurity phases",
+   "endpoint": "Formula recall@5",
+   "metric": "Formula recall@5",
+   "unit": "%",
+   "better": "Higher",
+   "stage": "Limited",
+   "items": 7261,
+   "groups": 4789,
+   "group_unit": "linked groups",
+   "population": "All eligible observations",
+   "split": "Five folds with linked publications and reaction identities kept together.",
+   "notes": "Average recall of reported formulas per recipe. Retrieve 20 nearest recipes by cosine similarity of precursor and target formula and element TF-IDF tokens. Sum similarity by reported formula. The alternative prioritizes precursor formulas. Both fill empty slots with frequent training formulas. Random ranking uses seed 42. Unreported phases are unknown.",
+   "evidence": "SynRXN 1.5.0 experimental references",
+   "entries": [
+    {
+     "method": "Composition retrieval",
+     "role": "Proposed method",
+     "status": "reference",
+     "score": 44.02896098530309,
+     "rank": 1
+    },
+    {
+     "method": "Precursor carryover",
+     "role": "Alternative method",
+     "status": "reference",
+     "score": 25.237800119359132,
+     "rank": 2
+    },
+    {
+     "method": "Random formulas",
+     "role": "Control",
+     "status": "reference",
+     "score": 0.09411008584676124,
+     "rank": 3
+    }
+   ],
+   "gain": {
+    "value": null,
+    "lower": null,
+    "upper": null,
+    "draws": null
    }
   }
  ]

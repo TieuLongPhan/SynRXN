@@ -246,21 +246,40 @@ def save_outputs(output, provenance_path, records, provenance):
 
 def source_record(archive, output, summary):
     """Pin local source identity without inferring labels, rights or validation."""
-    return {'schema_version': '1.0', 'dataset_key': f'aam/{NAME}.csv.gz',
-            'lock_status': 'pinned_local_user_supplied_archive', 'source_file': str(archive),
-            'source_sha256': summary['archive_sha256'], 'source_members': summary['source_members'],
-            'source_url': '', 'source_doi': '', 'source_commit_or_version': 'local archive received 2026-10-26',
-            'retrieved_at': '2026-10-26', 'upstream_license': 'not supplied in archive',
-            'license_spdx': 'LicenseRef-Unknown', 'license_url': '', 'redistribution_partition': 'excluded',
-            'citations': [], 'required_attribution': [],
-            'outstanding_fields': ['upstream_source_identity', 'upstream_license',
-                                   'independent_mapping_validation', 'source_candidate_order_semantics'],
-            'qualification': 'Source candidate heavy-atom mappings; selected first targets are not verified gold.',
-            'canonical_table': str(output), 'canonical_rows': summary['canonical_rows'],
-            'canonical_sha256': summary['output_sha256'][str(output)],
-            'processing_script': 'synrxn/reconstruction/families/representation/atom_mapping/_sources/process_metambd_cyclic.py',
-            'processing_script_sha256': summary['processing_script_sha256'],
-            'processing_report': summary['report'], 'candidate_provenance': summary['candidate_provenance']}
+    return {
+        'schema_version': '1.0',
+        'dataset_key': f'aam/{NAME}.csv.gz',
+        'lock_status': 'pinned_local_user_supplied_archive',
+        'source_file': str(archive),
+        'source_sha256': summary['archive_sha256'],
+        'source_members': summary['source_members'],
+        'source_url': '',
+        'source_doi': '',
+        'source_commit_or_version': 'local archive received 2026-10-26',
+        'retrieved_at': '2026-10-26',
+        'upstream_license': 'not supplied in archive',
+        'license_spdx': 'LicenseRef-Unknown',
+        'license_url': '',
+        'redistribution_partition': 'excluded',
+        'citations': [],
+        'required_attribution': [],
+        'outstanding_fields': [
+            'upstream_source_identity',
+            'upstream_license',
+            'independent_mapping_validation',
+            'source_candidate_order_semantics',
+        ],
+        'qualification': 'Source candidate heavy-atom mappings; selected first targets are not verified gold.',
+        'canonical_table': str(output),
+        'canonical_rows': summary['canonical_rows'],
+        'canonical_sha256': summary['output_sha256'][str(output)],
+        'processing_script': (
+            'synrxn/reconstruction/families/representation/atom_mapping/_sources/process_metambd_cyclic.py'
+        ),
+        'processing_script_sha256': summary['processing_script_sha256'],
+        'processing_report': summary['report'],
+        'candidate_provenance': summary['candidate_provenance'],
+    }
 
 
 def build(archive, output, provenance_path, report, workers=2, batch_size=16, source_path=None):

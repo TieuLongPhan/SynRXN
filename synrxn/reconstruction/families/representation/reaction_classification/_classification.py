@@ -57,12 +57,13 @@ try:
 except Exception:
     save_df_gz = None
 
+
 def _fallback_save_df_gz(df, out_path: str) -> None:
     """Simple fallback if synrxn.io.io.save_df_gz is not available."""
-    import pandas as pd
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False, compression='gzip')
+
 
 def _ensure_pandas():
     """Lazy import of pandas with a clearer error."""
@@ -71,6 +72,7 @@ def _ensure_pandas():
     except Exception as e:
         raise RuntimeError('pandas is required but could not be imported') from e
     return pd
+
 
 def _extract_first_str(value: Any) -> Optional[str]:
     """
@@ -112,6 +114,7 @@ def _extract_first_str(value: Any) -> Optional[str]:
     s = str(value).strip()
     return s or None
 
+
 def _first_present_column(df, candidates: Iterable[str]) -> Optional[str]:
     """
     Return the first candidate column name that exists in df.columns.
@@ -120,6 +123,7 @@ def _first_present_column(df, candidates: Iterable[str]) -> Optional[str]:
         if c in df.columns:
             return c
     return None
+
 
 def _try_int(v: Any) -> Optional[int]:
     """
@@ -133,7 +137,10 @@ def _try_int(v: Any) -> Optional[int]:
     except Exception:
         return None
 
-def uspto_curate(df, *, id_col: str='uspto_index', id_prefix: str='USPTO', class_col: str='new_class', reactions_col: str='reactions', split_col: str='split', class_map: Optional[Mapping[int, str]]=None, default_split: str='train'):
+
+def uspto_curate(df, *, id_col: str = 'uspto_index', id_prefix: str = 'USPTO', class_col: str = 'new_class',
+                 reactions_col: str = 'reactions', split_col: str = 'split',
+                 class_map: Optional[Mapping[int, str]] = None, default_split: str = 'train'):
     """Curate a USPTO-style dataframe.
 
     :param df: Input dataframe (must contain `reactions` and `new_class` in typical usage).
@@ -193,11 +200,15 @@ def uspto_curate(df, *, id_col: str='uspto_index', id_prefix: str='USPTO', class
         split_series = df_in[split_col].fillna(default_split).astype(str)
     else:
         split_series = pd.Series([default_split] * len(df_in), index=df_in.index)
-    out = pd.DataFrame({'r_id': R_ids, 'rxn': rxn_series, 'label': label_series, 'split': split_series}, index=df_in.index)
+    out = pd.DataFrame({'r_id': R_ids, 'rxn': rxn_series, 'label': label_series, 'split': split_series},
+                       index=df_in.index)
     out = out[['r_id', 'rxn', 'label', 'split']].reset_index(drop=True)
     return out
 
-def schneider_curate(df, *, id_col: str='schneider_index', id_prefix: str='sch', rxn_col: str='rxn', split_col: str='split', y_col: str='y', class_map: Optional[Mapping[int, str]]=None, default_split: str='train'):
+
+def schneider_curate(df, *, id_col: str = 'schneider_index', id_prefix: str = 'sch', rxn_col: str = 'rxn',
+                     split_col: str = 'split', y_col: str = 'y', class_map: Optional[Mapping[int, str]] = None,
+                     default_split: str = 'train'):
     """Curate Schneider-style classification data (balanced or unbalanced).
 
     :param df: Input dataframe; typically has columns such as 'rxn' or 'reactions' and 'y'.
@@ -257,11 +268,16 @@ def schneider_curate(df, *, id_col: str='schneider_index', id_prefix: str='sch',
         split_series = df_in[split_col].fillna(default_split).astype(str)
     else:
         split_series = pd.Series([default_split] * len(df_in), index=df_in.index)
-    out = pd.DataFrame({'r_id': R_ids, 'rxn': rxn_series, 'label': label_series, 'split': split_series}, index=df_in.index)
+    out = pd.DataFrame({'r_id': R_ids, 'rxn': rxn_series, 'label': label_series, 'split': split_series},
+                       index=df_in.index)
     out = out[['r_id', 'rxn', 'label', 'split']].reset_index(drop=True)
     return out
 
-def rxnclass_curate(df, *, id_col: Optional[str]=None, id_prefix: str='RXN', rxn_col: str='rxn', class_col: str='rxn_class', split_col: str='split', class_map: Optional[Mapping[int, str]]=None, default_split: str='train', zero_pad: Optional[int]=None, keep_orig_index: bool=False):
+
+def rxnclass_curate(df, *, id_col: Optional[str] = None, id_prefix: str = 'RXN', rxn_col: str = 'rxn',
+                    class_col: str = 'rxn_class', split_col: str = 'split', class_map: Optional[Mapping[int,
+                                                                                                        str]] = None,
+                    default_split: str = 'train', zero_pad: Optional[int] = None, keep_orig_index: bool = False):
     """Curate a reaction-classification dataframe (e.g. USPTO_TPL).
 
     :param df:
@@ -343,7 +359,11 @@ def rxnclass_curate(df, *, id_col: Optional[str]=None, id_prefix: str='RXN', rxn
     out = out[cols].reset_index(drop=True)
     return out
 
-def syntemp_curate(df, *, id_col_candidates: Optional[List[str]]=None, rsmicol_candidates: Optional[List[str]]=None, newr0_candidates: Optional[List[str]]=None, newr1_candidates: Optional[List[str]]=None, newr2_candidates: Optional[List[str]]=None, id_prefix: str='syntemp', zero_pad: Optional[int]=None, keep_orig_index: bool=False):
+
+def syntemp_curate(df, *, id_col_candidates: Optional[List[str]] = None, rsmicol_candidates: Optional[List[str]] = None,
+                   newr0_candidates: Optional[List[str]] = None, newr1_candidates: Optional[List[str]] = None,
+                   newr2_candidates: Optional[List[str]] = None, id_prefix: str = 'syntemp',
+                   zero_pad: Optional[int] = None, keep_orig_index: bool = False):
     """
     Curate a 'syntemp' DataFrame into columns:
         ["r_id", "rxn", "label_0", "label_1", "label_2"]
@@ -403,7 +423,13 @@ def syntemp_curate(df, *, id_col_candidates: Optional[List[str]]=None, rsmicol_c
         out.insert(0, 'orig_index', df_in.index)
     return out.reset_index(drop=True)
 
-def claire_curate(df, *, id_col_candidates: Optional[Sequence[str]]=None, rxn_col_candidates: Optional[Sequence[str]]=None, ec1_col_candidates: Optional[Sequence[str]]=None, ec2_col_candidates: Optional[Sequence[str]]=None, ec3_col_candidates: Optional[Sequence[str]]=None, id_prefix: str='ecreact', zero_pad: Optional[int]=None, default_split: str='train', keep_orig_index: bool=False):
+
+def claire_curate(df, *, id_col_candidates: Optional[Sequence[str]] = None,
+                  rxn_col_candidates: Optional[Sequence[str]] = None,
+                  ec1_col_candidates: Optional[Sequence[str]] = None,
+                  ec2_col_candidates: Optional[Sequence[str]] = None,
+                  ec3_col_candidates: Optional[Sequence[str]] = None, id_prefix: str = 'ecreact',
+                  zero_pad: Optional[int] = None, default_split: str = 'train', keep_orig_index: bool = False):
     """Curate the ECREACT (Claire) dataset into multi-task EC classification.
 
     This follows the structure in the notebook:
@@ -493,15 +519,51 @@ def claire_curate(df, *, id_col_candidates: Optional[Sequence[str]]=None, rxn_co
     out = pd.DataFrame(out_dict, index=df_in.index)
     out = out[final_cols].reset_index(drop=True)
     return out
-CURATORS = {'uspto': uspto_curate, 'schneider': schneider_curate, 'tpl': rxnclass_curate, 'rxnclass': rxnclass_curate, 'syntemp': syntemp_curate, 'ecreact': claire_curate, 'claire': claire_curate}
-DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {'uspto_50k_u': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_50k_unbalanced.csv.gz', 'out': 'Data/classification/uspto_50k_u.csv.gz', 'curate': 'uspto', 'curate_kwargs': {}}, 'uspto_50k_b': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_50k_balanced.csv.gz', 'out': 'Data/classification/uspto_50k_b.csv.gz', 'curate': 'uspto', 'curate_kwargs': {}}, 'schneider_u': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/schneider50k_unbalanced.csv.gz', 'out': 'Data/classification/schneider_u.csv.gz', 'curate': 'schneider', 'curate_kwargs': {}}, 'schneider_b': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/schneider50k_balanced.csv.gz', 'out': 'Data/classification/schneider_b.csv.gz', 'curate': 'schneider', 'curate_kwargs': {'rxn_col': 'reactions'}}, 'tpl_u': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_TPL_unbalanced.csv.gz', 'out': 'Data/classification/tpl_u.csv.gz', 'curate': 'tpl', 'curate_kwargs': {'id_prefix': 'tpl', 'zero_pad': 6}}, 'tpl_b': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_TPL_balanced.csv.gz', 'out': 'Data/classification/tpl_b.csv.gz', 'curate': 'tpl', 'curate_kwargs': {'id_prefix': 'tpl', 'zero_pad': 6}}, 'syntemp': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/Syntemp_cluster.csv.gz', 'out': 'Data/classification/syntemp.csv.gz', 'curate': 'syntemp', 'curate_kwargs': {'keep_orig_index': True}}, 'ecreact': {'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/claire_full.csv.gz', 'out': 'Data/classification/ecreact.csv.gz', 'curate': 'ecreact', 'curate_kwargs': {'keep_orig_index': True}}}
 
-def _load_csv_gz(url_or_path: str, *, low_memory: bool=False):
+
+CURATORS = {
+    'uspto': uspto_curate, 'schneider': schneider_curate, 'tpl': rxnclass_curate, 'rxnclass': rxnclass_curate,
+    'syntemp': syntemp_curate, 'ecreact': claire_curate, 'claire': claire_curate
+}
+DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {
+    'uspto_50k_u': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_50k_unbalanced.csv.gz',
+        'out': 'Data/classification/uspto_50k_u.csv.gz', 'curate': 'uspto', 'curate_kwargs': {}
+    }, 'uspto_50k_b': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_50k_balanced.csv.gz',
+        'out': 'Data/classification/uspto_50k_b.csv.gz', 'curate': 'uspto', 'curate_kwargs': {}
+    }, 'schneider_u': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/schneider50k_unbalanced.csv.gz',
+        'out': 'Data/classification/schneider_u.csv.gz', 'curate': 'schneider', 'curate_kwargs': {}
+    }, 'schneider_b': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/schneider50k_balanced.csv.gz',
+        'out': 'Data/classification/schneider_b.csv.gz', 'curate': 'schneider',
+        'curate_kwargs': {'rxn_col': 'reactions'}
+    }, 'tpl_u': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_TPL_unbalanced.csv.gz',
+        'out': 'Data/classification/tpl_u.csv.gz', 'curate': 'tpl',
+        'curate_kwargs': {'id_prefix': 'tpl', 'zero_pad': 6}
+    }, 'tpl_b': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/USPTO_TPL_balanced.csv.gz',
+        'out': 'Data/classification/tpl_b.csv.gz', 'curate': 'tpl',
+        'curate_kwargs': {'id_prefix': 'tpl', 'zero_pad': 6}
+    }, 'syntemp': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/Syntemp_cluster.csv.gz',
+        'out': 'Data/classification/syntemp.csv.gz', 'curate': 'syntemp', 'curate_kwargs': {'keep_orig_index': True}
+    }, 'ecreact': {
+        'src': 'https://raw.githubusercontent.com/phuocchung123/SynCat/main/Data/raw/claire_full.csv.gz',
+        'out': 'Data/classification/ecreact.csv.gz', 'curate': 'ecreact', 'curate_kwargs': {'keep_orig_index': True}
+    }
+}
+
+
+def _load_csv_gz(url_or_path: str, *, low_memory: bool = False):
     """
     Load a CSV (optionally gzipped) from a local path or URL using pandas.
     """
     pd = _ensure_pandas()
     return pd.read_csv(url_or_path, compression='gzip', low_memory=low_memory)
+
 
 def load_config_file(path: Path) -> Dict[str, Dict[str, Any]]:
     """Load dataset preparation entries from a JSON configuration file.
@@ -536,6 +598,7 @@ def load_config_file(path: Path) -> Dict[str, Dict[str, Any]]:
         except Exception as e:
             raise RuntimeError('Config must be valid JSON or YAML') from e
 
+
 def _print_summary_table(results):
     """
     Pretty print a summary table using tabulate if available, otherwise pandas.
@@ -550,14 +613,17 @@ def _print_summary_table(results):
         df = pd.DataFrame(results)
         print(df[cols].to_string(index=False))
 
-def process_single_entry(name: str, src: str, out: str, curate_name: str, curate_kwargs: Optional[Dict[str, Any]]=None, *, dry_run: bool=False, retries: int=2) -> Dict[str, Any]:
+
+def process_single_entry(name: str, src: str, out: str, curate_name: str, curate_kwargs: Optional[Dict[str,
+                                                                                                       Any]] = None, *,
+                         dry_run: bool = False, retries: int = 2) -> Dict[str, Any]:
     """Load, curate and save one dataset preparation entry.
 
     :return: A result dictionary with ``name``, ``src``, ``out``, ``status``,
         ``message``, ``input_size``, ``processed_items``, ``saved`` and ``time_s``.
     :rtype: dict
     """
-    pd = _ensure_pandas()
+    _ensure_pandas()
     saver = save_df_gz or _fallback_save_df_gz
     curate_fn = CURATORS.get(curate_name)
     if curate_fn is None:
@@ -570,7 +636,6 @@ def process_single_entry(name: str, src: str, out: str, curate_name: str, curate
     saved = False
     status = 'failed'
     message = ''
-    last_exc: Optional[BaseException] = None
     for attempt in range(1, retries + 1):
         try:
             logger.info('[%s] Loading source %s (attempt %d/%d)...', name, src, attempt, retries)
@@ -594,7 +659,6 @@ def process_single_entry(name: str, src: str, out: str, curate_name: str, curate
             message = 'Processed OK'
             break
         except Exception as exc:
-            last_exc = exc
             message = str(exc)
             logger.exception('[%s] attempt %d failed: %s', name, attempt, exc)
     end = time.time()
@@ -603,33 +667,48 @@ def process_single_entry(name: str, src: str, out: str, curate_name: str, curate
         message = ''
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    result = {'name': name, 'src': src, 'out': out, 'status': status, 'message': message, 'input_size': int(input_size) if input_size is not None and (not isinstance(input_size, float)) and (not (isinstance(input_size, float) and math.isnan(input_size))) else None, 'processed_items': int(processed_count) if processed_count is not None else None, 'saved': bool(saved), 'time_s': time_s}
+    result = {
+        'name': name, 'src': src, 'out': out, 'status': status, 'message': message,
+        'input_size': int(input_size) if input_size is not None and (not isinstance(input_size, float)) and
+        (not (isinstance(input_size, float) and math.isnan(input_size))) else None,
+        'processed_items': int(processed_count) if processed_count is not None else None, 'saved': bool(saved),
+        'time_s': time_s
+    }
     return result
+
 
 def parse_args():
     p = argparse.ArgumentParser(description='Build classification datasets (load CSV -> curate -> save).')
     p.add_argument('--config', help='JSON/YAML config file overriding DEFAULT_CONFIG.')
     p.add_argument('--src', help='Process a single source URL or local path (overrides config).')
     p.add_argument('--out', help='Output path for --src (required with --src).')
-    p.add_argument('--curate', choices=sorted(CURATORS.keys()), help='Curator name to use for --src (e.g. uspto, schneider, tpl, syntemp, ecreact).')
+    p.add_argument('--curate', choices=sorted(CURATORS.keys()),
+                   help='Curator name to use for --src (e.g. uspto, schneider, tpl, syntemp, ecreact).')
     p.add_argument('--dry-run', action='store_true', help='Do everything except saving files.')
     p.add_argument('--retries', type=int, default=2, help='Retries for load/curate (default: 2).')
     p.add_argument('--log-level', default='INFO', help='Logging level (DEBUG/INFO/WARNING/ERROR).')
-    p.add_argument('--write-default', help='Write the builtin DEFAULT_CONFIG JSON (without functions) to this path and exit.')
+    p.add_argument('--write-default',
+                   help='Write the builtin DEFAULT_CONFIG JSON (without functions) to this path and exit.')
     p.add_argument('--entries', help='Comma-separated subset of config keys to process (default: all).')
-    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/classification_summary.csv.gz', help='Path to write summary CSV (gzipped).')
+    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/classification_summary.csv.gz',
+                   help='Path to write summary CSV (gzipped).')
     return p.parse_args()
+
 
 def main():
     args = parse_args()
-    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), format='%(asctime)s %(levelname)s - %(message)s')
+    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO),
+                        format='%(asctime)s %(levelname)s - %(message)s')
     logger.info('build_classification_dataset starting')
     if args.write_default:
         outp = Path(args.write_default)
         outp.parent.mkdir(parents=True, exist_ok=True)
         serializable_cfg: Dict[str, Dict[str, Any]] = {}
         for name, info in DEFAULT_CONFIG.items():
-            serializable_cfg[name] = {'src': info.get('src'), 'out': info.get('out'), 'curate': info.get('curate'), 'curate_kwargs': info.get('curate_kwargs', {})}
+            serializable_cfg[name] = {
+                'src': info.get('src'), 'out': info.get('out'), 'curate': info.get('curate'),
+                'curate_kwargs': info.get('curate_kwargs', {})
+            }
         outp.write_text(json.dumps(serializable_cfg, indent=2), encoding='utf-8')
         logger.info('Wrote default config to %s', outp)
         return
@@ -639,7 +718,8 @@ def main():
             raise SystemExit('When --src is provided you must also provide --out')
         if not args.curate:
             raise SystemExit(f'When --src is provided you must also specify --curate from: {sorted(CURATORS.keys())}')
-        res = process_single_entry('single', args.src, args.out, args.curate, curate_kwargs={}, dry_run=args.dry_run, retries=args.retries)
+        res = process_single_entry('single', args.src, args.out, args.curate, curate_kwargs={}, dry_run=args.dry_run,
+                                   retries=args.retries)
         results.append(res)
     else:
         if args.config:
@@ -670,13 +750,17 @@ def main():
             curate_kwargs = info.get('curate_kwargs') or {}
             logger.info("Entry '%s': %s -> %s (curate=%s)", name, src, out, curate_name)
             try:
-                res = process_single_entry(name, src, out, curate_name, curate_kwargs=curate_kwargs, dry_run=args.dry_run, retries=args.retries)
+                res = process_single_entry(name, src, out, curate_name, curate_kwargs=curate_kwargs,
+                                           dry_run=args.dry_run, retries=args.retries)
             except Exception as exc:
                 logger.exception('Failed to process entry %s: %s', name, exc)
                 msg = str(exc)
                 if len(msg) > 400:
                     msg = msg[:400] + '...(truncated)'
-                res = {'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'input_size': None, 'processed_items': None, 'saved': False, 'time_s': None}
+                res = {
+                    'name': name, 'src': src, 'out': out, 'status': 'failed', 'message': msg, 'input_size': None,
+                    'processed_items': None, 'saved': False, 'time_s': None
+                }
             results.append(res)
     _print_summary_table(results)
     try:
@@ -689,6 +773,8 @@ def main():
     except Exception:
         logger.exception('Failed to write summary CSV; printing only.')
     logger.info('build_classification_dataset finished')
+
+
 __configure_runtime(globals(), 'script/build_classification_dataset.py')
 if __name__ == '__main__':
     main()

@@ -4,7 +4,12 @@ import copy
 import numpy as np
 import pytest
 
-from synrxn.statistics.split_comparison import compare_partitions, threshold_label_counts, partition_statistics, population
+from synrxn.statistics.split_comparison import (
+    compare_partitions,
+    threshold_label_counts,
+    partition_statistics,
+    population,
+)
 
 
 def row(aryl, amine, catalyst="cat1", label="1", value="25"):

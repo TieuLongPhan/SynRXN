@@ -39,5 +39,5 @@ def orgaicat(ctx):
         ctx.emit(table, rows(), unit="literature or validation observation", assets=[name], tasks={
             "enantioselectivity": {"inputs": input_fields, "targets": target_fields}},
             units={k: "percent" if k in {"abs_ee", "p1_ee"} else "kcal/mol (source-derived)" for k in target_fields},
-            qualification="Absolute and source-defined ee remain distinct endpoints. Predictions present in validation workbooks are retained only in native provenance and cannot enter task inputs.")
-
+            qualification="Absolute and source-defined ee remain distinct endpoints. Predictions present in "
+            "validation workbooks are retained only in native provenance and cannot enter task inputs.")

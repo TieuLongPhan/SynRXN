@@ -1,0 +1,22 @@
+{
+ "corrections": {
+  "eligible_count": 211,
+  "valid_count": 209,
+  "invalid_or_missing_count": 2,
+  "coverage": 0.990521327014218,
+  "error_denominator": 209,
+  "denominator_policy": "Missing outputs contribute no recovered labels and remain in eligible counts. Precision/F1/exact match are not scored when unreported labels are unknown.",
+  "observed_recall": 0.39215686274509803,
+  "query_macro_recall": 0.39215686274509803,
+  "true_positives": 40,
+  "false_positives": 120,
+  "false_negatives": 62,
+  "micro_f1": 0.3053435114503817,
+  "macro_f1": 0.3933649289099526,
+  "exact_match": 0.3933649289099526,
+  "false_edit_rate": 0.6018518518518519,
+  "unchanged_reference_count": 109,
+  "false_edit_denominator": 108,
+  "observed_only": false
+ }
+}

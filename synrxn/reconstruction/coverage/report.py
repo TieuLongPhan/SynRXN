@@ -65,14 +65,16 @@ def export(report: dict, output: Path, *, reports=False) -> None:
     lines = ['# Task coverage', '', '| Family | Local tasks | Tasks with admitted data |', '| --- | ---: | ---: |']
     for family in report['families']:
         lines.append(f"| {family['title']} | {family['local_tasks']} | {family['release_eligible_tasks']} |")
-    lines += ['', 'Rows and reference qualifications are retained in coverage.json. Task totals overlap; source units differ.',
+    lines += ['', 'Rows and reference qualifications are retained in coverage.json. Task totals overlap; source units '
+              'differ.',
               'This report describes available references, not completed predictive evaluations.', '']
     (output / 'coverage_report.md').write_text('\n'.join(lines), encoding='utf8')
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, help='Export coverage JSON to a new directory; default prints counts only')
+    parser.add_argument('--output', type=Path,
+                        help='Export coverage JSON to a new directory; default prints counts only')
     parser.add_argument('--reports', action='store_true', help='Also export optional CSV and Markdown summaries')
     args = parser.parse_args(argv)
     if args.reports and args.output is None:

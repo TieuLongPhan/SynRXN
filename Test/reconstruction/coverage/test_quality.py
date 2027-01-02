@@ -136,7 +136,10 @@ class ContentQualityTests(unittest.TestCase):
     def test_parquet_nullable_fields_are_profiled_without_string_coercion(self):
         import pyarrow as pa
         import pyarrow.parquet as pq
-        pq.write_table(pa.table({"record_id": ["A", "B", "C"], "target": [0.0, None, float("inf")]}), self.repo / "data.parquet")
+
+        pq.write_table(
+            pa.table({"record_id": ["A", "B", "C"], "target": [0.0, None, float("inf")]}), self.repo / "data.parquet"
+        )
         result = quality.audit_table(self.record("data.parquet", 3), self.repo)
         self.assertEqual(result["status"], "profiled")
         self.assertEqual(result["columns"]["target"]["missing_count"], 2)

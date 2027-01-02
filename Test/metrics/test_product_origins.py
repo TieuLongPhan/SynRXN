@@ -5,7 +5,12 @@ from dataclasses import replace
 import pytest
 
 from synrxn.metrics.reference import evaluate_predictions, transport_product_origins
-from synrxn.benchmarks.contracts import PRODUCT_ORIGIN_POLICY, RESONANCE_PRODUCT_ORIGIN_POLICY, ReferenceRecord, TaskContract
+from synrxn.benchmarks.contracts import (
+    PRODUCT_ORIGIN_POLICY,
+    RESONANCE_PRODUCT_ORIGIN_POLICY,
+    ReferenceRecord,
+    TaskContract,
+)
 from synrxn.benchmarks.mapping_io import product_origins_from_mapped, reaction_inputs
 
 

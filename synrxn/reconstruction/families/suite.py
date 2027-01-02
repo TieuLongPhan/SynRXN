@@ -162,19 +162,26 @@ def build_task_matrix(registry: dict, audits: list[dict]) -> list[dict]:
                        if verified.get((namespace, key), {}).get("status") != "verified"]
             blockers = ["Unverified source: " + key for key in missing]
             if state == "roadmap":
-                blockers += ["Acquire and qualify task references", task.get("required_data", "Task references required")]
+                blockers += [
+                    "Acquire and qualify task references",
+                    task.get("required_data", "Task references required")
+                ]
             blockers += ["Freeze the task-specific qualified contract and baseline configuration",
                          "Run and archive predictive evaluation; this workflow fits no models"]
-            rows.append({"id": task["id"], "title": task["title"], "family_id": task["family_id"],
-                         "data_status": state,
-                         "source_verification": "not_available" if state == "roadmap" else "failed" if missing or not bindings else "verified",
-                         "primary_table_count": len(primary), "primary_source_rows": sum(item["rows"] for item in primary),
-                         "legacy_view_ids": task.get("legacy_view_ids", []), "interface_status": task.get("readiness"),
-                         "benchmark_status": task["benchmark_result_status"], "blockers": blockers,
-                         "release_eligible_binding_count": sum(bool(item.get("release_eligible", True)) for item in bindings.values()),
-                         "release_readiness": task.get("release_readiness", "see source-rights audit"),
-                         "question": task.get("question"), "metrics_or_evaluation": task.get("metrics", task.get("evaluation")),
-                         "qualification": task.get("qualification", task.get("required_data"))})
+            rows.append({
+                "id": task["id"], "title": task["title"], "family_id": task["family_id"], "data_status": state,
+                "source_verification": "not_available"
+                if state == "roadmap" else "failed" if missing or not bindings else "verified",
+                "primary_table_count": len(primary), "primary_source_rows": sum(item["rows"] for item in primary),
+                "legacy_view_ids": task.get("legacy_view_ids", []), "interface_status": task.get("readiness"),
+                "benchmark_status": task["benchmark_result_status"], "blockers": blockers,
+                "release_eligible_binding_count": sum(
+                    bool(item.get("release_eligible", True))
+                    for item in bindings.values()), "release_readiness": task.get("release_readiness",
+                                                                                  "see source-rights audit"),
+                "question": task.get("question"), "metrics_or_evaluation": task.get("metrics", task.get("evaluation")),
+                "qualification": task.get("qualification", task.get("required_data"))
+            })
     return rows
 
 
@@ -224,7 +231,10 @@ def metadata_pins(registry: dict, repo: Path, preparation: bool) -> list[dict]:
 
 
 def snapshot(run: Path, records: list[dict], repo: Path, preparation: bool = False) -> list[dict]:
-    names = {item["path"] for item in records if item["namespace"] == "pinned_metadata" and not item["path"].endswith(".csv")}
+    names = {
+        item["path"]
+        for item in records if item["namespace"] == "pinned_metadata" and not item["path"].endswith(".csv")
+    }
     names |= {path.relative_to(repo).as_posix() for path in (repo / "Test/reconstruction").rglob("*.py")}
     names |= {logical_relative(path, repo) for path in resolve_path('kdd/coverage', repo).rglob('*')
               if path.is_file() and path.suffix in {'.md', '.json', '.txt'} and '__pycache__' not in path.parts}
@@ -240,7 +250,10 @@ def snapshot(run: Path, records: list[dict], repo: Path, preparation: bool = Fal
         names |= {"kdd/literature/" + name for name in ["selected_papers.json", "downloads.json", "full_text_xml.json",
                   "reviews.json", "track_screening.csv", "track_inventory.json", "references.bib"]}
         names |= {"kdd/preparation/" + name for name in HITEA_OUTPUTS}
-    names |= {"script/" + name for name in ["build_expansion_dataset.py", "fetch_expansion_data.py", "audit_expansion_sources.py"]}
+    names |= {
+        "script/" + name
+        for name in ["build_expansion_dataset.py", "fetch_expansion_data.py", "audit_expansion_sources.py"]
+    }
     if resolve_path("kdd/case_studies", repo).exists():
         names |= {logical_relative(path, repo) for path in resolve_path("kdd/case_studies", repo).glob("*.json")}
     return snapshot_physical_files(run, names, repo)
@@ -326,7 +339,9 @@ def environment(repo: Path) -> dict:
             return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True).stdout.strip()
         except (OSError, subprocess.CalledProcessError):
             return None
-    packages = sorted({(item.metadata["Name"], item.version) for item in importlib.metadata.distributions() if item.metadata["Name"]})
+
+    packages = sorted({(item.metadata["Name"], item.version)
+                       for item in importlib.metadata.distributions() if item.metadata["Name"]})
     return {"python": sys.version, "executable": sys.executable, "platform": platform.platform(),
             "git_head": git("rev-parse", "HEAD"), "git_status": git("status", "--porcelain"),
             "packages": [{"name": name, "version": version} for name, version in packages],
@@ -338,12 +353,15 @@ def execute(step_id: str, argv: list[str], run: Path, manifest: dict, env: dict,
     print("Running " + step_id, flush=True)
     log = run / "logs" / (step_id + ".log")
     log.parent.mkdir(parents=True, exist_ok=True)
-    record = {"id": step_id, "argv": argv, "cwd": str(REPO), "log": log.relative_to(run).as_posix(), "status": "running"}
+    record = {
+        "id": step_id, "argv": argv, "cwd": str(REPO), "log": log.relative_to(run).as_posix(), "status": "running"
+    }
     manifest["steps"].append(record)
     start = time.monotonic()
     try:
         with log.open("w", encoding="utf8") as handle:
-            completed = subprocess.run(argv, cwd=REPO, env=env, stdout=handle, stderr=subprocess.STDOUT, timeout=timeout)
+            completed = subprocess.run(argv, cwd=REPO, env=env, stdout=handle, stderr=subprocess.STDOUT,
+                                       timeout=timeout)
         record["returncode"] = completed.returncode
         record["status"] = "passed" if completed.returncode == 0 else "failed"
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -358,26 +376,36 @@ def task_dataset_plan(registry: dict, suite: dict) -> list[dict]:
     rows = []
     for task in registry["tasks"]:
         for item in task["bindings"]:
-            rows.append({"task_id": task["id"], "family_id": task["family_id"], **item,
-                         "source_rows": item["rows"], "metrics": item.get('task_fields', {}).get(task['id'], {}).get('metrics', task["metrics"]),
-                         "task_metrics": task["metrics"],
-                         "qualification": item.get("qualification", task["qualification"]),
-                         "task_qualification": task["qualification"],
-                         "baseline_policy": suite["family_baselines"][task["family_id"]],
-                         "seeds": suite["compute_allocation"]["stochastic_final_seeds"],
-                         "execution_status": "pending qualification and predictive runs" if item.get('release_eligible', True)
-                         else "excluded from release execution; source rights unresolved or blocked"})
+            rows.append({
+                "task_id": task["id"], "family_id": task["family_id"], **item, "source_rows": item["rows"],
+                "metrics": item.get('task_fields', {}).get(task['id'],
+                                                           {}).get('metrics',
+                                                                   task["metrics"]), "task_metrics": task["metrics"],
+                "qualification": item.get("qualification",
+                                          task["qualification"]), "task_qualification": task["qualification"],
+                "baseline_policy": suite["family_baselines"][task["family_id"]],
+                "seeds": suite["compute_allocation"]["stochastic_final_seeds"],
+                "execution_status": "pending qualification and predictive runs" if item.get('release_eligible', True)
+                else "excluded from release execution; source rights unresolved or blocked"
+            })
     return rows
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=["scope", "preparation"], default="preparation",
-                        help="scope: data/exports/taxonomy/tests; preparation: also regenerate HiTEA and validate research artifacts")
-    parser.add_argument("--output-dir", type=Path, help="New or empty directory outside source/data trees; default: .cache/synrxn/runs/full/<UTC timestamp>")
-    parser.add_argument("--check-rows", action="store_true", help="Also stream CSV rows and read Parquet row metadata; slower and requires pyarrow")
-    parser.add_argument("--rebuild-coverage", action="store_true", help="Also rebuild every acquired coverage adapter in an isolated offline workspace and compare exact bytes")
-    parser.add_argument("--step-timeout", type=float, default=1800, help="Per-subprocess timeout in seconds (default: 1800)")
+    parser.add_argument(
+        "--profile", choices=["scope", "preparation"], default="preparation",
+        help="scope: data/exports/taxonomy/tests; preparation: also regenerate HiTEA and validate research artifacts")
+    parser.add_argument(
+        "--output-dir", type=Path,
+        help="New or empty directory outside source/data trees; default: .cache/synrxn/runs/full/<UTC timestamp>")
+    parser.add_argument("--check-rows", action="store_true",
+                        help="Also stream CSV rows and read Parquet row metadata; slower and requires pyarrow")
+    parser.add_argument(
+        "--rebuild-coverage", action="store_true",
+        help="Also rebuild every acquired coverage adapter in an isolated offline workspace and compare exact bytes")
+    parser.add_argument("--step-timeout", type=float, default=1800,
+                        help="Per-subprocess timeout in seconds (default: 1800)")
     args = parser.parse_args(argv)
     if sys.version_info < (3, 11):
         parser.error("Python >=3.11 is required")
@@ -385,37 +413,47 @@ def main(argv=None) -> int:
         parser.error("--step-timeout must be positive")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     run = (args.output_dir or REPO / ".cache/synrxn/runs/full" / stamp).resolve()
-    protected = [REPO / name for name in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature']]
-    if run == REPO or any(run.is_relative_to(source) for source in protected) or (run.exists() and (not run.is_dir() or any(run.iterdir()))):
-        parser.error("Use a new or empty output directory outside source/data trees; existing artifacts are never overwritten")
+    protected = [
+        REPO / name for name in ['script', 'kdd', 'ncs', 'synrxn', 'Data', 'archive/research', 'paper/kdd/literature']
+    ]
+    if run == REPO or any(run.is_relative_to(source)
+                          for source in protected) or (run.exists() and (not run.is_dir() or any(run.iterdir()))):
+        parser.error("Use a new or empty output directory outside source/data trees; existing artifacts are never "
+                     "overwritten")
     run.mkdir(parents=True, exist_ok=True)
-    manifest = {"schema": "synrxn.kdd-reproduction.v1", "started_at": stamp, "profile": args.profile,
-                "status": "running", "network_access": "none requested by this workflow", "steps": [], "errors": [],
-                "predictive_evaluation": "pending; no models are fitted or scored by this workflow",
-                "completed_benchmarks_in_this_run": 0, "row_recount_requested": args.check_rows,
-                "historical_scope": {"published_families": 5, "reference": "doc/reference.rst",
-                                     "meaning": "The original five were broad families; the current eight exports are interfaces"},
-                "invocation": [sys.executable, str(Path(__file__).resolve()), *(argv if argv is not None else sys.argv[1:])]}
+    manifest = {
+        "schema": "synrxn.kdd-reproduction.v1", "started_at": stamp, "profile": args.profile, "status": "running",
+        "network_access": "none requested by this workflow", "steps": [], "errors": [],
+        "predictive_evaluation": "pending; no models are fitted or scored by this workflow",
+        "completed_benchmarks_in_this_run": 0, "row_recount_requested": args.check_rows, "historical_scope": {
+            "published_families": 5, "reference": "doc/reference.rst",
+            "meaning": "The original five were broad families; the current eight exports are interfaces"
+        }, "invocation": [sys.executable,
+                          str(Path(__file__).resolve()), *(argv if argv is not None else sys.argv[1:])]
+    }
     write_json(run / "manifest.json", manifest)
     registry, audits, snapshots, pin_checks = None, [], [], []
     all_audited, comparisons = [], {}
     start = time.monotonic()
     try:
         registry = read_json(KDD / "task_registry.json")
-        manifest["counts"] = {**registry["summary"], "total_task_definitions": len(registry["tasks"]) + len(registry["future_tasks"])}
+        manifest["counts"] = {
+            **registry["summary"], "total_task_definitions": len(registry["tasks"]) + len(registry["future_tasks"])
+        }
         manifest["excluded_tasks"] = registry["excluded_tasks"]
         pins = metadata_pins(registry, REPO, args.profile == "preparation")
         pin_checks = [audit_file(record, REPO) for record in pins]
         write_json(run / "source_pins.json", pin_checks)
         if any(item["status"] != "verified" for item in pin_checks):
-            raise ValueError("Pinned input changed or is missing; inspect source_pins.json before rebuilding or repinning")
+            raise ValueError(
+                "Pinned input changed or is missing; inspect source_pins.json before rebuilding or repinning")
         snapshots = snapshot(run, pins, REPO, preparation=args.profile == "preparation")
         write_json(run / "snapshot_manifest.json", snapshots)
         env_record = environment(REPO)
         write_json(run / "environment.json", env_record)
         env = {**os.environ, **env_record["subprocess_environment"]}
         for label, records, recount in [("datasets", dataset_inventory(REPO), args.check_rows),
-                                         ("legacy_exports", legacy_inventory(REPO), False)]:
+                                        ("legacy_exports", legacy_inventory(REPO), False)]:
             print(f"Verifying {len(records)} {label} files", flush=True)
             checks = []
             for record in records:
@@ -429,20 +467,27 @@ def main(argv=None) -> int:
         manifest["verified_dataset_files"] = len(audits)
         manifest["verified_legacy_export_files"] = sum(item["namespace"] == "legacy_export" for item in all_audited)
         out = run / "artifacts/registry"
-        execute("build_registry", [sys.executable, "-m", "synrxn.reconstruction", "registry", "--output", str(out)], run, manifest, env, args.step_timeout)
+        execute("build_registry", [sys.executable, "-m", "synrxn.reconstruction", "registry", "--output",
+                                   str(out)], run, manifest, env, args.step_timeout)
         comparisons["registry"] = compare_artifacts(KDD, out, REGISTRY_OUTPUTS)
         write_json(run / "artifact_comparisons.json", comparisons)
         if any(item["status"] != "verified" for item in comparisons["registry"]):
-            raise ValueError("Registry regeneration differs from the frozen snapshot; inspect artifact_comparisons.json")
-        execute("coverage_release_audit", [sys.executable, "-m", "synrxn.reconstruction.coverage.verify_release",
-                 "--output", str(run / "artifacts/coverage/release_audit.json"),
-                 *([] if args.check_rows else ["--no-rows"])], run, manifest, env, args.step_timeout)
+            raise ValueError(
+                "Registry regeneration differs from the frozen snapshot; inspect artifact_comparisons.json")
+        execute("coverage_release_audit", [
+            sys.executable, "-m", "synrxn.reconstruction.coverage.verify_release", "--output",
+            str(run / "artifacts/coverage/release_audit.json"), *([] if args.check_rows else ["--no-rows"])
+        ], run, manifest, env, args.step_timeout)
         if args.check_rows:
-            execute('content_quality', [sys.executable, '-m', 'synrxn.reconstruction.coverage.quality',
-                    '--output', str(run / 'artifacts/coverage/content_quality.json')], run, manifest, env, args.step_timeout)
+            execute('content_quality', [
+                sys.executable, '-m', 'synrxn.reconstruction.coverage.quality', '--output',
+                str(run / 'artifacts/coverage/content_quality.json')
+            ], run, manifest, env, args.step_timeout)
         if args.rebuild_coverage:
-            execute("rebuild_coverage", [sys.executable, "-m", "synrxn.reconstruction.coverage.rebuild",
-                     "--output", str(run / "coverage_rebuild")], run, manifest, env, args.step_timeout)
+            execute("rebuild_coverage", [
+                sys.executable, "-m", "synrxn.reconstruction.coverage.rebuild", "--output",
+                str(run / "coverage_rebuild")
+            ], run, manifest, env, args.step_timeout)
         test_files = [
             "Test/reconstruction/catalogue/test_registry.py",
             "Test/reconstruction/families/test_suite.py",
@@ -453,18 +498,21 @@ def main(argv=None) -> int:
         ]
         if args.profile == "preparation":
             hitea = run / "artifacts/hitea"
-            execute("prepare_hitea", [sys.executable, "-m", "synrxn.reconstruction", "prepare-hitea", "--output", str(hitea)], run, manifest, env, args.step_timeout)
+            execute("prepare_hitea",
+                    [sys.executable, "-m", "synrxn.reconstruction", "prepare-hitea", "--output",
+                     str(hitea)], run, manifest, env, args.step_timeout)
             comparisons["hitea"] = compare_artifacts(KDD / "preparation", hitea, HITEA_OUTPUTS)
             write_json(run / "artifact_comparisons.json", comparisons)
             if any(item["status"] != "verified" for item in comparisons["hitea"]):
-                raise ValueError("HiTEA regeneration differs from the captured preparation; original review files were not modified")
+                raise ValueError(
+                    "HiTEA regeneration differs from the captured preparation; original review files were not modified")
         execute("tests", [sys.executable, "-m", "pytest", "-q", *test_files], run, manifest, env, args.step_timeout)
         if args.profile == "preparation":
             execute("validate_plan", [sys.executable, "-m", "synrxn.reconstruction", "validate-plan",
                                       "--output", str(run / "artifacts/protocol_validation.json")],
                     run, manifest, env, args.step_timeout)
             execute("validate_literature", [sys.executable, "-m", "synrxn.reconstruction", "validate-literature",
-                                          "--output", str(run / "artifacts/literature_validation.json")],
+                                            "--output", str(run / "artifacts/literature_validation.json")],
                     run, manifest, env, args.step_timeout)
         manifest["status"] = "passed"
     except (Exception, KeyboardInterrupt) as error:
@@ -487,14 +535,19 @@ def main(argv=None) -> int:
             for item in all_audited:
                 try:
                     stat = local_path(REPO, item["path"]).stat()
-                    if (stat.st_size, stat.st_mtime_ns, stat.st_ino) != (item["observed_bytes"], item.get("observed_mtime_ns"), item.get("observed_inode")):
+                    if (stat.st_size, stat.st_mtime_ns, stat.st_ino) != (item["observed_bytes"],
+                                                                         item.get("observed_mtime_ns"),
+                                                                         item.get("observed_inode")):
                         changed.append(item["path"])
                 except (OSError, ValueError):
                     changed.append(item["path"])
         except Exception as error:
             manifest["status"] = "failed"
             manifest["errors"].append("Source finalization failed: " + str(error))
-        manifest["post_run_check_policy"] = "Runtime snapshots: physical SHA-256 without aliases; historical metadata/code/raw HiTEA pins: alias-aware SHA-256; previously hashed dataset/export files: size, mtime and inode"
+        manifest["post_run_check_policy"] = (
+            "Runtime snapshots: physical SHA-256 without aliases; historical metadata/code/raw HiTEA pins: alias-aware"
+            " SHA-256; previously hashed dataset/export files: size, mtime and inode"
+        )
         manifest["post_run_changed_sources"] = sorted(set(changed))
         if changed:
             manifest["status"] = "failed"
@@ -503,16 +556,20 @@ def main(argv=None) -> int:
             if registry is not None:
                 matrix = build_task_matrix(registry, audits)
                 write_json(run / "task_readiness.json", matrix)
-                write_csv(run / "task_readiness.csv", matrix,
-                          ["family_id", "id", "title", "data_status", "source_verification", "primary_table_count",
-                           "primary_source_rows", "legacy_view_ids", "interface_status", "benchmark_status", "blockers"])
+                write_csv(run / "task_readiness.csv", matrix, [
+                    "family_id", "id", "title", "data_status", "source_verification", "primary_table_count",
+                    "primary_source_rows", "legacy_view_ids", "interface_status", "benchmark_status", "blockers"
+                ])
                 manifest["task_readiness_counts"] = dict(Counter(row["data_status"] for row in matrix))
                 suite = read_json(KDD / "study_protocol.json")
                 plan = task_dataset_plan(registry, suite)
                 write_json(run / "task_dataset_plan.json", plan)
-                write_csv(run / "task_dataset_plan.csv", plan,
-                          ["family_id", "task_id", "namespace", "key", "path", "role", "source_rows", "counting_unit", "legacy_field_eligible_rows",
-                           "release_eligible", "release_license_expression", "partition", "commercial_use_allowed", "rights_status", "adapter_ids", "metrics", "task_fields", "qualification", "task_qualification", "baseline_policy", "seeds", "execution_status"])
+                write_csv(run / "task_dataset_plan.csv", plan, [
+                    "family_id", "task_id", "namespace", "key", "path", "role", "source_rows", "counting_unit",
+                    "legacy_field_eligible_rows", "release_eligible", "release_license_expression", "partition",
+                    "commercial_use_allowed", "rights_status", "adapter_ids", "metrics", "task_fields", "qualification",
+                    "task_qualification", "baseline_policy", "seeds", "execution_status"
+                ])
         except Exception as error:
             manifest["status"] = "failed"
             manifest["errors"].append("Task-report finalization failed: " + str(error))
@@ -522,7 +579,8 @@ def main(argv=None) -> int:
         try:
             for path in sorted(run.rglob("*")):
                 if path.is_file() and path != run / "manifest.json":
-                    artifacts.append({"path": path.relative_to(run).as_posix(), "sha256": sha(path), "bytes": path.stat().st_size})
+                    artifacts.append(
+                        {"path": path.relative_to(run).as_posix(), "sha256": sha(path), "bytes": path.stat().st_size})
         except Exception as error:
             manifest["status"] = "failed"
             manifest["errors"].append("Artifact-hash finalization failed: " + str(error))

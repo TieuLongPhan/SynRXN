@@ -44,10 +44,20 @@ def test_legacy_tool_names_cannot_select_arbitrary_files(name):
 
 
 def test_legacy_loader_import_is_lazy_and_unguarded_workflows_are_archival_only():
-    result = subprocess.run([sys.executable, '-S', '-c',
-        'import sys; import synrxn.reconstruction.provenance.source_history; '
-        'assert not any(k.startswith("synrxn.reconstruction.provenance.source_history._") for k in sys.modules)'],
-        cwd=REPO, capture_output=True, text=True)
+    result = subprocess.run(
+        [
+            sys.executable,
+            '-S',
+            '-c',
+            (
+                'import sys; import synrxn.reconstruction.provenance.source_history; '
+                'assert not any(k.startswith("synrxn.reconstruction.provenance.source_history._") for k in sys.modules)'
+            ),
+        ],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+    )
     assert result.returncode == 0, result.stderr
     with pytest.raises(ValueError, match='archived source only'):
         load_tool('build_ncs_latex')

@@ -30,7 +30,9 @@ def write_csv(path, rows, fields):
 
 
 def initialize_worker():
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_pipeline import initialize_worker as initialize
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_pipeline import (
+        initialize_worker as initialize)
+
     initialize()
 
 
@@ -38,7 +40,10 @@ def single_step_center(reaction):
     """Express an elementary ITS as a two-state MC with the same label schema."""
     import networkx as nx
     from synkit.IO.chem_converter import rsmi_to_its
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import NODE_FIELDS, mechanistic_center
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+        NODE_FIELDS,
+        mechanistic_center,
+    )
 
     graph = rsmi_to_its(reaction, format='tuple', core=False,
                         node_attrs=['element', 'atom_map', *(f for f in NODE_FIELDS if f != 'present')],
@@ -54,7 +59,11 @@ def single_step_center(reaction):
 
 
 def project(task):
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import mechanistic_center, pathway_mtg
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+        mechanistic_center,
+        pathway_mtg,
+    )
+
     row, reactions = task
     graph = (single_step_center(reactions[0]) if len(reactions) == 1
              else mechanistic_center(pathway_mtg(reactions))[0])
@@ -120,7 +129,8 @@ def overlap(rows):
 
 def build(dump, provenance, output, workers=4, batch_size=128):
     """Reconstruct selected source centers only, and assign deterministic global IDs."""
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import ExactClusters
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+        ExactClusters)
     from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_store import pack_graph
 
     initialize_worker()

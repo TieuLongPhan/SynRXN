@@ -25,7 +25,14 @@ from rdkit import Chem
 
 from synrxn.reconstruction.paths import REPO, repo_path
 
-from synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix_quality import QC_FIELDS, atom_inventory, inspect_mapping, mapping_classes, sha_text, source_label
+from synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix_quality import (
+    QC_FIELDS,
+    atom_inventory,
+    inspect_mapping,
+    mapping_classes,
+    sha_text,
+    source_label,
+)
 
 COMMIT = "c2c225efd8cc4489632f5a4044d81754265598d6"
 ARCHIVE_SHA256 = "fd7db3d1ff81f777159b497d87051963324ad84dedf3f493fb9415253740ecc9"

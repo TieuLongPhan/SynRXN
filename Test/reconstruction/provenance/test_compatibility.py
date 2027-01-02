@@ -142,10 +142,21 @@ def test_packaged_builder_and_preserved_original_produce_identical_typed_output(
                       'C.O>>CO,1,2.0,1\nCC>>C,0,0.0,0\n')
     outputs = []
     for name, command in [
-        ('package', [sys.executable, '-m', 'synrxn.reconstruction.families.outcomes.reaction_feasibility._feasibility']),
-        ('historical', [sys.executable, '-c',
-                        'import sys; from synrxn.reconstruction.provenance.compat import load_legacy_module; '
-                        'load_legacy_module({"__name__": "__main__"}, "script/build_feasibility_dataset.py")']),
+        (
+            'package',
+            [sys.executable, '-m', 'synrxn.reconstruction.families.outcomes.reaction_feasibility._feasibility'],
+        ),
+        (
+            'historical',
+            [
+                sys.executable,
+                '-c',
+                (
+                    'import sys; from synrxn.reconstruction.provenance.compat import load_legacy_module; '
+                    'load_legacy_module({"__name__": "__main__"}, "script/build_feasibility_dataset.py")'
+                ),
+            ],
+        ),
     ]:
         output = tmp_path / (name + '.csv.gz')
         report = tmp_path / (name + '.json')
@@ -195,8 +206,18 @@ def test_native_driver_redirects_only_the_retired_adapter_command():
         run=lambda command, **kwargs: calls.append((command, kwargs))))
     proxy.run([sys.executable, str(REPO / 'script/prepare_mcsa_task.py'), '--check-backend'], check=True)
     proxy.run(['converter-python', '/external/scripts/rebuild_mcsa.py', '--jobs', '2'])
-    assert calls == [([sys.executable, '-m', 'synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa', '--check-backend'], {'check': True}),
-                     (['converter-python', '/external/scripts/rebuild_mcsa.py', '--jobs', '2'], {})]
+    assert calls == [
+        (
+            [
+                sys.executable,
+                '-m',
+                'synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa',
+                '--check-backend',
+            ],
+            {'check': True},
+        ),
+        (['converter-python', '/external/scripts/rebuild_mcsa.py', '--jobs', '2'], {}),
+    ]
 
 
 def test_quantumpioneer_fetch_uses_the_packaged_range_downloader(tmp_path, monkeypatch):

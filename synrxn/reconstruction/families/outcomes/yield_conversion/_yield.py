@@ -12,9 +12,15 @@ from typing import Iterable
 REPO_ROOT = Path(__source_file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import build_buchwald_hartwig_ood, build_hitea_yield, build_suzuki_miyaura, build_uspto_yield
+from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import (
+    build_buchwald_hartwig_ood,
+    build_hitea_yield,
+    build_suzuki_miyaura,
+    build_uspto_yield,
+)
 
-def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
+
+def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bh-input', type=Path)
     parser.add_argument('--uspto-archive', type=Path)
@@ -25,13 +31,15 @@ def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
     parser.add_argument('--dry-run', action='store_true')
     return parser.parse_args(list(argv) if argv is not None else None)
 
-def main(argv: Iterable[str] | None=None) -> int:
+
+def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     selected = [args.bh_input, args.uspto_archive, args.hitea_input, args.suzuki_input]
     if not any(selected):
         raise SystemExit('provide at least one of --bh-input, --uspto-archive, --hitea-input, or --suzuki-input')
     if args.dry_run:
-        for label, source in (('buchwald_hartwig_ood', args.bh_input), ('uspto_yield', args.uspto_archive), ('hitea', args.hitea_input), ('suzuki_miyaura', args.suzuki_input)):
+        for label, source in (('buchwald_hartwig_ood', args.bh_input), ('uspto_yield', args.uspto_archive),
+                              ('hitea', args.hitea_input), ('suzuki_miyaura', args.suzuki_input)):
             if source:
                 print(f'would build {label} from {source}')
         return 0
@@ -56,6 +64,8 @@ def main(argv: Iterable[str] | None=None) -> int:
     for report in reports:
         print(f"{report['dataset']}: {report['accepted_rows']} accepted, {report['quarantined_rows']} quarantined")
     return 0
+
+
 __configure_runtime(globals(), 'script/build_yield_dataset.py')
 if __name__ == '__main__':
     raise SystemExit(main())

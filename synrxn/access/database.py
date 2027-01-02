@@ -381,7 +381,6 @@ class Database:
                 used.update(keys)
                 yield panel, [sources[key] for key in keys]
         # Every other table with split assignments is a panel of its own.
-        names: dict[str, int] = {}
         candidates = []
         for key, row in sources.items():
             if key in used or row["role"] != "primary":

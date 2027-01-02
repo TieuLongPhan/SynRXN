@@ -16,7 +16,6 @@ import gzip
 import hashlib
 import json
 from synrxn.reconstruction.paths import HistoricalPath as Path
-import re
 import sys
 REPO = Path(__source_file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
@@ -24,15 +23,20 @@ from synrxn.reconstruction.families.suite import audit_file, dataset_inventory, 
 from synrxn.reconstruction.coverage.rights import source_has_evidence, table_has_evidence
 from synrxn.reconstruction.coverage.license_policy import permitted, partition_for, commercial_allowed, obligations
 
+
 def read(path):
     return json.loads(path.read_text())
+
 
 def digest(path):
     with path.open('rb') as handle:
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
+
 def branches(repo=REPO):
-    return [(path.parent.name, path, read(path)) for path in sorted((repo / 'Data/coverage_expansion').glob('*/catalog.json'))]
+    return [(path.parent.name, path, read(path))
+            for path in sorted((repo / 'Data/coverage_expansion').glob('*/catalog.json'))]
+
 
 def pinned_objects(value):
     """Find exact local evidence/native-asset objects, including nested rights."""
@@ -49,6 +53,7 @@ def pinned_objects(value):
         for item in value:
             yield from pinned_objects(item)
 
+
 def release_decision(table, source, catalog, repo=REPO):
     license_ = table.get('license_expression', table.get('license', source.get('license')))
     reasons = []
@@ -58,7 +63,12 @@ def release_decision(table, source, catalog, repo=REPO):
         reasons.append('Explicitly excluded by upstream-rights audit')
     if not table_has_evidence(table, source, catalog, repo):
         reasons.append('Missing pinned source-specific redistribution evidence')
-    return {'release_eligible': not reasons, 'license_expression': license_, 'reasons': reasons, 'partition': partition_for(license_), 'commercial_use_allowed': commercial_allowed(license_), 'license_obligations': obligations(license_) if permitted(license_) else []}
+    return {
+        'release_eligible': not reasons, 'license_expression': license_, 'reasons': reasons,
+        'partition': partition_for(license_), 'commercial_use_allowed': commercial_allowed(license_),
+        'license_obligations': obligations(license_) if permitted(license_) else []
+    }
+
 
 def rows_of(path):
     if path.suffix == '.parquet':
@@ -75,6 +85,7 @@ def rows_of(path):
             yield from csv.DictReader(handle)
     else:
         raise ValueError('Unsupported coverage table format: ' + str(path))
+
 
 def verify_contract(table, repo=REPO):
     """Check actual rows, identifiers, input/target separation and references."""
@@ -124,7 +135,11 @@ def verify_contract(table, repo=REPO):
         requested = set(contract.get('inputs', []) + contract.get('targets', []) + contract.get('group_fields', []))
         if not requested <= columns:
             errors.append(task + ': missing declared columns: ' + ','.join(sorted(requested - columns)))
-    return {'path': table['path'], 'observed_rows': count, 'status': 'failed' if errors else 'verified', 'errors': sorted(set(errors))}
+    return {
+        'path': table['path'], 'observed_rows': count, 'status': 'failed' if errors else 'verified',
+        'errors': sorted(set(errors))
+    }
+
 
 def build(repo=REPO, *, check_rows=True, check_assets=True):
     legacy = read(repo / 'kdd/coverage/legacy_rights.json')
@@ -138,14 +153,22 @@ def build(repo=REPO, *, check_rows=True, check_assets=True):
             continue
         checks.append(audit_file(item, repo, check_rows))
         rights = legacy_by_key[item['namespace'], item['key']]
-        entry = {**item, 'license_expression': rights.get('release_license_expression', rights.get('verified_upstream_license_spdx', rights['declared_license_spdx'])), 'partition': rights['partition'], 'rights_status': rights['status'], 'evidence_ids': rights['evidence_ids'], 'qualification': rights['reason']}
+        entry = {
+            **item, 'license_expression': rights.get(
+                'release_license_expression',
+                rights.get('verified_upstream_license_spdx',
+                           rights['declared_license_spdx'])), 'partition': rights['partition'],
+            'rights_status': rights['status'], 'evidence_ids': rights['evidence_ids'], 'qualification': rights['reason']
+        }
         entry['partition'] = partition_for(entry['license_expression'])
         entry['commercial_use_allowed'] = commercial_allowed(entry['license_expression'])
-        entry['license_obligations'] = obligations(entry['license_expression']) if permitted(entry['license_expression']) else []
+        entry['license_obligations'] = obligations(entry['license_expression']) if permitted(
+            entry['license_expression']) else []
         if rights['release_eligible'] and permitted(entry['license_expression']):
             release.append(entry)
         else:
-            held.append({**entry, 'reason': rights['reason'], 'remaining_qualification': rights['remaining_qualification']})
+            held.append(
+                {**entry, 'reason': rights['reason'], 'remaining_qualification': rights['remaining_qualification']})
     raw_release = {}
     notices = {}
     catalogs = []
@@ -157,7 +180,8 @@ def build(repo=REPO, *, check_rows=True, check_assets=True):
             if previous and previous['sha256'] != item['sha256']:
                 raise ValueError('Conflicting dependency checksum: ' + item['path'])
             assets[item['path']] = item
-        for field, hashfield in [('adapter', 'adapter_sha256'), ('builder', 'builder_sha256'), ('source_lock', 'source_lock_sha256')]:
+        for field, hashfield in [('adapter', 'adapter_sha256'), ('builder', 'builder_sha256'),
+                                 ('source_lock', 'source_lock_sha256')]:
             if catalog.get(field) and catalog.get(hashfield):
                 assets[catalog[field]] = {'path': catalog[field], 'sha256': catalog[hashfield]}
         if catalog.get('rights_audit_path'):
@@ -166,8 +190,15 @@ def build(repo=REPO, *, check_rows=True, check_assets=True):
         for table in catalog['tables']:
             source = sources[table['source_id']]
             decision = release_decision(table, source, catalog, repo)
-            fmt = 'parquet' if table['path'].endswith('.parquet') else 'jsonl.gz' if table['path'].endswith('.jsonl.gz') else 'csv'
-            entry = {'namespace': 'coverage', 'key': branch + '/' + table['id'], 'path': table['path'], 'format': fmt, 'expected_sha256': table['sha256'], 'expected_bytes': table.get('bytes'), 'expected_rows': table['rows'], 'source_id': table['source_id'], 'source_url': table['source_url'], 'task_ids': table['task_ids'], 'counting_unit': table['counting_unit'], 'reference_evidence': table['reference_evidence'], 'qualification': table['qualification'], **decision}
+            fmt = 'parquet' if table['path'].endswith('.parquet') else 'jsonl.gz' if table['path'].endswith(
+                '.jsonl.gz') else 'csv'
+            entry = {
+                'namespace': 'coverage', 'key': branch + '/' + table['id'], 'path': table['path'], 'format': fmt,
+                'expected_sha256': table['sha256'], 'expected_bytes': table.get('bytes'),
+                'expected_rows': table['rows'], 'source_id': table['source_id'], 'source_url': table['source_url'],
+                'task_ids': table['task_ids'], 'counting_unit': table['counting_unit'],
+                'reference_evidence': table['reference_evidence'], 'qualification': table['qualification'], **decision
+            }
             checks.append(audit_file(entry, repo, False))
             if check_rows:
                 contracts.append(verify_contract(table, repo))
@@ -178,23 +209,63 @@ def build(repo=REPO, *, check_rows=True, check_assets=True):
                 if not isinstance(item, dict) or not item.get('path') or (not item.get('sha256')):
                     continue
                 allowed = item.get('redistribution_allowed', source.get('redistribution_allowed', False))
-                if 'redistribution_allowed' not in item and item.get('license') and source_has_evidence(source, catalog, repo):
+                if 'redistribution_allowed' not in item and item.get('license') and source_has_evidence(
+                        source, catalog, repo):
                     allowed = permitted(item['license'])
                 if allowed:
-                    raw_release[item['path']] = {**item, 'source_id': source['id'], 'license_expression': decision['license_expression']}
+                    raw_release[item['path']] = {
+                        **item, 'source_id': source['id'], 'license_expression': decision['license_expression']
+                    }
         for table in catalog.get('quarantined_tables', []):
-            held.append({'namespace': 'coverage_quarantine', 'key': branch + '/' + table['id'], 'path': table['path'], 'reason': table.get('redistribution_status', 'Explicit source-rights quarantine')})
+            held.append({
+                'namespace': 'coverage_quarantine', 'key': branch + '/' + table['id'], 'path': table['path'],
+                'reason': table.get('redistribution_status', 'Explicit source-rights quarantine')
+            })
             if (repo / table['path']).exists() and table.get('sha256'):
-                checks.append(audit_file({'namespace': 'coverage_quarantine', 'key': branch + '/' + table['id'], 'path': table['path'], 'expected_sha256': table['sha256']}, repo))
+                checks.append(
+                    audit_file(
+                        {
+                            'namespace': 'coverage_quarantine', 'key': branch + '/' + table['id'],
+                            'path': table['path'], 'expected_sha256': table['sha256']
+                        }, repo))
         for candidate in sorted(path.parent.rglob('*')):
-            if candidate.is_file() and 'quarantine' not in candidate.parts and any((word in candidate.name.upper() for word in ['NOTICE', 'LICENSE', 'ATTRIBUTION'])):
+            if candidate.is_file() and 'quarantine' not in candidate.parts and any(
+                    (word in candidate.name.upper() for word in ['NOTICE', 'LICENSE', 'ATTRIBUTION'])):
                 relative = candidate.relative_to(repo).as_posix()
                 notices[relative] = {'path': relative, 'sha256': digest(candidate), 'bytes': candidate.stat().st_size}
     for item in sorted(assets.values(), key=lambda a: a['path']):
         if check_assets:
-            checks.append(audit_file({'namespace': 'dependency', 'key': item['path'], 'path': item['path'], 'expected_sha256': item['sha256'], 'expected_bytes': item.get('bytes')}, repo))
+            checks.append(
+                audit_file(
+                    {
+                        'namespace': 'dependency', 'key': item['path'], 'path': item['path'],
+                        'expected_sha256': item['sha256'], 'expected_bytes': item.get('bytes')
+                    }, repo))
     errors = [r for r in checks + contracts if r['status'] != 'verified']
-    return {'schema': 'synrxn.coverage-release-audit.v1', 'status': 'failed' if errors else 'passed', 'policy': 'Verified dataset-specific grants govern each table. CC BY/CC0 and permissive grants admitted with attribution; ShareAlike and GNU copyleft conditions retained. User-authorized CC BY-NC and BY-NC-SA data are admitted in explicit noncommercial partitions. No unrestricted commercial-use license is inferred. ND adaptations, internal-use-only terms, unresolved grants and unresolved license conflicts remain excluded. No publication performed.', 'row_audit_requested': check_rows, 'dependency_audit_requested': check_assets, 'catalogs': catalogs, 'checks': checks, 'contracts': contracts, 'errors': errors, 'release_tables': release, 'held_tables': held, 'release_native_assets': list(raw_release.values()), 'release_notices': list(notices.values()), 'summary': {'catalogued_tables': len(release) + sum((t['namespace'] != 'coverage_quarantine' for t in held)), 'quarantined_tables': sum((t['namespace'] == 'coverage_quarantine' for t in held)), 'release_tables': len(release), 'held_tables': len(held), 'release_partition_counts': dict(Counter((t['partition'] for t in release))), 'verified_files': sum((c['status'] == 'verified' for c in checks)), 'verified_new_table_contracts': sum((c['status'] == 'verified' for c in contracts)), 'failed_checks': len(errors)}, 'limits': ['Rows and task views overlap; never sum them as independent experiments.', 'This audit qualifies source/field contracts and redistributability; predictive benchmarks are pending.', 'The manifest selects explicit paths. It never authorizes bundling Data/raw or copying quarantined carriers.']}
+    return {
+        'schema': 'synrxn.coverage-release-audit.v1', 'status': 'failed' if errors else 'passed',
+        'policy': 'Verified dataset-specific grants govern each table. CC BY/CC0 and permissive grants admitted with '
+        'attribution; ShareAlike and GNU copyleft conditions retained. User-authorized CC BY-NC and BY-NC-SA '
+        'data are admitted in explicit noncommercial partitions. No unrestricted commercial-use license is '
+        'inferred. ND adaptations, internal-use-only terms, unresolved grants and unresolved license '
+        'conflicts remain excluded. No publication performed.', 'row_audit_requested': check_rows,
+        'dependency_audit_requested': check_assets, 'catalogs': catalogs, 'checks': checks, 'contracts': contracts,
+        'errors': errors, 'release_tables': release, 'held_tables': held,
+        'release_native_assets': list(raw_release.values()), 'release_notices': list(notices.values()), 'summary': {
+            'catalogued_tables': len(release) + sum(
+                (t['namespace'] != 'coverage_quarantine' for t in held)), 'quarantined_tables': sum(
+                    (t['namespace'] == 'coverage_quarantine' for t in held)), 'release_tables': len(release),
+            'held_tables': len(held), 'release_partition_counts': dict(Counter((t['partition'] for t in release))),
+            'verified_files': sum((c['status'] == 'verified' for c in checks)), 'verified_new_table_contracts': sum(
+                (c['status'] == 'verified' for c in contracts)), 'failed_checks': len(errors)
+        }, 'limits': [
+            'Rows and task views overlap; never sum them as independent experiments.',
+            'This audit qualifies source/field contracts and redistributability; predictive benchmarks are pending.',
+            'The manifest selects explicit paths. It never authorizes bundling Data/raw or copying quarantined '
+            'carriers.'
+        ]
+    }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -204,14 +275,25 @@ def main():
     args = parser.parse_args()
     result = build(check_rows=not args.no_rows, check_assets=not args.no_assets)
     from synrxn.reconstruction.coverage.publication_notices import build as build_notices
-    result['release_notices'] += build_notices(REPO, result['release_tables'], read(REPO / 'kdd/coverage/legacy_rights.json'))
+    result['release_notices'] += build_notices(REPO, result['release_tables'],
+                                               read(REPO / 'kdd/coverage/legacy_rights.json'))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
-    manifest = {k: result[k] for k in ['schema', 'status', 'row_audit_requested', 'dependency_audit_requested', 'policy', 'summary', 'catalogs', 'release_tables', 'held_tables', 'release_native_assets', 'release_notices', 'limits']}
-    manifest['release_verification'] = 'complete' if result['status'] == 'passed' and result['row_audit_requested'] and result['dependency_audit_requested'] else 'incomplete; do not use for release packaging'
+    manifest = {
+        k: result[k]
+        for k in [
+            'schema', 'status', 'row_audit_requested', 'dependency_audit_requested', 'policy', 'summary', 'catalogs',
+            'release_tables', 'held_tables', 'release_native_assets', 'release_notices', 'limits'
+        ]
+    }
+    manifest['release_verification'] = 'complete' if result['status'] == 'passed' and result[
+        'row_audit_requested'] and result[
+            'dependency_audit_requested'] else 'incomplete; do not use for release packaging'
     args.output.with_name('release_manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps({'status': result['status'], 'summary': result['summary'], 'errors': result['errors'][:10]}))
     return int(result['status'] != 'passed')
+
+
 __configure_runtime(globals(), 'kdd/coverage/audit.py')
 audit_contract = verify_contract
 if __name__ == '__main__':

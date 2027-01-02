@@ -61,7 +61,15 @@ class SolutionBarrierQualification(unittest.TestCase):
     def test_inputs_exclude_physical_targets_and_source_identifiers(self):
         fields = self.table["task_fields"]["activation_barrier"]
         self.assertEqual(fields["targets"], ["activation_gibbs_kcal_per_mol"])
-        self.assertTrue(set(fields["inputs"]).isdisjoint({"activation_gibbs_kcal_per_mol", "source_entry", "source_record_id", "source_excel_row", "reference_state_correction_kcal_per_mol"}))
+        self.assertTrue(
+            set(fields["inputs"]).isdisjoint({
+                "activation_gibbs_kcal_per_mol",
+                "source_entry",
+                "source_record_id",
+                "source_excel_row",
+                "reference_state_correction_kcal_per_mol",
+            })
+        )
         self.assertIn("method", fields["inputs"])
         self.assertIn("solvent_name", fields["inputs"])
         self.assertIn("reaction_group", fields["group_fields"])

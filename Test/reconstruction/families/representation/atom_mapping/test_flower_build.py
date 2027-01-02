@@ -4,7 +4,6 @@ import gzip
 import hashlib
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
 import zipfile
@@ -104,9 +103,22 @@ def dump_file(tmp_path):
 
 
 def command(archive, output, *extra):
-    result = subprocess.run([sys.executable, '-m', 'synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives',
-                             '--dump', str(archive), '--output', str(output), *extra],
-                            cwd=ROOT, capture_output=True, text=True, timeout=120)
+    result = subprocess.run(
+        [
+            sys.executable,
+            '-m',
+            'synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives',
+            '--dump',
+            str(archive),
+            '--output',
+            str(output),
+            *extra,
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     return result
 
@@ -181,9 +193,22 @@ def test_dump_export_does_not_import_the_chemistry_stack(dump_file, tmp_path):
         "sys.meta_path.insert(0, BlockChemistry())\n"
     )
     env = {**os.environ, 'PYTHONPATH': str(blocker)}
-    result = subprocess.run([sys.executable, '-m', 'synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives',
-                             '--dump', str(archive), '--output', str(tmp_path / 'lightweight')],
-                            env=env, cwd=ROOT, capture_output=True, text=True, timeout=60)
+    result = subprocess.run(
+        [
+            sys.executable,
+            '-m',
+            'synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives',
+            '--dump',
+            str(archive),
+            '--output',
+            str(tmp_path / 'lightweight'),
+        ],
+        env=env,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
     assert result.returncode == 0, result.stdout + result.stderr
 
 

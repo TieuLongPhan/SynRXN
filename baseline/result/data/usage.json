@@ -1,0 +1,23 @@
+{
+ "gpt-5.6-luna": {
+  "requests": 320,
+  "input_tokens": 3590804,
+  "cached_input_tokens": 2703360,
+  "output_tokens": 227927,
+  "reasoning_tokens": 189422
+ },
+ "claude-haiku-5-5": {
+  "requests": 320,
+  "input_tokens": 638488,
+  "cached_input_tokens": 9749,
+  "output_tokens": 1039945,
+  "reasoning_tokens": 0
+ },
+ "gemini-4-hydrogen-low": {
+  "requests": 320,
+  "input_tokens": 4328243,
+  "cached_input_tokens": 311923,
+  "output_tokens": 353692,
+  "reasoning_tokens": 315644
+ }
+}

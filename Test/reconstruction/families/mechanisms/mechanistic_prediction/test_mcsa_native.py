@@ -63,9 +63,19 @@ def test_source_archive_cannot_escape_output(tmp_path, name, link):
 def test_cli_rejects_more_than_two_jobs_before_creating_output(tmp_path):
     output = tmp_path / "build"
     result = subprocess.run(
-        [sys.executable, "-m", "synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa_native", "--jobs", "3",
-         "--converter-python", sys.executable, "--output-dir", str(output)],
-        capture_output=True, text=True,
+        [
+            sys.executable,
+            "-m",
+            "synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa_native",
+            "--jobs",
+            "3",
+            "--converter-python",
+            sys.executable,
+            "--output-dir",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
     )
     assert result.returncode == 2
     assert "invalid choice" in result.stderr

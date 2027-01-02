@@ -76,7 +76,8 @@ def prepare(plan, repo, destination, cache, offline, from_cache, build_table, ac
             build_table(repo, artifact)
         else:
             if cache != repo / 'Data' and table['namespace'] == 'coverage':
-                raise ValueError('This shared recipe uses the native archive. Use --from-cache with an alternate table cache.')
+                raise ValueError(
+                    'This shared recipe uses the native archive. Use --from-cache with an alternate table cache.')
             source = _acquire_expansion(plan['expansion_sources'], repo, cache, offline)
             result = run_scope(plan, work / 'rebuild', mode='rebuild', repo=repo)
             if result['status'] != 'passed':

@@ -5,7 +5,8 @@ from synrxn.reconstruction.families._selection import table_main
 
 def main(argv=None):
     """Run this table binding."""
-    return table_main('design', 'new_reactivity_discovery', ('coverage', 'knowledge/MinotScope2026/scope_campaigns'), argv)
+    return table_main('design', 'new_reactivity_discovery',
+                      ('coverage', 'knowledge/MinotScope2026/scope_campaigns'), argv)
 
 
 if __name__ == "__main__":

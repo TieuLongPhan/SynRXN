@@ -3,7 +3,10 @@ import unittest
 
 from rdkit.Chem import rdChemReactions
 
-from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import inspect_rxn, reference_status
+from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import (
+    inspect_rxn,
+    reference_status,
+)
 
 
 def rxn_block(smiles):

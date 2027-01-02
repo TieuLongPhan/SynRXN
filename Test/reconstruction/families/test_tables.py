@@ -205,6 +205,7 @@ def test_scope_detects_changed_physical_shim_with_unchanged_kernel(tmp_path, mon
     record = {'namespace': 'metadata', 'key': relative, 'path': relative,
               'expected_sha256': kernel_hash}
     monkeypatch.setattr(tables, 'dependency_records', lambda *args: [record])
+
     def mutate_after_snapshot(*args):
         shim.write_text('# changed while the scope run was active\n')
         return {'python': 'fixture'}
@@ -216,7 +217,6 @@ def test_scope_detects_changed_physical_shim_with_unchanged_kernel(tmp_path, mon
     assert (tmp_path / 'run/snapshot' / relative).read_text() == original_shim
     assert hashlib.sha256(archived.read_bytes()).hexdigest() == kernel_hash
     assert tables.reproduce.audit_file(record, repo)['status'] == 'verified'
-
 
 
 @pytest.mark.parametrize('arguments,task_ids,unique_tables', [

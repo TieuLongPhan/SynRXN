@@ -1,0 +1,96 @@
+[
+ {
+  "id": "literature_extraction/Entity span and type micro F1",
+  "task": "literature_extraction",
+  "family": "data",
+  "dataset": "EnzChemRED",
+  "endpoint": "Entity span and type micro F1",
+  "metric": "Entity span and type micro F1",
+  "unit": "%",
+  "better": "Higher",
+  "stage": "Reference",
+  "items": 109.0,
+  "groups": 109.0,
+  "group_unit": "document",
+  "population": "109",
+  "split": "Official test split, 109 documents with titles and abstracts.",
+  "evidence": "Saved responses, rescored locally without model calls",
+  "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. An entity matches when its text, type and location agree. Valid responses: Claude Haiku 5.5 109 of 109; Gemini 4 Hydrogen (low effort) 109 of 109; GPT-5.6 Luna (low effort) 109 of 109.",
+  "entries": [
+   {
+    "method": "Gemini 4 Hydrogen (low effort)",
+    "role": "Proposed method",
+    "score": 84.94741798775702,
+    "status": "reference",
+    "rank": 1
+   },
+   {
+    "method": "Claude Haiku 5.5",
+    "role": "Proposed method",
+    "score": 75.50030321406913,
+    "status": "reference",
+    "rank": 2
+   },
+   {
+    "method": "GPT-5.6 Luna (low effort)",
+    "role": "Proposed method",
+    "score": 63.16127994854478,
+    "status": "reference",
+    "rank": 3
+   }
+  ],
+  "gain": {
+   "value": null,
+   "lower": null,
+   "upper": null,
+   "draws": null
+  }
+ },
+ {
+  "id": "literature_extraction/Relation micro F1",
+  "task": "literature_extraction",
+  "family": "data",
+  "dataset": "EnzChemRED",
+  "endpoint": "Relation micro F1",
+  "metric": "Relation micro F1",
+  "unit": "%",
+  "better": "Higher",
+  "stage": "Reference",
+  "items": 109.0,
+  "groups": 109.0,
+  "group_unit": "document",
+  "population": "109",
+  "split": "Official test split, 109 documents with titles and abstracts.",
+  "evidence": "Saved responses, rescored locally without model calls",
+  "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. A relation matches on its type, both chemical mentions in either order and the converter mentions. Valid responses: Claude Haiku 5.5 108 of 109; Gemini 4 Hydrogen (low effort) 109 of 109; GPT-5.6 Luna (low effort) 106 of 109.",
+  "entries": [
+   {
+    "method": "Gemini 4 Hydrogen (low effort)",
+    "role": "Proposed method",
+    "score": 51.85995623632385,
+    "status": "reference",
+    "rank": 1
+   },
+   {
+    "method": "Claude Haiku 5.5",
+    "role": "Proposed method",
+    "score": 29.09880564603692,
+    "status": "reference",
+    "rank": 2
+   },
+   {
+    "method": "GPT-5.6 Luna (low effort)",
+    "role": "Proposed method",
+    "score": 16.733870967741936,
+    "status": "reference",
+    "rank": 3
+   }
+  ],
+  "gain": {
+   "value": null,
+   "lower": null,
+   "upper": null,
+   "draws": null
+  }
+ }
+]
