@@ -2,7 +2,7 @@ name: Release integrity
 
 on:
   push:
-    branches: [main, data, dev-new]
+    branches: [main, data, dev-new, 1.6.0]
     tags: ["v*"]
   pull_request:
     branches: [main]

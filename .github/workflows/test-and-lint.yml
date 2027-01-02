@@ -2,7 +2,7 @@ name: Test, lint, and package
 
 on:
   push:
-    branches: [dev, dev-new, main, fps]
+    branches: [dev, dev-new, main, fps, 1.6.0]
   pull_request:
     branches: [main]
 
