@@ -5,7 +5,8 @@ from synrxn.reconstruction.families._selection import table_main
 
 def main(argv=None):
     """Run this table binding."""
-    return table_main('selectivity', 'enantioselectivity', ('expansion', 'C16/validation_in_house_hydroxyacetone'), argv)
+    return table_main('selectivity', 'enantioselectivity',
+                      ('expansion', 'C16/validation_in_house_hydroxyacetone'), argv)
 
 
 if __name__ == "__main__":

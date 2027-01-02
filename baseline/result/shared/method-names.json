@@ -1,0 +1,15 @@
+{
+ "Iterative element-constrained linear assignment with neighbor conservation": "PMCD-style assignment",
+ "First unused atom of the same element and isotope": "First match by element",
+ "Most frequent training edit for the same element and charge deficit": "Frequent edit per deficit",
+ "Rank by SynRFP + MLP response with temperature and time": "SynRFP + MLP ranking (with T, time)",
+ "Rank by SynRFP + MLP response": "SynRFP + MLP ranking",
+ "Substrate fingerprint + enzyme identity + ridge": "Substrate + enzyme ridge",
+ "Masked context, nearest training catalysts": "Nearest training catalysts",
+ "Protein trigrams + Morgan counts + ridge": "Trigram + Morgan ridge",
+ "Projected character n-grams + k-means": "Character n-gram k-means",
+ "Uniform applicable training template": "Random applicable template",
+ "Local WL atom logistic regression": "Local WL logistic regression",
+ "SynRFP + recorded settings + MLP": "SynRFP + settings + MLP",
+ "SynRFP exact Tanimoto retrieval": "SynRFP Tanimoto retrieval"
+}

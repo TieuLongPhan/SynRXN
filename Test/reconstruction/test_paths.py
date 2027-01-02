@@ -122,10 +122,14 @@ def test_actual_frozen_rights_and_adapter_reads_relocated_dependencies():
     solution_context.verify_assets()
     assert solution_context.LOCK.relative_to(paths.REPO).as_posix() == (
         'kdd/coverage/adapters/solution_context_sources.json')
-    assert solution_context.__file__ == str(paths.REPO / 'synrxn/reconstruction/families/physics/activation_barrier/_solution_context.py')
+    assert solution_context.__file__ == str(
+        paths.REPO / 'synrxn/reconstruction/families/physics/activation_barrier/_solution_context.py'
+    )
     assert solution_context.__source_file__ == str(paths.REPO / 'kdd/coverage/adapters/solution_context.py')
     original = paths.source_path(solution_context.__source_file__)
-    assert solution_context.digest(solution_context.__source_file__) == hashlib.sha256(original.read_bytes()).hexdigest()
+    assert (
+        solution_context.digest(solution_context.__source_file__) == hashlib.sha256(original.read_bytes()).hexdigest()
+    )
 
 
 @pytest.mark.parametrize('name', ['saccharose_hydrolysis', 'pmg_284', 'pmg_287'])

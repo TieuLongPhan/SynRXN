@@ -28,9 +28,11 @@ def borylation(ctx):
                                   native=row, context={"campaign": name, "source_record_id": row.get("rxn_id"),
                                                        "assay": row.get("conversion_determination"),
                                                        "source_binary_threshold": "not re-derived"})
-        result = ctx.emit(table, rows(), unit="HTE observation", assets=[name], tasks={},
-                          units={"sum_mono_bo_conv": "fraction", "binary": "source-defined binary label"},
-                          qualification="Conversion is not isolated yield. Native binary labels are preserved; the adapter does not infer an undocumented threshold.")
+        result = ctx.emit(
+            table, rows(), unit="HTE observation", assets=[name], tasks={},
+            units={"sum_mono_bo_conv": "fraction", "binary": "source-defined binary label"},
+            qualification="Conversion is not isolated yield. Native binary labels are preserved; the adapter does not "
+            "infer an undocumented threshold.")
         result["task_fields"] = {
             "yield_conversion": {"inputs": input_fields, "targets": ["sum_mono_bo_conv"]},
             "reaction_success": {"inputs": input_fields, "targets": ["binary"]},
@@ -45,7 +47,8 @@ def borylation(ctx):
                                   inputs={"substrate_smiles": row["SMILES"]},
                                   targets={"product_smiles": row["product_smiles"]}, native=row,
                                   evidence="reported_product_annotation")
-        ctx.emit("regio", rows(), unit="substrate-product annotation", assets=[name], tasks={
-            "regioselectivity": {"inputs": ["substrate_smiles"], "targets": ["product_smiles"]}},
-            qualification="Product annotations do not establish full product ratios or symmetry-aware reactive-site labels.")
-
+        ctx.emit(
+            "regio", rows(), unit="substrate-product annotation", assets=[name],
+            tasks={"regioselectivity": {"inputs": ["substrate_smiles"], "targets": ["product_smiles"]}},
+            qualification="Product annotations do not establish full product ratios or symmetry-aware reactive-site "
+            "labels.")

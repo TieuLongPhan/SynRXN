@@ -5,7 +5,6 @@ import json
 import subprocess
 import sys
 
-from synrxn.reconstruction.families.representation.atom_mapping._sources import audit_aam_overlap as audit
 from synrxn.reconstruction.families.representation.atom_mapping._sources import report_aam_overlap as review
 from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_overlap import index_record
 from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import digest

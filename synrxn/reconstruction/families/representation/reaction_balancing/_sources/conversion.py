@@ -10,6 +10,7 @@ import logging
 import ast
 logger = logging.getLogger(__name__)
 
+
 def _split_reaction(reaction: str) -> Tuple[List[str], List[str]]:
     if '>>' in reaction:
         left, right = reaction.split('>>', 1)
@@ -21,6 +22,7 @@ def _split_reaction(reaction: str) -> Tuple[List[str], List[str]]:
     right_mols = [s.strip() for s in right.split('.') if s.strip()]
     return (left_mols, right_mols)
 
+
 def _mol_element_counts(smiles: str) -> Dict[str, int]:
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
@@ -31,6 +33,7 @@ def _mol_element_counts(smiles: str) -> Dict[str, int]:
         counts[a.GetSymbol()] += 1
     return dict(counts)
 
+
 def _sum_counts(smiles_list: List[str]) -> Dict[str, int]:
     total = defaultdict(int)
     for s in smiles_list:
@@ -39,7 +42,8 @@ def _sum_counts(smiles_list: List[str]) -> Dict[str, int]:
             total[el] += n
     return dict(total)
 
-def reaction_missing_side(reaction: str, *, return_details: bool=False) -> Union[str, Dict]:
+
+def reaction_missing_side(reaction: str, *, return_details: bool = False) -> Union[str, Dict]:
     """Classify the direction of elemental imbalance in reaction SMILES.
 
     :param reaction: Reaction SMILES, including both sides of the transformation.
@@ -73,7 +77,7 @@ def reaction_missing_side(reaction: str, *, return_details: bool=False) -> Union
     if return_details:
         return {'status': status, 'diff': diff}
     return status
-from typing import List, Dict, Any, Optional
+
 
 def _get_first_present(d: Dict[str, Any], keys: List[str]) -> Optional[Any]:
     for k in keys:
@@ -81,6 +85,7 @@ def _get_first_present(d: Dict[str, Any], keys: List[str]) -> Optional[Any]:
             v = d[k]
             return v.strip() if isinstance(v, str) else v
     return None
+
 
 def curate_records(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
@@ -101,9 +106,11 @@ def curate_records(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if rid is None:
             continue
         rxn = _get_first_present(rec, ['input_reaction', 'reactions', 'rxn'])
-        ground_truth = _get_first_present(rec, ['standardized_reactions', 'standardized_reaction', 'new_products', 'ground_truth'])
+        ground_truth = _get_first_present(
+            rec, ['standardized_reactions', 'standardized_reaction', 'new_products', 'ground_truth'])
         curated.append({'R-id': rid, 'rxn': rxn, 'ground_truth': ground_truth})
     return pd.DataFrame(curated)
+
 
 def _normalize_to_list(value: Any) -> List[str]:
     """Normalize a datasets cell to a list of nonempty strings.
@@ -130,6 +137,7 @@ def _normalize_to_list(value: Any) -> List[str]:
             return []
         return [s]
     return [str(value)]
+
 
 def _extract_first_str(value: Any) -> Optional[str]:
     """
@@ -159,7 +167,9 @@ def _extract_first_str(value: Any) -> Optional[str]:
     s = str(value).strip()
     return s if s else None
 
-def clean_synrbl(data: pd.DataFrame, std: Optional[Any]=None, drop_cols: Optional[List[str]]=None, dataset_include: Optional[Iterable[str]]=None) -> pd.DataFrame:
+
+def clean_synrbl(data: pd.DataFrame, std: Optional[Any] = None, drop_cols: Optional[List[str]] = None,
+                 dataset_include: Optional[Iterable[str]] = None) -> pd.DataFrame:
     """Clean and curate a SynRBL dataframe.
 
     Enhancements over the original:
@@ -251,4 +261,6 @@ def clean_synrbl(data: pd.DataFrame, std: Optional[Any]=None, drop_cols: Optiona
     result_df = result_df[cols_order]
     result_df = result_df.reset_index(drop=True)
     return result_df
+
+
 __configure_runtime(globals(), 'script/process/rbl.py')

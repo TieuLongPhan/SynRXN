@@ -3,7 +3,11 @@ import csv
 import gzip
 
 from synrxn.reconstruction.families.representation.atom_mapping._sources import flower_center_groups as groups
-from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import ExactClusters, mechanistic_center, pathway_mtg
+from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+    ExactClusters,
+    mechanistic_center,
+    pathway_mtg,
+)
 
 
 def test_one_step_and_multistep_use_one_global_label_schema():

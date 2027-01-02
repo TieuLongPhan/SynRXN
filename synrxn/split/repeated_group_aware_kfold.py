@@ -294,7 +294,9 @@ class RepeatedGroupAwareSplitter:
             train_pos = [position for position in train_pos if position not in validation_positions]
 
         if not train_pos or not val_pos or not test_pos:
-            raise ValueError("The requested split cannot provide nonempty training, validation and test with whole groups")
+            raise ValueError(
+                "The requested split cannot provide nonempty training, validation and test with whole groups"
+            )
 
         # map integer positions back to original index labels
         train_idx = self._orig_index.take(sorted(train_pos))

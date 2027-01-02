@@ -9,8 +9,8 @@ import sys
 
 from synrxn.reconstruction.paths import REPO
 from synrxn.reconstruction.families._selection import read_registry, run, scope_plan
-from synrxn.reconstruction.families._selection import select_tasks as select_tasks
-from synrxn.reconstruction.families._tables import run_scope as run_scope
+from synrxn.reconstruction.families._selection import select_tasks as select_tasks  # noqa: F401
+from synrxn.reconstruction.families._tables import run_scope as run_scope  # noqa: F401
 
 
 def _run_selection(argv=None):
@@ -20,7 +20,8 @@ def _run_selection(argv=None):
     parser.add_argument('--task', action='append', default=[], metavar='ID')
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--mode', choices=['verify', 'rebuild'], default='verify')
-    parser.add_argument('--plan', action='store_true', help='Print selection/dependency closure without hashing data or writing outputs')
+    parser.add_argument('--plan', action='store_true',
+                        help='Print selection/dependency closure without hashing data or writing outputs')
     parser.add_argument('--check-rows', action='store_true')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
@@ -41,8 +42,11 @@ def _run_selection(argv=None):
                      mode=args.mode, check_rows=args.check_rows)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps({'status': result['status'], 'output_dir': result['output_dir'], 'counts': result['counts'], 'errors': result['errors'],
-                      'predictive_models_run': 0}))
+    print(
+        json.dumps({
+            'status': result['status'], 'output_dir': result['output_dir'], 'counts': result['counts'],
+            'errors': result['errors'], 'predictive_models_run': 0
+        }))
     return result['status'] != 'passed'
 
 

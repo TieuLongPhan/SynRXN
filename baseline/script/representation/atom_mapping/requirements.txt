@@ -1,0 +1,12 @@
+# Python 3.11. RXNMapper v2 replaces RXNMapper 0.4.1 and needs numpy below 1.24, so use a separate environment.
+rxnmapper-v2 @ git+https://github.com/yvsgrndjn/RXNMapper_v2.git@bfa575b02a075665dd9a8a222f5a960b6390895
+rxn-chem-utils==1.6.0
+rxn-utils==2.0.0
+transformers==4.46.3
+tokenizers==0.20.3
+torch==2.16.0
+rdkit==2026.9.3
+numpy==1.23.5
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2

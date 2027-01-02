@@ -77,7 +77,8 @@ def test_paired_classification_and_catechol_publish_comparable_splits():
             CREATE TABLE data.catechol AS
                 SELECT 'panel-1' AS record_id, 'train' AS split,
                        '{"experiment":"exp-1"}' AS context_json,
-                       '{"substrate_smiles":"A","temperature_c":90,"residence_time_min":5,"minor_solvent":0.01}' AS inputs_json,
+                       '{"substrate_smiles":"A","temperature_c":90,"residence_time_min":5,"minor_solvent":0.01}'
+                           AS inputs_json,
                        '{"SM":0.25,"Product 2":0.5,"Product 3":0.25}' AS targets_json;
             CREATE TABLE data.single_solvent AS
                 SELECT 'subset-1' AS record_id, 'test' AS split, context_json,

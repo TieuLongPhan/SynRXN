@@ -157,7 +157,9 @@ def test_source_expansion_preserves_the_initial_matrix_without_claiming_old_budg
     assert len(original_ids) == data["summary"]["initial_local_data_backed_task_definitions"] == 22
     assert original_ids <= set(suite["task_ids"])
     assert data["summary"]["original_primary_task_dataset_bindings_preserved"] == 96
-    assert data["summary"]["primary_task_dataset_bindings"] == sum(task["primary_table_count"] for task in data["tasks"])
+    assert data["summary"]["primary_task_dataset_bindings"] == sum(
+        task["primary_table_count"] for task in data["tasks"]
+    )
     assert "historical" in data["delivery_policy"]
 
 
@@ -261,21 +263,31 @@ def test_registry_serialization_is_identical_across_python_hash_seeds(tmp_path):
 def test_optional_registry_reports_require_an_explicit_request(tmp_path):
     subprocess.run([sys.executable, "-m", "synrxn.reconstruction", "registry", "--reports", "--output", str(tmp_path)],
                    cwd=REPO, check=True, capture_output=True, text=True)
-    assert {path.name for path in tmp_path.iterdir()} == {"task_registry.json", "family_coverage.csv", "task_structure.md"}
-    assert json.loads((tmp_path / "task_registry.json").read_text())["summary"]["local_data_backed_task_definitions"] == 41
+    assert (
+        {path.name for path in tmp_path.iterdir()}
+        == {"task_registry.json", "family_coverage.csv", "task_structure.md"}
+    )
+    assert (
+        json.loads((tmp_path / "task_registry.json").read_text())["summary"]["local_data_backed_task_definitions"] == 41
+    )
 
 
 def test_real_inventory_preserves_counts_shared_sources_and_pending_boundary():
     data = registry()
     index = module.build_index(data, module.dataset_inventory(REPO))
-    assert (index["summary"]["families"], index["summary"]["tasks"], index["summary"]["catalogue_table_views"]) == (12, 41, 105)
+    assert (
+        (index["summary"]["families"], index["summary"]["tasks"], index["summary"]["catalogue_table_views"])
+        == (12, 41, 105)
+    )
     assert index["summary"]["tables_by_namespace"] == {"canonical": 49, "expansion": 16, "coverage": 40}
     assay = [t for t in index["tables"] if t["key"] == "yield/buchwald_hartwig_ood"]
     assert len(assay) == 1
     assert {"yield_conversion", "reaction_success", "condition_ranking"} <= set(assay[0]["task_ids"])
     assert assay[0]["source_boundary"] == "frozen_verified_only"
     assert assay[0]["verification_status"].startswith("pending")
-    assert all("pending" in table["regeneration_status"] for table in index["tables"] if table["namespace"] != "canonical")
+    assert all(
+        "pending" in table["regeneration_status"] for table in index["tables"] if table["namespace"] != "canonical"
+    )
     assert index["summary"]["completed_predictive_runs_by_index"] == 0
 
 
@@ -285,7 +297,9 @@ def test_family_deduplication_and_rejection_of_uncatalogued_task_source():
     index = module.build_index(data, inventory)
     by_id = {t["id"]: t for t in data["tasks"]}
     for family in index["families"]:
-        expected = {module.identity(binding) for task_id in family["task_ids"] for binding in by_id[task_id]["bindings"]}
+        expected = {
+            module.identity(binding) for task_id in family["task_ids"] for binding in by_id[task_id]["bindings"]
+        }
         assert family["table_count"] == len(expected)
     damaged = copy.deepcopy(data)
     damaged["tasks"][0]["bindings"][0]["key"] = "invented/missing-source"
@@ -323,7 +337,9 @@ def test_every_command_targets_exact_selector_without_inventing_tasks():
                 assert args[args.index("--" + kind) + 1] == entry["id"]
                 assert args[3:5] == ["families", "build" if mode == "rebuild" else "verify"]
                 assert "--check-rows" in args
-                assert args[args.index("--output") + 1] == f".cache/synrxn/runs/reproduction/{kind}/{entry['id']}/{mode}"
+                assert (
+                    args[args.index("--output") + 1] == f".cache/synrxn/runs/reproduction/{kind}/{entry['id']}/{mode}"
+                )
 
 
 @pytest.mark.parametrize('reports', [False, True])
@@ -368,4 +384,3 @@ def test_suite_snapshots_current_inputs_without_requiring_retired_plans(tmp_path
     assert {'kdd/task_registry.json', 'kdd/study_protocol.json', 'kdd/scope_policy.json'} <= names
     assert not {'kdd/' + name for name in RETIRED_METADATA} & names
     assert suite.REGISTRY_OUTPUTS == ['task_registry.json']
-

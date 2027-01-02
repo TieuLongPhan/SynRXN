@@ -22,7 +22,11 @@ from rdkit import RDLogger
 from synrxn.reconstruction.paths import REPO as ROOT, repo_path
 from synrxn.reconstruction.families.representation.atom_mapping._sources import aam_overlap_chem as chem
 from synrxn.reconstruction.families.representation.atom_mapping._sources import aam_mapping_constraints as constraints
-from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import digest, read_registry, write_json
+from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import (
+    digest,
+    read_registry,
+    write_json,
+)
 from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import csv_writer
 
 SCHEMA = 'synrxn.aam-overlap.v2'
@@ -357,24 +361,29 @@ def main(argv=None):
     db.close()
     if pins != {e['name']: digest(args.input_root / e['name'] / 'aam.csv.gz') for e in entries}:
         raise ValueError('Source tables changed during the audit')
-    report = {'schema': SCHEMA, 'records': index, 'datasets': [e['name'] for e in entries],
-              'modes': modes, 'record_quality': quality, 'graph_preparation': graphs,
-              'roles_used_for_grouping': False, 'source_tables_changed': False,
-              'reaction_identity': 'canonical stereo-free unmapped endpoints; preserve charge, isotopes and tautomers',
-              'normalized_mode': 'remove unchanged whole-component spectators; retain full identity reactions',
-              'its_comparison': ('stereo-free heavy-atom ITS; equivalent labels retain distinct atoms and mapping '
-                                 'classes; exact isomorphism plus bounded constraint compatibility/refinement'),
-              'hydrogen_comparison': ('separate full represented-atom ITS, only with matching '
-                                      'endpoint representations and complete maps'),
-              'qualification': ('Mapping disagreement is not proof that either reference is wrong. '
-                                'Invalid maps and mismatched endpoints are not called ITS conflicts.'),
-              'source_sha256': pins, 'registry_sha256': digest(args.registry),
-              'versions': {key: version(key) for key in ['rdkit', 'networkx']},
-              'implementation_sha256': {
-                  str(p.relative_to(ROOT)): digest(p) for p in
-                  [Path(__file__).resolve(), ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
-                   ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py']},
-              'elapsed_seconds': round(time.monotonic() - started, 2)}
+    report = {
+        'schema': SCHEMA, 'records': index, 'datasets': [e['name']
+                                                         for e in entries], 'modes': modes, 'record_quality': quality,
+        'graph_preparation': graphs, 'roles_used_for_grouping': False, 'source_tables_changed': False,
+        'reaction_identity': 'canonical stereo-free unmapped endpoints; preserve charge, isotopes and tautomers',
+        'normalized_mode': 'remove unchanged whole-component spectators; retain full identity reactions',
+        'its_comparison': ('stereo-free heavy-atom ITS; equivalent labels retain distinct atoms and mapping '
+                           'classes; exact isomorphism plus bounded constraint compatibility/refinement'),
+        'hydrogen_comparison': ('separate full represented-atom ITS, only with matching '
+                                'endpoint representations and complete maps'),
+        'qualification': ('Mapping disagreement is not proof that either reference is wrong. '
+                          'Invalid maps and mismatched endpoints are not called ITS conflicts.'), 'source_sha256': pins,
+        'registry_sha256': digest(args.registry), 'versions': {key: version(key)
+                                                               for key in ['rdkit', 'networkx']},
+        'implementation_sha256': {
+            str(p.relative_to(ROOT)): digest(p)
+            for p in [
+                Path(__file__).resolve(), ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py', ROOT /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py'
+            ]
+        }, 'elapsed_seconds': round(time.monotonic() - started, 2)
+    }
     write_json(args.output / 'summary.json', report)
     write_json(args.output / 'manifest.json', {'schema': SCHEMA, 'files': {
         p.name: digest(p) for p in sorted(args.output.iterdir()) if p.name != 'manifest.json'}})

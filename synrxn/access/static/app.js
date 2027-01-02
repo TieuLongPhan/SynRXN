@@ -202,7 +202,7 @@ async function renderHome() {
     main.innerHTML = `
         <section class="hero"><div class="hero-inner">
             <div>
-                <h1 aria-label="SynRXN"><span class="wordmark" aria-hidden="true">S<svg class="logo-y" viewBox="0 0 48 72"><path class="ink" stroke-width="7.800" d="M7 5 25 45M42 5 16 71"/><circle class="a" cx="7" cy="5" r="7.500"/><circle class="b" cx="42" cy="5" r="7.500"/></svg>n<svg class="logo-r" viewBox="0 0 56 70"><path class="a" fill-rule="evenodd" d="M0 0H37L53 23 38 46H14V70H0ZM40.5 23.0 34.2 33.8 21.8 33.8 15.5 23.0 21.7 12.2 34.2 12.2Z"/><path class="a" d="M20 44H36L56 70H39Z"/></svg><svg class="logo-x" viewBox="0 0 76 74"><path class="line b" d="M10 64 30.800 43.900M45.200 30.100 66 10"/><circle class="b" cx="10" cy="64" r="10"/><circle class="b" cx="66" cy="10" r="10"/><path class="line a" d="M10 10 66 64"/><circle class="a" cx="10" cy="10" r="10"/><circle class="a" cx="66" cy="64" r="10"/><path class="ink" stroke-width="6" stroke-linecap="round" d="M12 -7C22 -27 50 -28 62 -11"/><path class="head" d="M68 -2 51.500 -9.500 66 -19Z"/></svg><svg class="logo-n" viewBox="0 0 62 70"><path class="b" opacity=".3" d="M0 17V0H12L24.900 17ZM47 17V0H61V17Z"/><path class="b" d="M0 17H24.900L47 46V17H61V70H49L14 24V70H0Z"/></svg></span></h1>
+                <h1 aria-label="SynRXN"><span class="wordmark" aria-hidden="true">S<svg class="logo-y" viewBox="0 0 48 72"><path class="ink" stroke-width="7.800" d="M7 5 25 45M42 5 16 71"/><circle class="a" cx="7" cy="5" r="7.500"/><circle class="b" cx="42" cy="5" r="7.500"/></svg>n<svg class="logo-r" viewBox="0 0 56 70"><path class="a" fill-rule="evenodd" d="M0 0H37L53 23 38 46H14V70H0ZM40.5 23.0 34.2 33.8 21.8 33.8 21.8 12.2 34.2 12.2Z"/><path class="a" d="M20 44H36L56 70H39Z"/></svg><svg class="logo-x" viewBox="0 0 76 74"><path class="line b" d="M10 64 30.800 43.900M45.200 30.100 66 10"/><circle class="b" cx="10" cy="64" r="10"/><circle class="b" cx="66" cy="10" r="10"/><path class="line a" d="M10 10 66 64"/><circle class="a" cx="10" cy="10" r="10"/><circle class="a" cx="66" cy="64" r="10"/><path class="ink" stroke-width="6" stroke-linecap="round" d="M12 -7C22 -27 50 -28 62 -11"/><path class="head" d="M68 -2 51.500 -9.500 66 -19Z"/></svg><svg class="logo-n" viewBox="0 0 62 70"><path class="b" opacity=".3" d="M0 17V0H12L24.900 17ZM47 17V0H61V17Z"/><path class="b" d="M0 17H24.900L47 46V17H61V70H49L14 24V70H0Z"/></svg></span></h1>
                 <p class="subtitle">Open benchmark and curated data for computational reaction modeling</p>
                 <div class="actions">
                     <a class="pill primary" href="${docs ? '/docs/getting_started.html' : '#/datasets'}">Get started</a>
@@ -352,7 +352,7 @@ const REPO = 'https://github.com/TieuLongPhan/SynRXN';
 
 async function loadBoard() {
     if (!board.data) {
-        const response = await fetch('/static/leaderboard.json?v=1.6.0-53');
+        const response = await fetch('/static/leaderboard.json?v=1.6.0-67');
         if (!response.ok) throw new Error('Leaderboards are not available');
         board.data = await response.json();
     }
@@ -383,7 +383,7 @@ const ATLAS = {
     },
     transformations: {
         name: 'Single-step transformations', color: '#026CA9',
-        icon: '<path stroke-width="2.2" d="M-12.5 5.2 -17.9 2.1 -17.9 -4.1 -12.5 -7.2 -7.1 -4.1 -7.1 2.1Z"/><path stroke-width="2.2" d="M12.5 3.2 7.1 0.1 7.1 -6.1 12.5 -9.2 17.9 -6.1 17.9 0.1Z"/><path stroke-width="2.4" d="M12.500 3.200V10M-5-1H2"/><path class="f" transform="translate(6.5 -1) rotate(0) scale(1.35)" d="M0 0-5.500 2.800-4.500 0-5.500-2.800Z"/>',
+        icon: '<path stroke-width="2.2" d="M15.00 5.60 10.15 2.80 10.15 -2.80 15.00 -5.60 19.85 -2.80 19.85 2.80Z"/><path stroke-width="3" d="M15 5.6V12"/><circle class="f" cx="15" cy="13.4" r="2.3"/><path stroke-width="2" d="M-12.00 12.90 -15.38 10.95 -15.38 7.05 -12.00 5.10 -8.62 7.05 -8.62 10.95Z"/><path stroke-width="2" d="M-12.00 -5.10 -15.38 -7.05 -15.38 -10.95 -12.00 -12.90 -8.62 -10.95 -8.62 -7.05Z"/><path stroke-width="2" d="M-5.5 9H-1.5C2 9 3 0 7 0M-5.5-9H-1.5C2-9 3 0 7 0"/><path class="f" transform="translate(9.4 0) rotate(0) scale(1.15)" d="M0 0-5.5 2.8-4.5 0-5.5-2.8Z"/>',
         tasks: {
             forward_prediction: 'Forward products',
             retrosynthesis: 'Single-step precursors',
@@ -523,37 +523,42 @@ async function renderBoardFamily(family) {
             <div class="crumbs"><a href="#/leaderboards">Leaderboards</a> / <span>${esc(familyTitle(family))}</span></div>
             <h1 class="family family-title" style="${familyStyle(family)}">${familyIcon(family)}${esc(familyTitle(family))}</h1>
             <div class="scroll-x"><table class="list family-tasks">
-                <thead><tr><th>Task</th><th>Datasets</th><th class="num">Leaderboards</th></tr></thead>
+                <thead><tr><th>Task</th><th>Dataset</th><th class="num">Leaderboards</th></tr></thead>
                 <tbody>${tasks.map(({ task_id: task }) => {
-                    const count = taskBoards(task).length;
-                    return `<tr><td class="name"><a href="${esc(boardUrl(task))}">${esc(shortTask(task))}</a></td>
-                        <td>${boardPages(task).map((page) => `<a href="${esc(pageUrl(task, page))}">${esc(page.title)}</a>`).join(', ')}</td>
-                        <td class="num">${count || '<span class="muted">None yet</span>'}</td></tr>`;
+                    const pages = boardPages(task);
+                    const name = `<td class="name"><a href="${esc(boardUrl(task))}">${esc(shortTask(task))}</a></td>`;
+                    if (!pages.length) return `<tr>${name}<td class="muted">No dataset</td><td class="num"><span class="muted">None yet</span></td></tr>`;
+                    return pages.map((page, i) => `<tr${i ? ' class="more"' : ''}>${i ? '<td></td>' : name}
+                        <td><a href="${esc(pageUrl(task, page))}">${esc(page.title)}</a></td>
+                        <td class="num">${page.items.length || '<span class="muted">None yet</span>'}</td></tr>`).join('');
                 }).join('')}</tbody></table></div>
         </div>`;
 }
 
 /* The metric without its subject, as the page names that already: "Barrier MAE" becomes "MAE". */
-const shortMetric = (item) => item.metric.match(/(?:MAE|MSE|RMSD)\b.*$/)?.[0] || item.metric;
+const SHORT_METRICS = { 'Reference map agreement': 'Agreement' };
+const shortMetric = (item) => SHORT_METRICS[item.metric] || item.metric.match(/(?:MAE|MSE|RMSD)\b.*$/)?.[0] || item.metric;
 const arrow = (item) => `<span class="arrow" title="${item.better === 'Higher' ? 'Higher' : 'Lower'} is better">${item.better === 'Higher' ? '\u2191' : '\u2193'}</span>`;
 /* One number of decimals per table, enough to keep different scores apart. */
 function decimals(values) {
     const most = Math.max(...values.map(Math.abs));
     const distinct = new Set(values).size;
     let places = most < 10 ? 3 : 2;
+    if (values.some((v) => v && Math.abs(v) < 0.001)) places = 6;
     while (places < 6 && new Set(values.map((v) => v.toFixed(places))).size < distinct) places += 1;
     return places;
 }
 
-/* Columns follow TDC. Contact and links appear once a submitted result has them. */
+/* Columns follow TDC: rank, model, contact, link and the score. */
 function boardTable(item, several) {
     const control = item.entries.find((entry) => entry.role === 'Control');
     const proposed = item.entries.find((entry) => entry.role === 'Proposed method');
-    const submitted = item.entries.some((entry) => entry.status === 'submitted');
     const places = decimals(item.entries.map((entry) => entry.score));
-    const links = (entry) => [entry.code && ['Code', entry.code], entry.paper && ['Paper', entry.paper]].filter(Boolean)
-        .map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join(', ');
-    const contact = (entry) => (entry.status === 'submitted' ? `${esc(entry.submitter)}${entry.date ? `, ${esc(entry.date)}` : ''}` : 'SynRXN');
+    const contact = (entry) => (entry.status === 'submitted' ? `${esc(entry.submitter)}${entry.date ? `, ${esc(entry.date)}` : ''}` : '\u2013');
+    const results = `${REPO}/tree/main/baseline/result/${item.family}/${item.task}`;
+    const links = (entry) => (entry.status === 'submitted'
+        ? [entry.code && ['Code', entry.code], entry.paper && ['Paper', entry.paper]].filter(Boolean)
+        : [['Results', results]]).map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join(', ');
     const sizes = [item.items === null ? '' : plural(item.items, 'item'),
         item.groups !== null && item.groups !== item.items && item.group_unit ? `${num(item.groups)} groups (${item.group_unit})` : ''].filter(Boolean);
     const interval = item.gain.lower !== null && item.gain.upper !== null ? `, 95% interval ${score(item.gain.lower)} to ${score(item.gain.upper)}` : '';
@@ -561,9 +566,9 @@ function boardTable(item, several) {
     <section class="board" id="${esc(item.id.replace(/[^\w]+/g, '-'))}">
         <h2>${several ? esc(item.endpoint || item.metric) : 'Leaderboard'}</h2>
         <div class="scroll-x"><table class="list plain board-table">
-            <thead><tr><th>Rank</th><th>Method</th><th>Type</th>${submitted ? '<th>Contact</th><th>Links</th>' : ''}<th>${esc(shortMetric(item))} ${arrow(item)}</th></tr></thead>
-            <tbody>${item.entries.map((entry) => `<tr><td>${entry.rank}</td><td>${esc(entry.method)}</td><td>${esc(entry.role.replace(/ method$/, ''))}</td>
-                ${submitted ? `<td>${contact(entry)}</td><td>${links(entry)}</td>` : ''}<td class="score">${entry.score.toFixed(places).replace('-', '\u2212')}</td></tr>`).join('')}
+            <thead><tr><th>Rank</th><th>Model</th><th>Contact</th><th>Link</th><th>${esc(shortMetric(item))} ${arrow(item)}</th></tr></thead>
+            <tbody>${item.entries.map((entry) => `<tr><td>${entry.rank}</td><td>${esc(entry.method)}${entry.role === 'Control' ? ' <span class="muted">(control)</span>' : ''}</td>
+                <td>${contact(entry)}</td><td>${links(entry)}</td><td class="score">${entry.score.toFixed(places).replace('-', '\u2212')}</td></tr>`).join('')}
             </tbody></table></div>
         <div class="board-foot"><details class="protocol"><summary>Protocol and notes</summary>
             <p><b>Evaluation ID.</b> <code>${esc(item.id)}</code></p>
@@ -579,7 +584,8 @@ function boardTable(item, several) {
 }
 
 /* Leaderboards on several catalog tables: the Minot one uses tables 53 to 56 with the combined release split. */
-const COMBINED = [{ title: 'Minot combined LC–MS screen', slug: 'minot_combined', covers: /^Minot borylation (AL\d|pre-AL)$/ }];
+const COMBINED = [{ title: 'Minot combined LC–MS screen', slug: 'minot_combined', covers: /^Minot borylation (AL\d|pre-AL)$/ },
+    { title: 'EnzChemRED', slug: 'enzchemred', covers: /^EnzChemRED/ }];
 
 /* The dataset pages of a task: { title, slug, tables, items }, where items are its leaderboards. */
 function boardPages(task) {
@@ -633,16 +639,32 @@ async function renderLeaderboard(task) {
 }
 
 const SPLIT_ORDER = ['train', 'training', 'valid', 'val', 'validation', 'test'];
-function splitText(splits) {
+/* Style of a split, read from the protocol text of its leaderboards. */
+const SPLIT_STYLES = [[/no local training/i, 'None (zero-shot)'], [/leave one .* out/i, 'Leave-one-group-out'], [/folds/i, 'Grouped 5-fold'],
+    [/hash/i, 'Grouped hash'], [/curation split/i, 'Curated'], [/official|release|published/i, 'Released']];
+function splitStyle(splits, evaluations) {
+    const texts = [...new Set(evaluations.map((item) => item.split).filter(Boolean))];
+    const styles = [...new Set(texts.map((text) => (SPLIT_STYLES.find(([pattern]) => pattern.test(text)) || [, text])[1]))];
+    if (styles.length) return esc(styles.join(', '));
+    return Object.keys(splits || {}).some((name) => !name.startsWith('none;')) ? 'Provided' : '<span class="muted">None</span>';
+}
+
+/* Sizes of the parts as train:valid:test, one line for each stored split column. */
+function splitRatio(splits) {
     const groups = Object.entries(splits || {}).map(([name, counts]) => [name, Object.entries(counts).filter(([part]) => part !== '(unassigned)')])
-        .filter(([, parts]) => parts.length);
-    if (!groups.length) return '<span class="muted">None stored</span>';
+        .filter(([, parts]) => parts.length && parts.length <= 6);
+    if (!groups.length) return '<span class="muted">\u2013</span>';
     return groups.map(([name, parts]) => {
         parts.sort((x, y) => SPLIT_ORDER.indexOf(x[0]) - SPLIT_ORDER.indexOf(y[0]));
-        const text = parts.length > 6 ? `${parts.length} parts` : parts.map(([part, n]) => `${part} ${num(n)}`).join(', ');
-        return `<div>${groups.length > 1 ? `<span class="muted">${esc(name.replaceAll('_', ' '))}:</span> ` : ''}${esc(text)}</div>`;
+        return `<div>${groups.length > 1 ? `<span class="muted">${esc(name.replaceAll('_', ' '))}:</span> ` : ''}${esc(parts.map(([, n]) => num(n)).join(':'))}</div>`;
     }).join('');
 }
+
+const REVIEW_NOTES = {
+    validation_new_literature_michael: 'The source review excluded this workbook because 42 of 109 measurements could not be confirmed.',
+    validation_virtual_chemist: 'The source review excluded this workbook because 11 of 39 rows differ from published evidence and training independence remains unverified.',
+    hitea_chiral_resolution: 'The two screens use different sign conventions. The available diagnostic measures absolute ee within each screen.',
+};
 
 /* One dataset of a task, laid out like a TDC leaderboard page. */
 async function renderBoardDataset(task, slug, token) {
@@ -665,12 +687,12 @@ async function renderBoardDataset(task, slug, token) {
                 <div class="board-main">
                     <h1 class="family family-title" style="${familyStyle(entry.family_id)}">${familyIcon(entry.family_id)}${esc(page.title)}</h1>
                     <div class="scroll-x"><table class="list plain">
-                        <thead><tr><th>Dataset</th><th>Unit</th><th>Size</th><th>Task</th><th>Metric</th><th>Dataset split</th></tr></thead>
+                        <thead><tr><th>Dataset</th><th>Unit</th><th>Size</th><th>Task</th><th>Metric</th><th>Dataset split</th><th>Split ratio</th></tr></thead>
                         <tbody>${page.tables.map((t, i) => `<tr><td><a href="${esc(tableUrl(t))}">${esc(t.title || t.table_key)}</a></td>
                             <td>${list(page.items.map((item) => item.unit).filter(Boolean))}</td><td>${num(t.stored_rows)}</td><td>${esc(shortTask(task))}</td>
-                            <td>${list(page.items.map(shortMetric))}</td><td>${splitText(details[i].splits)}</td></tr>`).join('')}</tbody></table></div>
+                            <td>${list(page.items.map(shortMetric))}</td><td>${splitStyle(details[i].splits, page.items)}</td><td class="num">${splitRatio(details[i].splits)}</td></tr>`).join('')}</tbody></table></div>
                     ${page.items.length ? page.items.map((item) => boardTable(item, page.items.length > 1)).join('')
-                        : '<section class="board"><h2>Leaderboard</h2><p>No results yet. Submissions open once this dataset has reference results.</p></section>'}
+                        : `<section class="board"><h2>Leaderboard</h2><p>${esc(REVIEW_NOTES[page.slug] || 'No results yet. Submissions open once this dataset has reference results.')}</p></section>`}
                 </div>
             </div>
         </div>`;
@@ -1101,15 +1123,16 @@ function svgUrl(smiles, width, height) {
     return `/api/v1/render/svg?${new URLSearchParams({ smiles, theme, width, height })}`;
 }
 
-/* As in SynEPD, an opened record is drawn by the public CDK Depict service, with the local RDKit as fallback. */
+/* As in SynEPD, records are drawn by the public CDK Depict service, with the local RDKit as fallback. */
 const CDK_DEPICT = 'https://www.simolecule.com/cdkdepict/depict';
 const prefersLocal = () => { try { return localStorage.getItem('synrxn_depict') === 'rdkit'; } catch (_) { return false; } };
 const setPrefersLocal = (local) => { try { localStorage.setItem('synrxn_depict', local ? 'rdkit' : 'cdk'); } catch (_) { /* storage off */ } };
 
-function cdkUrl(smiles) {
+function cdkUrl(smiles, abbr = 'off') {
     const style = document.documentElement.classList.contains('dark') ? 'cob' : 'cow';
     const annotate = /:\d+\]/.test(smiles) ? 'mapidx' : 'none';
-    return `${CDK_DEPICT}/${style}/svg?${new URLSearchParams({ smi: smiles, zoom: '1.5', abbr: 'off', hdisp: 'bridgehead', showtitle: 'false', annotate })}`;
+    const plain = smiles.replace(/<-|->/g, '-'); // CDK cannot read the dative bonds that RDKit writes
+    return `${CDK_DEPICT}/${style}/svg?${new URLSearchParams({ smi: plain, zoom: '1.5', abbr, hdisp: 'bridgehead', showtitle: 'false', annotate })}`;
 }
 
 function renderGrid() {
@@ -1122,20 +1145,79 @@ function renderGrid() {
     const canShow = page.rows.some((row) => drawable(row, chem).length);
     $('#structures').parentElement.hidden = !canShow;
     const structures = view.structures && canShow;
+    const local = prefersLocal();
     if (!page.rows.length) {
         $('#grid').innerHTML = '<p class="message">No records match this search.</p>';
         return;
     }
-    $('#grid').innerHTML = `<table class="grid"><thead><tr>${structures ? '<th class="structure">Structure</th>' : ''}${columns.map((c) => `
+    $('#grid').innerHTML = `<table class="grid"><thead><tr>${structures ? `<th class="structure" title="${local ? 'Drawn on this server' : 'Drawn by CDK Depict, an external service that receives the SMILES'}">Structure <small>${local ? 'RDKit' : 'CDK Depict'}</small></th>` : ''}${columns.map((c) => `
         <th class="${numeric.has(c) ? 'num' : ''}" ${view.sort === c ? `aria-sort="${view.desc ? 'descending' : 'ascending'}"` : ''}>
         <button type="button" data-order="${esc(c)}">${esc(c)}${view.sort === c ? (view.desc ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>
         <tbody>${page.rows.map((row, i) => {
             const drawing = structures && drawable(row, chem)[0];
             return `<tr data-row="${i}" tabindex="0" aria-selected="${i === view.selected}">
-                ${structures ? `<td class="structure">${drawing ? `<img loading="lazy" alt="" src="${esc(svgUrl(withoutMaps(drawing[1]), 440, 123))}">` : ''}</td>` : ''}
+                ${structures ? `<td class="structure">${drawing ? thumbnail(withoutMaps(drawing[1]), local) : ''}</td>` : ''}
                 ${columns.map((c) => (isEmpty(row[c]) ? '<td class="null">–</td>'
                     : `<td class="${numeric.has(c) ? 'num' : chem.has(c) ? 'smiles' : ''}">${esc(text(row[c]).slice(0, 200))}</td>`)).join('')}</tr>`;
         }).join('')}</tbody></table>`;
+    $('#grid').querySelectorAll('.structure img.cdk').forEach((img) => img.addEventListener('error', () => {
+        img.classList.remove('cdk');
+        img.title = 'Drawn by local RDKit';
+        img.src = img.dataset.local;
+    }, { once: true }));
+}
+
+/* A key that is equal for the same molecule written in a different atom order. Where that is unsure, the text itself. */
+function moleculeKey(smiles) {
+    if (/[@/\\]/.test(smiles)) return smiles;
+    const atoms = [], bonds = [], rings = {}, branches = [];
+    let last = -1, bond = '';
+    const connect = (a, b, type) => { bonds[a].push([b, type]); bonds[b].push([a, type]); };
+    for (const [token] of smiles.matchAll(/\[[^\]]*\]|Br|Cl|%\d\d|<-|->|./g)) {
+        if (token === '(') branches.push(last);
+        else if (token === ')') last = branches.pop();
+        else if (/^(%?\d+)$/.test(token)) {
+            const ring = Number(token.replace('%', ''));
+            if (rings[ring]) { connect(rings[ring][0], last, rings[ring][1] || bond); delete rings[ring]; } else rings[ring] = [last, bond];
+            bond = '';
+        } else if (/^[-=#:$~]$/.test(token)) bond = token === '-' ? '' : token;
+        else if (/^(\[.*\]|[A-Za-z*]+)$/.test(token)) {
+            atoms.push(token); bonds.push([]);
+            if (last >= 0) connect(last, atoms.length - 1, bond);
+            last = atoms.length - 1; bond = '';
+        } else return smiles;
+    }
+    // Each round replaces an atom's number by the rank of its neighbourhood, described in text.
+    let labels = atoms, key = '';
+    for (let round = 0; round < Math.min(atoms.length, 12); round += 1) {
+        const around = labels.map((label, n) => `${label}(${bonds[n].map(([m, type]) => type + labels[m]).sort()})`);
+        const sorted = [...new Set(around)].sort();
+        key += `|${[...around].sort()}`;
+        labels = around.map((text) => String(sorted.indexOf(text)));
+    }
+    return key;
+}
+
+/* Enzyme steps repeat many residues on both sides of the arrow, which leaves no room for the ones that react. */
+function withoutUnchanged(smiles) {
+    const sides = smiles.split(/(?<!-)>/).map((side) => side.split('.').filter(Boolean));
+    if (sides.length !== 3 || sides[0].length + sides[2].length <= 6) return { smiles, unchanged: 0 };
+    const products = sides[2].map((molecule) => [moleculeKey(molecule), molecule]);
+    const reactants = sides[0].filter((molecule) => {
+        const n = products.findIndex(([key]) => key === moleculeKey(molecule));
+        if (n >= 0) products.splice(n, 1);
+        return n < 0;
+    });
+    if (!reactants.length || !products.length) return { smiles, unchanged: 0 };
+    return { smiles: [reactants.join('.'), sides[1].join('.'), products.map(([, m]) => m).join('.')].join('>'), unchanged: sides[0].length - reactants.length };
+}
+
+function thumbnail(full, local) {
+    const { smiles, unchanged } = withoutUnchanged(full);
+    const own = esc(svgUrl(smiles, 440, 123));
+    return `${local ? `<img loading="lazy" alt="" src="${own}">`
+        : `<img class="cdk" loading="lazy" referrerpolicy="no-referrer" alt="" data-local="${own}" src="${esc(cdkUrl(smiles, 'on'))}">`}
+        ${unchanged ? `<small>+ ${unchanged} unchanged</small>` : ''}`;
 }
 
 function selectRecord(index, focus = true) {
@@ -1193,6 +1275,7 @@ function renderRecord(row) {
     }, { once: true });
     $('#local-depict')?.addEventListener('change', (event) => {
         setPrefersLocal(event.target.checked);
+        renderGrid();
         renderRecord(row);
         $('#local-depict').focus();
     });

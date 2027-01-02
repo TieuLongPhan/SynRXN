@@ -55,5 +55,8 @@ def test_build_adds_valid_submissions_and_skips_invalid_ones(tmp_path, monkeypat
     monkeypatch.setattr(leaderboard, "BASELINES", tmp_path / "baselines.json")
     monkeypatch.setattr(leaderboard, "SUBMISSIONS", folder)
     entries = leaderboard.build(today="2027-01-02")["evaluations"][0]["entries"]
-    assert [(e["rank"], e["method"], e["status"]) for e in entries] == [(1, "Mine", "submitted"), (2, "Control", "reference")]
+    assert (
+        [(e["rank"], e["method"], e["status"]) for e in entries]
+        == [(1, "Mine", "submitted"), (2, "Control", "reference")]
+    )
     assert entries[0]["date"] == "2027-01-02"

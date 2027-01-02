@@ -11,6 +11,7 @@ import re
 from synrxn.reconstruction.paths import HistoricalPath as Path
 ROOT = Path(__source_file__).resolve().parent
 
+
 def markdown_link_problems(root):
     """Check links in owned documents, leaving archived source bytes untouched."""
     problems = []
@@ -28,6 +29,7 @@ def markdown_link_problems(root):
             if file_target and not source_path(path.parent / file_target).exists():
                 problems.append(str(relative) + ' has missing link ' + target)
     return problems
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -75,7 +77,10 @@ def main(argv=None):
     official = json.loads((ROOT / 'track_inventory.json').read_text())['records']
     if len(screening) != len(official):
         problems.append('Screening ledger does not cover every official KDD record')
-    if {row['paper_id'] for row in screening if row['decision'] == 'include'} != {record['id'] for record in selected if record['cohort'] == 'kdd_track'}:
+    if {row['paper_id']
+            for row in screening if row['decision'] == 'include'
+        } != {record['id']
+              for record in selected if record['cohort'] == 'kdd_track'}:
         problems.append('Selected KDD papers differ from screening decisions')
     bibliography = (ROOT / 'references.bib').read_text()
     if set(re.findall('@\\w+\\{([^,]+),', bibliography)) != ids:
@@ -83,7 +88,10 @@ def main(argv=None):
     # Source ledgers outside the literature directory retain historical links;
     # the current documentation tree is checked by its own Sphinx build.
     problems.extend(markdown_link_problems(ROOT))
-    report = {'selected_papers': len(ids), 'pdf_hashes_verified': pdf_count, 'kdd_track_screening_records': len(screening), 'review_forums_checked': len(reviews), 'problems': problems, 'passed': not problems}
+    report = {
+        'selected_papers': len(ids), 'pdf_hashes_verified': pdf_count, 'kdd_track_screening_records': len(screening),
+        'review_forums_checked': len(reviews), 'problems': problems, 'passed': not problems
+    }
     if args.output is not None:
         output = args.output.resolve()
         if output.is_relative_to(REPO / 'archive'):
@@ -92,6 +100,8 @@ def main(argv=None):
         output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
     print(json.dumps(report))
     raise SystemExit(1 if problems else 0)
+
+
 __configure_runtime(globals(), 'kdd/literature/validate.py')
 if __name__ == '__main__':
     main()

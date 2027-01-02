@@ -11,7 +11,11 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import _canonical_unmapped_side, _hash, sha256_path
+from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import (
+    _canonical_unmapped_side,
+    _hash,
+    sha256_path,
+)
 
 
 SEISMIQ_SOURCE_SHA256 = (

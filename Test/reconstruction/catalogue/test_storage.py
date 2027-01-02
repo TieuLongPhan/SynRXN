@@ -9,7 +9,15 @@ from unittest import mock
 
 import duckdb
 
-from synrxn.reconstruction.catalogue.storage import build, digest, extract_asset, local_file, main, verify_database, view_name
+from synrxn.reconstruction.catalogue.storage import (
+    build,
+    digest,
+    extract_asset,
+    local_file,
+    main,
+    verify_database,
+    view_name,
+)
 
 
 class StorageTest(unittest.TestCase):

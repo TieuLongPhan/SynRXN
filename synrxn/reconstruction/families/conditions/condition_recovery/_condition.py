@@ -12,9 +12,15 @@ from typing import Iterable
 REPO_ROOT = Path(__source_file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-from synrxn.reconstruction.families.conditions.condition_recovery._normalize import ORD_HTE_ALLOWLIST, build_openexp_condition, build_ord_hte_condition, build_orderly_condition
+from synrxn.reconstruction.families.conditions.condition_recovery._normalize import (
+    ORD_HTE_ALLOWLIST,
+    build_openexp_condition,
+    build_ord_hte_condition,
+    build_orderly_condition,
+)
 
-def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
+
+def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--orderly-train', type=Path)
     parser.add_argument('--orderly-test', type=Path)
@@ -24,18 +30,22 @@ def parse_args(argv: Iterable[str] | None=None) -> argparse.Namespace:
     parser.add_argument('--ord-output', type=Path, default=Path('Data/condition_sharealike/ord_hte_condition.csv.gz'))
     parser.add_argument('--openexp-output', type=Path, default=Path('Data/condition_sharealike/openexp.csv.gz'))
     parser.add_argument('--report', type=Path, default=Path('Data/sources/condition/build_report.json'))
-    parser.add_argument('--combine-reports', type=Path, nargs='+', help='Combine previously generated report fragments without rebuilding data.')
+    parser.add_argument('--combine-reports', type=Path, nargs='+',
+                        help='Combine previously generated report fragments without rebuilding data.')
     parser.add_argument('--dry-run', action='store_true')
     return parser.parse_args(list(argv) if argv is not None else None)
 
-def main(argv: Iterable[str] | None=None) -> int:
+
+def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     if args.combine_reports:
         reports = []
         for report_path in args.combine_reports:
             reports.extend(json.loads(report_path.read_text(encoding='utf8'))['datasets'])
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps({'schema_version': '1.1', 'datasets': reports}, indent=2, sort_keys=True) + '\n', encoding='utf8')
+        args.report.write_text(
+            json.dumps({'schema_version': '1.1', 'datasets': reports}, indent=2, sort_keys=True) + '\n',
+            encoding='utf8')
         print(f'combined {len(reports)} dataset reports into {args.report}')
         return 0
     if bool(args.orderly_train) != bool(args.orderly_test):
@@ -64,6 +74,8 @@ def main(argv: Iterable[str] | None=None) -> int:
     for report in reports:
         print(f"{report['dataset']}: {report['accepted_rows']} accepted, {report['quarantined_rows']} quarantined")
     return 0
+
+
 __configure_runtime(globals(), 'script/build_condition_dataset.py')
 if __name__ == '__main__':
     raise SystemExit(main())

@@ -170,7 +170,9 @@ def build_catalog(
             raise ValueError(f"release catalog member absent from manifest: {key}")
         artifact = manifest_index[key]
         summary = summarize_csv(
-            artifact_path(data_dir, key), description.get("targets") or [], split_column=description.get("split_column", "split")
+            artifact_path(data_dir, key),
+            description.get("targets") or [],
+            split_column=description.get("split_column", "split"),
         )
         reaction_column = next(
             (column for column in REACTION_COLUMNS if column in summary["columns"]),

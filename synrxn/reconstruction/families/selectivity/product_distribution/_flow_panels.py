@@ -22,15 +22,23 @@ def catechol(ctx):
                 solvent_pair = [row.get("SOLVENT A SMILES", row.get("SOLVENT SMILES")), row.get("SOLVENT B SMILES")]
                 # EXP NUM is a source row ID, not a campaign identifier.
                 parent = encoded([row["SM SMILES"], solvent_pair])
-                yield observation("C06", table, i, parent, inputs=inputs, targets=targets, native=row,
-                                  context={"experiment": row["EXP NUM"], "ramp": row.get("RAMP NUM"),
-                                           "product_identifiers": selected(row, ["Product SMILES", "Product 2 SMILES", "Product 3 SMILES"]),
-                                           "unit_note": "native yield fractions; no simplex renormalization"})
+                yield observation(
+                    "C06", table, i, parent, inputs=inputs, targets=targets, native=row, context={
+                        "experiment": row["EXP NUM"], "ramp": row.get("RAMP NUM"),
+                        "product_identifiers": selected(row,
+                                                        ["Product SMILES", "Product 2 SMILES", "Product 3 SMILES"]),
+                        "unit_note": "native yield fractions; no simplex renormalization"
+                    })
         targets = ["SM", "Product 2", "Product 3"] if table != "claisen" else ["SM", "Product"]
-        fields = ["substrate_smiles", "temperature_c", "residence_time_min", "SOLVENT A SMILES", "SOLVENT B SMILES", "SolventB%", "SOLVENT SMILES"]
-        ctx.emit(table, rows(), unit="flow-condition observation", assets=[name], role=role, tasks={
-            "product_distribution": {"inputs": fields, "targets": targets},
-            "sequential_optimization": {"inputs": fields, "targets": targets}},
+        fields = [
+            "substrate_smiles", "temperature_c", "residence_time_min", "SOLVENT A SMILES", "SOLVENT B SMILES",
+            "SolventB%", "SOLVENT SMILES"
+        ]
+        ctx.emit(
+            table, rows(), unit="flow-condition observation", assets=[name], role=role, tasks={
+                "product_distribution": {"inputs": fields, "targets": targets},
+                "sequential_optimization": {"inputs": fields, "targets": targets}
+            },
             units={k: "fraction" for k in targets},
-            qualification="Single-solvent observations overlap the complete panel. Residence time is an input, not an observed time trajectory. Missing mass is not renormalized.")
-
+            qualification="Single-solvent observations overlap the complete panel. Residence time is an input, not an "
+            "observed time trajectory. Missing mass is not renormalized.")

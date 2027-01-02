@@ -147,11 +147,13 @@ def report(checkpoint):
                    'representatives supplied by another source and selected mapping scopes.', '',
                    'Reproduction and saved evidence', '--------------------------------', '',
                    'Run from the repository root into a fresh report directory::', '',
-                   '   python -m synrxn.reconstruction builders report_aam_cleaning --output /tmp/aam-cleaning-checkpoint-new', '',
+                   '   python -m synrxn.reconstruction builders report_aam_cleaning --output '
+                   '/tmp/aam-cleaning-checkpoint-new', '',
                    'checkpoint.json pins the source pool, baseline audit, policies and counts.',
                    'manifest.json pins this report and its CSV/JSON payloads.',
                    'Current processing is documented in unique-method.rst; the current data',
-                   'builder is synrxn.reconstruction.families.representation.atom_mapping._sources.build_unique_aam. Previous versions and the completion',
+                   'builder is synrxn.reconstruction.families.representation.atom_mapping._sources.build_unique_aam. '
+                   'Previous versions and the completion',
                    'experiment remain under archive/datasets/data-archives/aam_review/. No data is changed by',
                    'this reporting command.', ''])
     return '\n'.join(result)

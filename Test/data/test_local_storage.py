@@ -66,7 +66,9 @@ def test_checkout_local_loader_keeps_existing_arguments():
     assert source.resolve("aam", "ecoli") == (
         paths.REPO / "Data/families/representation/atom_mapping/canonical/aam/ecoli/data.csv.gz"
     )
-    assert len(DataLoader("aam", source="local", data_dir=paths.REPO / "Data", cache_dir=None).load("ecoli", nrows=2)) == 2
+    assert (
+        len(DataLoader("aam", source="local", data_dir=paths.REPO / "Data", cache_dir=None).load("ecoli", nrows=2)) == 2
+    )
 
 
 @pytest.mark.parametrize("family,payload,target_col,expected_targets", [

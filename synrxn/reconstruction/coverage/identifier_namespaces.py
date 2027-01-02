@@ -17,11 +17,15 @@ import sys
 REPO = Path(__source_file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from synrxn.reconstruction.families.suite import local_path
-DECLARATIONS = {('canonical', 'classification/ecreact'): ('r_id', 'split'), ('canonical', 'yield/uspto_yield'): ('source_record_id', 'upstream_split')}
+
+DECLARATIONS = {('canonical', 'classification/ecreact'): ('r_id', 'split'),
+                ('canonical', 'yield/uspto_yield'): ('source_record_id', 'upstream_split')}
+
 
 def sha(path):
     with path.open('rb') as handle:
         return hashlib.file_digest(handle, 'sha256').hexdigest()
+
 
 def build(quality_path, repo=REPO):
     quality = json.loads(quality_path.read_text())
@@ -47,8 +51,31 @@ def build(quality_path, repo=REPO):
                 bare.add(identifier)
         if count != table['observed_rows']:
             raise ValueError('Source row count changed')
-        results.append({'namespace': table['namespace'], 'key': table['key'], 'path': table['path'], 'source_sha256': table['observed_sha256'], 'rows': count, 'identifier_field': id_field, 'native_namespace_field': namespace_field, 'bare_identifier_repetitions': count - len(bare), 'within_namespace_duplicate_occurrences': duplicates, 'missing_identity_components': missing, 'interpretation': 'Native identifier is partition-local; use the native partition plus identifier as the source-record key. This is not evidence of chemical train/test independence.'})
-    return {'schema': 'synrxn.identifier-namespace-audit.v1', 'source_quality_report_sha256': sha(quality_path), 'auditor_sha256': sha(Path(__source_file__)), 'tables': results, 'status': 'verified' if len(results) == len(DECLARATIONS) and all((not r['within_namespace_duplicate_occurrences'] and (not r['missing_identity_components']) for r in results)) else 'review_required'}
+        results.append({
+            'namespace': table['namespace'],
+            'key': table['key'],
+            'path': table['path'],
+            'source_sha256': table['observed_sha256'],
+            'rows': count,
+            'identifier_field': id_field,
+            'native_namespace_field': namespace_field,
+            'bare_identifier_repetitions': count - len(bare),
+            'within_namespace_duplicate_occurrences': duplicates,
+            'missing_identity_components': missing,
+            'interpretation': (
+                'Native identifier is partition-local; use the native partition plus identifier as the source-record '
+                'key. This is not evidence of chemical train/test independence.'
+            ),
+        })
+    return {
+        'schema': 'synrxn.identifier-namespace-audit.v1', 'source_quality_report_sha256': sha(quality_path),
+        'auditor_sha256': sha(Path(__source_file__)), 'tables': results,
+        'status': 'verified' if len(results) == len(DECLARATIONS) and all(
+            (not r['within_namespace_duplicate_occurrences'] and (not r['missing_identity_components'])
+             for r in results)) else 'review_required'
+    }
+
+
 __configure_runtime(globals(), 'kdd/coverage/identifier_namespaces.py')
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

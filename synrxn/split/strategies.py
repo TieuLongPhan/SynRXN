@@ -98,7 +98,9 @@ def _select_field(records, candidates, description):
     for field in candidates:
         if all(not _missing(row.get(field)) for row in records):
             return field
-    raise ValueError(f"{description} requires complete, audited metadata in one of {tuple(candidates)!r}; none is available")
+    raise ValueError(
+        f"{description} requires complete, audited metadata in one of {tuple(candidates)!r}; none is available"
+    )
 
 
 def _is_membership_field(field):
@@ -209,7 +211,9 @@ def _balanced_assignment(groups, labels, ratios, seed):
 def _ordered_assignment(groups, ratios):
     enabled = [index for index, ratio in enumerate(ratios) if ratio]
     if len(groups) < len(enabled):
-        raise ValueError(f"Only {len(groups)} temporally separable components for {len(enabled)} requested nonempty partitions")
+        raise ValueError(
+            f"Only {len(groups)} temporally separable components for {len(enabled)} requested nonempty partitions"
+        )
     # Select contiguous boundaries nearest the desired cumulative row counts,
     # reserving at least one whole independent component per remaining split.
     total = sum(map(len, groups))
@@ -352,7 +356,13 @@ def make_task_split(
         groups = union.components()
         if strategy == "native":
             _require_field(records, native_field)
-            aliases = {"train": "train", "validation": "validation", "val": "validation", "valid": "validation", "test": "test"}
+            aliases = {
+                "train": "train",
+                "validation": "validation",
+                "val": "validation",
+                "valid": "validation",
+                "test": "test",
+            }
             membership = {}
             for index, row in enumerate(records):
                 if not isinstance(row[native_field], str) or row[native_field] not in aliases:
@@ -362,7 +372,9 @@ def make_task_split(
                 raise ValueError("Native partitions must contain training and test records")
             for group in groups:
                 if len({membership[index] for index in group}) != 1:
-                    raise ValueError("Native partitions split a declared dependence group; source labels cannot be silently repaired")
+                    raise ValueError(
+                        "Native partitions split a declared dependence group; source labels cannot be silently repaired"
+                    )
         else:
             if strategy == "stratified_group" and not label_field:
                 raise ValueError("stratified_group requires a label_field")
@@ -406,7 +418,7 @@ def make_task_split(
                                           *([label_field] if label_field else []))))
     # Hash normalized metadata only; do not pretend this is a source payload hash.
     metadata = [{field: (None if _missing(row.get(field)) else
-                        str(row[field]) if isinstance(row.get(field), (date, datetime)) else row.get(field))
+                         str(row[field]) if isinstance(row.get(field), (date, datetime)) else row.get(field))
                  for field in metadata_fields} for row in records]
     provenance = dict(provenance or {})
     available = sorted({field for candidates in _TRANSFER_FIELDS.values() for field in candidates
@@ -414,16 +426,23 @@ def make_task_split(
     partial_intrinsic = {field: sum(_missing(row.get(field)) for row in records)
                          for field in intrinsic if any(_missing(row.get(field)) for row in records)}
     result = {
-        "schema": "synrxn.task-split.v1", "task_id": task_id,
-        "family_id": protocol.family_id, "strategy": strategy, "seed": seed,
+        "schema": "synrxn.task-split.v1",
+        "task_id": task_id,
+        "family_id": protocol.family_id,
+        "strategy": strategy,
+        "seed": seed,
         "requested_ratios": dict(zip(PARTITIONS, ratios)) if strategy != "native" else None,
-        "indices": indices, "membership": {str(index): membership[index] for index in sorted(membership)},
-        "row_ids": [row[id_field] for row in records], "id_field": id_field,
+        "indices": indices,
+        "membership": {str(index): membership[index] for index in sorted(membership)},
+        "row_ids": [row[id_field] for row in records],
+        "id_field": id_field,
         "counts": {partition: len(positions) for partition, positions in indices.items()},
         "observed_ratios": {partition: len(positions) / len(records) for partition, positions in indices.items()},
-        "group_ids": group_ids, "component_count": len(groups),
+        "group_ids": group_ids,
+        "component_count": len(groups),
         "largest_component": max(map(len, groups)),
-        "declared_group_fields": list(declared), "enforced_intrinsic_fields": intrinsic,
+        "declared_group_fields": list(declared),
+        "enforced_intrinsic_fields": intrinsic,
         "explicit_group_fields": list(explicit_group_fields),
         "selected_transfer_field": transfer,
         "required_independence_unit": {
@@ -437,27 +456,64 @@ def make_task_split(
         "applied_hard_relationships": applied_relationships,
         "unapplied_relationships": len(relationships) - applied_relationships,
         "empty_partitions": [partition for partition in PARTITIONS if not indices[partition]],
-        "excluded_rows": [], "label_summary": label_summary,
+        "excluded_rows": [],
+        "label_summary": label_summary,
         "timestamp_field": timestamp_field if timestamp_values is not None else None,
-        "temporal_ranges": ({partition: [min(timestamp_values[index] for index in positions),
-                                         max(timestamp_values[index] for index in positions)] if positions else None
-                             for partition, positions in indices.items()} if timestamp_values is not None else None),
-        "protocol": protocol.as_dict(), "protocol_sha256": _digest(protocol.as_dict()),
-        "input_metadata_sha256": _digest(metadata), "relationships_sha256": _digest(relationships),
+        "temporal_ranges": (
+            {
+                partition: (
+                    [
+                        min(timestamp_values[index] for index in positions),
+                        max(timestamp_values[index] for index in positions),
+                    ]
+                    if positions
+                    else None
+                )
+                for partition, positions in indices.items()
+            }
+            if timestamp_values is not None
+            else None
+        ),
+        "protocol": protocol.as_dict(),
+        "protocol_sha256": _digest(protocol.as_dict()),
+        "input_metadata_sha256": _digest(metadata),
+        "relationships_sha256": _digest(relationships),
         "source_provenance": provenance,
         "qualification": [
             protocol.qualification,
-            "Only supplied group identifiers and accepted hard relationships are enforced; absent lineage is not inferred.",
-            "A split does not enforce causal feature construction, train-only preprocessing, candidate-library policy or target-specific eligibility.",
-            "Reuse one manifest across task projections; independently splitting different record sets does not ensure cross-task isolation.",
-            "Random diagnostic assignment preserves enforced hard units; it is not an unrestricted row shuffle or evidence of source/chemistry transfer." if strategy == "random_diagnostic" else
-            "Transfer claims are limited to the explicitly enforced group fields; other available fields do not imply disjointness.",
+            (
+                "Only supplied group identifiers and accepted hard relationships are enforced; absent lineage is not"
+                " inferred."
+            ),
+            (
+                "A split does not enforce causal feature construction, train-only preprocessing, candidate-library"
+                " policy or target-specific eligibility."
+            ),
+            (
+                "Reuse one manifest across task projections; independently splitting different record sets does not"
+                " ensure cross-task isolation."
+            ),
+            (
+                "Random diagnostic assignment preserves enforced hard units; it is not an unrestricted row shuffle or"
+                " evidence of source/chemistry transfer."
+                if strategy == "random_diagnostic"
+                else (
+                    "Transfer claims are limited to the explicitly enforced group fields; other available fields do not"
+                    " imply disjointness."
+                )
+            ),
         ],
     }
     if partial_intrinsic:
-        result["qualification"].append("Some intrinsic lineage values are missing; known equal values are grouped but independence for unknown rows is unqualified.")
+        result["qualification"].append(
+            "Some intrinsic lineage values are missing; known equal values are grouped but independence for unknown"
+            " rows is unqualified."
+        )
     if required_resolution in {"explicit_group_fields", "accepted_relationships"}:
-        result["qualification"].append("The caller declares the supplied groups/relationships to cover the required whole unit; semantic completeness requires a source audit.")
+        result["qualification"].append(
+            "The caller declares the supplied groups/relationships to cover the required whole unit; semantic"
+            " completeness requires a source audit."
+        )
     # A reproducible report must itself be serializable (including caller provenance).
     _digest(result)
     return result

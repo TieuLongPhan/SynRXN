@@ -1,0 +1,42 @@
+{
+ "entities": {
+  "eligible_count": 109,
+  "valid_count": 109,
+  "invalid_or_missing_count": 0,
+  "coverage": 1.0,
+  "error_denominator": 109,
+  "denominator_policy": "Missing outputs contribute no recovered labels and remain in eligible counts. Precision/F1/exact match are not scored when unreported labels are unknown.",
+  "observed_recall": 0.6424599280340203,
+  "query_macro_recall": 0.6626435557725041,
+  "true_positives": 1964,
+  "false_positives": 1198,
+  "false_negatives": 1093,
+  "micro_f1": 0.6316127994854478,
+  "macro_f1": 0.6347213802824059,
+  "exact_match": 0.01834862385321101,
+  "false_edit_rate": null,
+  "unchanged_reference_count": 0,
+  "false_edit_denominator": 0,
+  "observed_only": false
+ },
+ "relations": {
+  "eligible_count": 109,
+  "valid_count": 106,
+  "invalid_or_missing_count": 3,
+  "coverage": 0.9724770642201835,
+  "error_denominator": 106,
+  "denominator_policy": "Missing outputs contribute no recovered labels and remain in eligible counts. Precision/F1/exact match are not scored when unreported labels are unknown.",
+  "observed_recall": 0.16938775510204082,
+  "query_macro_recall": 0.18102417734770676,
+  "true_positives": 83,
+  "false_positives": 419,
+  "false_negatives": 407,
+  "micro_f1": 0.16733870967741934,
+  "macro_f1": 0.18488847427765825,
+  "exact_match": 0.06422018348623854,
+  "false_edit_rate": 0.6666666666666666,
+  "unchanged_reference_count": 7,
+  "false_edit_denominator": 6,
+  "observed_only": false
+ }
+}

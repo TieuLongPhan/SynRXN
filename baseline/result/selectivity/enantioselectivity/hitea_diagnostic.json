@@ -1,0 +1,481 @@
+{
+  "SCRN_253": {
+    "known_ingredients": [
+      {
+        "id": "RKB-04031719",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "MEK",
+        "abs_ee_pct": 62.92452347,
+        "ridge": 57.06802620731003,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031720",
+        "agent": "HCl",
+        "solvent": "Acetone",
+        "abs_ee_pct": 70.10124651,
+        "ridge": 64.5644169465688,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031723",
+        "agent": "H3PO4",
+        "solvent": "IPA",
+        "abs_ee_pct": 47.42188887,
+        "ridge": 51.523468512350206,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031725",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "IPA",
+        "abs_ee_pct": 50.93871257,
+        "ridge": 54.830789628584846,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031726",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "MeCN",
+        "abs_ee_pct": 47.17696829,
+        "ridge": 61.220415568789264,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031729",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "THF",
+        "abs_ee_pct": 57.5346721,
+        "ridge": 51.75891999705108,
+        "median": 58.666247365000004
+      },
+      {
+        "id": "RKB-04031730",
+        "agent": "H3PO4",
+        "solvent": "MeCN",
+        "abs_ee_pct": 53.25699737,
+        "ridge": 52.102208848115026,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031731",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "EtOAc",
+        "abs_ee_pct": 56.72795227,
+        "ridge": 55.98132693958895,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031732",
+        "agent": "HCl",
+        "solvent": "THF",
+        "abs_ee_pct": 57.09289496,
+        "ridge": 66.5271922282281,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031733",
+        "agent": "HCl",
+        "solvent": "MEK",
+        "abs_ee_pct": 67.73921653,
+        "ridge": 67.84230192700632,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031734",
+        "agent": "H3PO4",
+        "solvent": "EtOAc",
+        "abs_ee_pct": 51.77780356,
+        "ridge": 53.23041788583408,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031735",
+        "agent": "H3PO4",
+        "solvent": "Acetone",
+        "abs_ee_pct": 51.48610834,
+        "ridge": 57.091528719023515,
+        "median": 58.887135935
+      },
+      {
+        "id": "RKB-04031736",
+        "agent": "HCl",
+        "solvent": "MeCN",
+        "abs_ee_pct": 72.35257077,
+        "ridge": 59.72891315045247,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031737",
+        "agent": "HCl",
+        "solvent": "IPA",
+        "abs_ee_pct": 63.6215144,
+        "ridge": 60.469578471000624,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031739",
+        "agent": "Ethane(SO3H)2",
+        "solvent": "Acetone",
+        "abs_ee_pct": 60.23959977,
+        "ridge": 57.315318673916984,
+        "median": 57.31378353
+      },
+      {
+        "id": "RKB-04031740",
+        "agent": "HCl",
+        "solvent": "EtOAc",
+        "abs_ee_pct": 62.02249412,
+        "ridge": 65.65553075463329,
+        "median": 57.31378353
+      }
+    ],
+    "unseen_ingredient": [
+      {
+        "id": "RKB-04031738",
+        "agent": "HBr",
+        "solvent": "EtOAc",
+        "abs_ee_pct": 64.12989648,
+        "ridge": 57.063012734925366,
+        "median": 57.31378353
+      }
+    ],
+    "scores": {
+      "ridge": {
+        "eligible_count": 16,
+        "valid_count": 16,
+        "invalid_or_missing_count": 0,
+        "coverage": 1.0,
+        "error_denominator": 16,
+        "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+        "unit": "ee percentage points",
+        "mae": 5.0022453381528535,
+        "rmse": 6.339283256997407,
+        "r2": 0.29211347898989104,
+        "spearman": 0.5088235294117647,
+        "direction_accuracy": null,
+        "direction_denominator": 0,
+        "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+      },
+      "median": {
+        "eligible_count": 16,
+        "valid_count": 16,
+        "invalid_or_missing_count": 0,
+        "coverage": 1.0,
+        "error_denominator": 16,
+        "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+        "unit": "ee percentage points",
+        "mae": 7.1346260859375,
+        "rmse": 8.209406480783244,
+        "r2": -0.1871534180256973,
+        "spearman": -0.8911327886790068,
+        "direction_accuracy": null,
+        "direction_denominator": 0,
+        "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+      }
+    }
+  },
+  "SCRN_325": {
+    "known_ingredients": [
+      {
+        "id": "RKB-03557780",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "THF",
+        "abs_ee_pct": 0.0,
+        "ridge": 22.464921212158725,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557781",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "Acetone",
+        "abs_ee_pct": 0.0,
+        "ridge": 19.89327717739682,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557782",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "MeCN",
+        "abs_ee_pct": 0.0,
+        "ridge": 27.332049168206346,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557783",
+        "agent": "CS(=O)(=O)O",
+        "solvent": "THF",
+        "abs_ee_pct": 14.61373386,
+        "ridge": 24.730552347048295,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557784",
+        "agent": "CS(=O)(=O)O",
+        "solvent": "Acetone",
+        "abs_ee_pct": 12.70053084,
+        "ridge": 22.861514370434087,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557785",
+        "agent": "O=P(O)(O)O",
+        "solvent": "IPA",
+        "abs_ee_pct": 15.36782863,
+        "ridge": 45.10242448649206,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557786",
+        "agent": "O=S(=O)(O)c1ccccc1",
+        "solvent": "THF",
+        "abs_ee_pct": 29.70401366,
+        "ridge": 42.58057721795443,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557787",
+        "agent": "Cl",
+        "solvent": "Acetone",
+        "abs_ee_pct": 22.14174834,
+        "ridge": 31.985477999799247,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557788",
+        "agent": "O=P(O)(O)O",
+        "solvent": "MeCN",
+        "abs_ee_pct": 46.17162929,
+        "ridge": 26.07205937630159,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557789",
+        "agent": "Br",
+        "solvent": "THF",
+        "abs_ee_pct": 44.35278422,
+        "ridge": 29.511007419873025,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557790",
+        "agent": "CS(=O)(=O)O",
+        "solvent": "MeCN",
+        "abs_ee_pct": 21.17765273,
+        "ridge": 27.084759904480887,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557791",
+        "agent": "Cl",
+        "solvent": "IPA",
+        "abs_ee_pct": 31.41485662,
+        "ridge": 43.82353287571352,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557792",
+        "agent": "O=P(O)(O)O",
+        "solvent": "THF",
+        "abs_ee_pct": 31.79950639,
+        "ridge": 26.474709816920626,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557793",
+        "agent": "Cl",
+        "solvent": "THF",
+        "abs_ee_pct": 33.5885971,
+        "ridge": 30.026573574026035,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557794",
+        "agent": "O=P(O)(O)O",
+        "solvent": "Acetone",
+        "abs_ee_pct": 30.07121278,
+        "ridge": 24.536773439158726,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557795",
+        "agent": "Cl",
+        "solvent": "MeCN",
+        "abs_ee_pct": 35.4542117,
+        "ridge": 34.26874233850244,
+        "median": 35.542229160000005
+      },
+      {
+        "id": "RKB-03557796",
+        "agent": "O=S(=O)(O)c1ccccc1",
+        "solvent": "IPA",
+        "abs_ee_pct": 39.91338829,
+        "ridge": 51.40547727851329,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557797",
+        "agent": "O=P(O)(O)O",
+        "solvent": "EtOH",
+        "abs_ee_pct": 37.49586122,
+        "ridge": 58.18238494073016,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557798",
+        "agent": "O=S(=O)(O)c1ccccc1",
+        "solvent": "MeCN",
+        "abs_ee_pct": 46.43111886,
+        "ridge": 40.855571243418346,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557799",
+        "agent": "Br",
+        "solvent": "Acetone",
+        "abs_ee_pct": 27.44607559,
+        "ridge": 33.138489882777776,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557800",
+        "agent": "O=S(=O)(O)c1ccccc1",
+        "solvent": "Acetone",
+        "abs_ee_pct": 48.52723238,
+        "ridge": 32.38546648626695,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557801",
+        "agent": "Br",
+        "solvent": "MeCN",
+        "abs_ee_pct": 29.75321462,
+        "ridge": 39.731310895920636,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557802",
+        "agent": "Br",
+        "solvent": "EtOH",
+        "abs_ee_pct": 38.33009012,
+        "ridge": 65.51566715134919,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557803",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "IPA",
+        "abs_ee_pct": 31.21698628,
+        "ridge": 23.62145906706348,
+        "median": 36.47503646
+      },
+      {
+        "id": "RKB-03557804",
+        "agent": "CS(=O)(=O)O",
+        "solvent": "IPA",
+        "abs_ee_pct": 40.10665632,
+        "ridge": 27.419671092894433,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557805",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "EtOH",
+        "abs_ee_pct": 54.39644129,
+        "ridge": 36.31589796730159,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557806",
+        "agent": "Br",
+        "solvent": "IPA",
+        "abs_ee_pct": 60.58967258,
+        "ridge": 36.160247845444445,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557807",
+        "agent": "Cl",
+        "solvent": "EtOH",
+        "abs_ee_pct": 71.04561395,
+        "ridge": 49.64506918563212,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557808",
+        "agent": "CS(=O)(=O)O",
+        "solvent": "EtOH",
+        "abs_ee_pct": 49.75733452,
+        "ridge": 45.27792912013023,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557809",
+        "agent": "O=S(=O)(O)c1ccccc1",
+        "solvent": "EtOH",
+        "abs_ee_pct": 76.13649164,
+        "ridge": 58.59525229988063,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557810",
+        "agent": "O=P(O)(O)O",
+        "solvent": "MeOH",
+        "abs_ee_pct": 99.42696816,
+        "ridge": 77.78255704398552,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557811",
+        "agent": "O=S(=O)(O)O",
+        "solvent": "MeOH",
+        "abs_ee_pct": 94.46061307,
+        "ridge": 62.67884495289855,
+        "median": 34.5214044
+      },
+      {
+        "id": "RKB-03557812",
+        "agent": "Br",
+        "solvent": "MeOH",
+        "abs_ee_pct": 98.98860567,
+        "ridge": 86.74655827224638,
+        "median": 34.5214044
+      }
+    ],
+    "unseen_ingredient": [],
+    "scores": {
+      "ridge": {
+        "eligible_count": 33,
+        "valid_count": 33,
+        "invalid_or_missing_count": 0,
+        "coverage": 1.0,
+        "error_denominator": 33,
+        "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+        "unit": "ee percentage points",
+        "mae": 14.54305175900092,
+        "rmse": 16.66543517651191,
+        "r2": 0.571082772456659,
+        "spearman": 0.6639920130385601,
+        "direction_accuracy": null,
+        "direction_denominator": 0,
+        "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+      },
+      "median": {
+        "eligible_count": 33,
+        "valid_count": 33,
+        "invalid_or_missing_count": 0,
+        "coverage": 1.0,
+        "error_denominator": 33,
+        "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+        "unit": "ee percentage points",
+        "mae": 19.590323471515152,
+        "rmse": 26.517243592928647,
+        "r2": -0.08591774272319341,
+        "spearman": -0.879343020190182,
+        "direction_accuracy": null,
+        "direction_denominator": 0,
+        "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+      }
+    }
+  }
+}

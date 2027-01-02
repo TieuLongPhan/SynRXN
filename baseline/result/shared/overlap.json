@@ -1,0 +1,57 @@
+{
+  "release": "1.5.0",
+  "anchor_table": 3,
+  "sources": [
+    {
+      "table": 3,
+      "name": "EnzymeMap atom mapping",
+      "rows": 47974,
+      "sha256": "303e6638819a008f1442291443459795e9bb40b3cdea9e9da01732d05f20b807"
+    },
+    {
+      "table": 1,
+      "name": "BRENDA balanced atom mappings",
+      "rows": 3138,
+      "sha256": "dad050fba14ab6160480e6802cf81fc82ea3a70e1ccb1af9d251796cd7374580"
+    },
+    {
+      "table": 2,
+      "name": "EHreact atom mappings",
+      "rows": 939,
+      "sha256": "e085217180f396ad519eeaadf7602d39c7c374e5591b95bde85c0d8b57402124"
+    },
+    {
+      "table": 72,
+      "name": "ECReact classification",
+      "rows": 185734,
+      "sha256": "c730e5bd196dc69b5ebc421cce37010162f7e129f149b28196f0069ee242bdcd"
+    }
+  ],
+  "match": "Sort the dot-separated molecules on each side of rxn. Preserve direction, multiplicity and the exact SMILES text of each molecule.",
+  "meaning": "A shared reaction is a distinct matching pair of input sides. Counts include all splits. Equal inputs do not prove that assays, labels or source records are identical. Different SMILES for the same structure can be missed.",
+  "comparisons": [
+    {
+      "other_table": 1,
+      "shared_reactions": 1072,
+      "rows_in_3": 1086,
+      "rows_in_other": 1072
+    },
+    {
+      "other_table": 2,
+      "shared_reactions": 47,
+      "rows_in_3": 47,
+      "rows_in_other": 47
+    },
+    {
+      "other_table": 72,
+      "shared_reactions": 311,
+      "rows_in_3": 314,
+      "rows_in_other": 579
+    }
+  ],
+  "union": {
+    "shared_reactions": 1387,
+    "rows_in_3": 1404
+  },
+  "counting": "Count each matching row once per table. A table 3 row can match multiple tables. The union counts that row once."
+}

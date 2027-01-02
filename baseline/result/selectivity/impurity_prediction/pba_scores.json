@@ -1,0 +1,50 @@
+{
+  "Random forest": {
+    "eligible_count": 756,
+    "valid_count": 756,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 756,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "unit": "percentage points",
+    "mae": 1.0194024829536705,
+    "rmse": 1.3725028598924682,
+    "r2": 0.6215522608223204,
+    "spearman": 0.7657636853358561,
+    "direction_accuracy": null,
+    "direction_denominator": 0,
+    "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+  },
+  "Ridge": {
+    "eligible_count": 756,
+    "valid_count": 756,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 756,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "unit": "percentage points",
+    "mae": 1.8040042359074058,
+    "rmse": 2.1954137340350615,
+    "r2": 0.03169504892333763,
+    "spearman": 0.17928112586946207,
+    "direction_accuracy": null,
+    "direction_denominator": 0,
+    "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+  },
+  "Training median": {
+    "eligible_count": 756,
+    "valid_count": 756,
+    "invalid_or_missing_count": 0,
+    "coverage": 1.0,
+    "error_denominator": 756,
+    "denominator_policy": "The eligible population is fixed. Numerical errors use valid outputs; report coverage alongside errors.",
+    "unit": "percentage points",
+    "mae": 1.8450053928386243,
+    "rmse": 2.269435423557835,
+    "r2": -0.03470145059645868,
+    "spearman": -0.13385810930577755,
+    "direction_accuracy": null,
+    "direction_denominator": 0,
+    "undefined_policy": "R2 requires nonconstant references and at least two valid outputs; Spearman requires nonconstant ranks. Undefined metrics are None."
+  }
+}

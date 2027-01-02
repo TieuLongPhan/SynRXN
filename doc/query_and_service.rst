@@ -409,7 +409,7 @@ endpoints and serve the built Sphinx documentation from one port::
     ./run_server.sh --db synrxn.duckdb
 
 Open ``http://127.0.0.1:8000/`` for the interactive database explorer (table
-and panel filtering, live row search, 2D RDKit reaction depictions, CSV/JSON
+and panel filtering, live row search, 2D reaction drawings, CSV/JSON
 export and Python/SQL code generation), ``http://127.0.0.1:8000/docs/`` for
 this documentation manual, and ``http://127.0.0.1:8000/api/docs`` for the
 API reference, where each endpoint can be tried. Swagger is at ``/api/swagger``. ``/api`` remains available as an alias for ``/api/v1``.
@@ -423,11 +423,14 @@ workflow does not recompute scores, so a submitted result stays marked as submit
 until a maintainer reruns it. The explorer page *Leaderboard guidelines* lists the
 fields and a template.
 
-An opened record and the example on the opening page are drawn by the public `CDK Depict
-<https://www.simolecule.com/cdkdepict/depict.html>`_ service, which receives the
-displayed SMILES. Tick *Use local RDKit* in the record pane to keep drawing on
-your own server. Thumbnails always use local RDKit, which also takes over when
-CDK Depict is unavailable.
+The *Structure* column, an opened record and the example on the opening page are drawn
+by the public `CDK Depict <https://www.simolecule.com/cdkdepict/depict.html>`_ service,
+which receives the displayed SMILES. Tick *Use local RDKit* in the record pane to keep
+drawing on your own server. Local RDKit also draws the small examples in the dataset
+list, and takes over when CDK Depict is unavailable. In the *Structure* column, CDK
+Depict abbreviates common groups and reagents, and reactions with more than six
+molecules leave out those that are the same on both sides and state how many. The
+opened record shows the full reaction.
 
 .. _compatibility-file-access:
 

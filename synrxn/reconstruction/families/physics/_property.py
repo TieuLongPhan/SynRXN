@@ -62,7 +62,11 @@ Subset:
 """
 from __future__ import annotations
 from synrxn.reconstruction.paths import historical_file as __historical_file
-from synrxn.reconstruction.provenance.compat import configure_runtime as __configure_runtime, _io_path as __synrxn_io_path
+from synrxn.reconstruction.provenance.compat import (
+    configure_runtime as __configure_runtime,
+    _io_path as __synrxn_io_path,
+)
+
 __source_file__ = __historical_file('script/build_property_dataset.py')
 import argparse
 import csv
@@ -76,7 +80,7 @@ import tempfile
 import time
 import zipfile
 from synrxn.reconstruction.paths import HistoricalPath as Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, Union
 import numpy as np
 import pandas as pd
 import requests
@@ -90,16 +94,23 @@ try:
 except Exception:
     save_df_gz = None
 
+
 def _fallback_save_df_gz(df: pd.DataFrame, out_path: str | Path) -> None:
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False, compression='gzip')
 
+
 def _get_saver():
     return save_df_gz or _fallback_save_df_gz
-from typing import Union, Iterable
 
-def curate_reactions(data: Union[str, Path, pd.DataFrame], *, data_name: str, rxn_col: str, target_cols: Union[str, Iterable[str]], split_col: Optional[Union[str, Iterable[str]]]=None, r_id_col: str='R-id', index_base: int=0, index_zero_pad: Optional[int]=None, keep_other_columns: bool=False, inplace: bool=False, out_csv: Optional[Union[str, Path]]=None, encoding: str='utf-8', check_unique_rid: bool=True, verbose: bool=False) -> pd.DataFrame:
+
+def curate_reactions(data: Union[str, Path,
+                                 pd.DataFrame], *, data_name: str, rxn_col: str, target_cols: Union[str, Iterable[str]],
+                     split_col: Optional[Union[str, Iterable[str]]] = None, r_id_col: str = 'R-id', index_base: int = 0,
+                     index_zero_pad: Optional[int] = None, keep_other_columns: bool = False, inplace: bool = False,
+                     out_csv: Optional[Union[str, Path]] = None, encoding: str = 'utf-8', check_unique_rid: bool = True,
+                     verbose: bool = False) -> pd.DataFrame:
     if isinstance(data, (str, Path)):
         df_in = pd.read_csv(__synrxn_io_path(data), encoding=encoding)
         orig_is_df = False
@@ -163,6 +174,7 @@ def curate_reactions(data: Union[str, Path, pd.DataFrame], *, data_name: str, rx
         return orig_df
     return result
 
+
 def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     """
     Add 'r_id' column of the form '{prefix}_{index+1}' if not present.
@@ -174,7 +186,10 @@ def _add_r_id_column(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     out.insert(0, 'r_id', [f'{prefix}_{i + 1}' for i in range(len(out))])
     out.drop(columns=['R-id'], inplace=True)
     return out
+
+
 B97XD3_URL = 'https://zenodo.org/records/3715478/files/b97d3.csv?download=1'
+
 
 def build_b97xd3(name: str, src: str, out_path: str | Path, *, dry_run: bool) -> Dict[str, Any]:
     saver = _get_saver()
@@ -194,7 +209,8 @@ def build_b97xd3(name: str, src: str, out_path: str | Path, *, dry_run: bool) ->
             return f'{r}>>{p}'
         df['rxn'] = df.apply(lambda row: combine(row['rsmi'], row['psmi']), axis=1)
         logger.info('[%s] Curating reactions', name)
-        curated = curate_reactions(df, data_name='b97xd3', rxn_col='rxn', target_cols=['ea', 'dh'], split_col=None, index_base=1, keep_other_columns=False)
+        curated = curate_reactions(df, data_name='b97xd3', rxn_col='rxn', target_cols=['ea', 'dh'], split_col=None,
+                                   index_base=1, keep_other_columns=False)
         curated = curated.dropna(subset=['rxn', 'ea', 'dh'])
         curated = curated.rename(columns={'rxn': 'aam'})
         curated = _add_r_id_column(curated, prefix=name)
@@ -213,11 +229,18 @@ def build_b97xd3(name: str, src: str, out_path: str | Path, *, dry_run: bool) ->
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s
+    }
+
+
 SNAR_ZIP_URL = 'https://www.rsc.org/suppdata/d0/sc/d0sc04896h/d0sc04896h2.zip'
 SNAR_TARGET_BASENAME = 'SNAR_reaction_dataset_SI.csv'
 
-def fetch_snar_df(url: str=SNAR_ZIP_URL, target_basename: str=SNAR_TARGET_BASENAME, timeout: int=30) -> pd.DataFrame:
+
+def fetch_snar_df(url: str = SNAR_ZIP_URL, target_basename: str = SNAR_TARGET_BASENAME,
+                  timeout: int = 30) -> pd.DataFrame:
     encodings_default = ['cp1252', 'latin1', 'iso-8859-1', 'utf-8', 'utf-16']
     with tempfile.TemporaryDirectory() as td:
         zip_path = os.path.join(td, 'archive.zip')
@@ -241,7 +264,8 @@ def fetch_snar_df(url: str=SNAR_ZIP_URL, target_basename: str=SNAR_TARGET_BASENA
                         break
             if candidate is None:
                 sample = names[:40]
-                raise FileNotFoundError(f'Could not find a file matching {target_basename!r} inside the ZIP. Sample entries: {sample}')
+                raise FileNotFoundError(
+                    f'Could not find a file matching {target_basename!r} inside the ZIP. Sample entries: {sample}')
             raw_bytes = z.read(candidate)
             sample_bytes = raw_bytes[:200000]
             detected_enc = None
@@ -285,7 +309,10 @@ def fetch_snar_df(url: str=SNAR_ZIP_URL, target_basename: str=SNAR_TARGET_BASENA
                 df = pd.read_csv(io.StringIO(text), delimiter=delim)
                 return df
             except Exception as final_e:
-                raise RuntimeError(f'Failed to parse CSV inside ZIP with multiple encodings and fallbacks. Last parsing error: {last_exc!r}. Final error: {final_e!r}') from final_e
+                raise RuntimeError(
+                    f'Failed to parse CSV inside ZIP with multiple encodings and fallbacks. Last parsing error: '
+                    f'{last_exc!r}. Final error: {final_e!r}') from final_e
+
 
 def build_snar(name: str, src: str, out_path: str | Path, *, dry_run: bool) -> Dict[str, Any]:
     """SnAr keeps output column name 'rxn' (non-atom-mapped)."""
@@ -302,7 +329,8 @@ def build_snar(name: str, src: str, out_path: str | Path, *, dry_run: bool) -> D
             raise KeyError("Expected column 'Activation Free Energy (kcalmol-1)' in SnAr data.")
         df['ea'] = df['Activation Free Energy (kcalmol-1)']
         logger.info('[%s] Curating SnAr reactions', name)
-        curated = curate_reactions(df, data_name='snar', rxn_col='Reaction SMILES', target_cols='ea', split_col=None, index_base=1, keep_other_columns=False)
+        curated = curate_reactions(df, data_name='snar', rxn_col='Reaction SMILES', target_cols='ea', split_col=None,
+                                   index_base=1, keep_other_columns=False)
         curated = curated.dropna(subset=['rxn', 'ea'])
         curated = _add_r_id_column(curated, prefix=name)
         processed_count = len(curated)
@@ -320,12 +348,19 @@ def build_snar(name: str, src: str, out_path: str | Path, *, dry_run: bool) -> D
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s
+    }
+
+
 E2SN2_URL = 'https://raw.githubusercontent.com/hesther/reactiondatabase/refs/heads/main/data/e2sn2.csv'
 RAD6RE_URL = 'https://github.com/hesther/reactiondatabase/raw/refs/heads/main/data/rad6re.csv'
 LOGRATE_URL = 'https://raw.githubusercontent.com/hesther/reactiondatabase/refs/heads/main/data/lograte.csv'
 
-def build_simple_property_csv(name: str, src: str, out_path: str | Path, *, rxn_col: str, target_cols: Union[str, List[str]], dry_run: bool) -> Dict[str, Any]:
+
+def build_simple_property_csv(name: str, src: str, out_path: str | Path, *, rxn_col: str,
+                              target_cols: Union[str, List[str]], dry_run: bool) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -336,7 +371,8 @@ def build_simple_property_csv(name: str, src: str, out_path: str | Path, *, rxn_
         logger.info('[%s] Loading CSV from %s', name, src)
         df = pd.read_csv(src)
         logger.info('[%s] Curating reactions', name)
-        curated = curate_reactions(df, data_name=name, rxn_col=rxn_col, target_cols=target_cols, split_col=None, index_base=1, keep_other_columns=False)
+        curated = curate_reactions(df, data_name=name, rxn_col=rxn_col, target_cols=target_cols, split_col=None,
+                                   index_base=1, keep_other_columns=False)
         tcols = [target_cols] if isinstance(target_cols, str) else list(target_cols)
         curated = curated.dropna(subset=['rxn'] + tcols)
         curated = curated.rename(columns={'rxn': 'aam'})
@@ -356,9 +392,15 @@ def build_simple_property_csv(name: str, src: str, out_path: str | Path, *, rxn_
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': src, 'out': str(out_path), 'status': status, 'message': message, 'input_size': None,
+        'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s
+    }
+
+
 PHOSPHATASE_CSV = 'https://github.com/hesther/reactiondatabase/raw/refs/heads/main/data/phosphatase.csv'
 PHOSPHATASE_ONEHOT = 'https://github.com/hesther/reactiondatabase/raw/refs/heads/main/data/phosphatase_onehotenzyme.csv'
+
 
 def add_array_column(df: pd.DataFrame, arr: Any, col_name: str) -> pd.DataFrame:
     arr_np = np.asarray(arr)
@@ -376,7 +418,9 @@ def add_array_column(df: pd.DataFrame, arr: Any, col_name: str) -> pd.DataFrame:
     new_df[col_name] = values
     return new_df
 
-def build_phosphatase(name: str, src_main: str, src_onehot: str, out_path: str | Path, *, dry_run: bool) -> Dict[str, Any]:
+
+def build_phosphatase(name: str, src_main: str, src_onehot: str, out_path: str | Path, *,
+                      dry_run: bool) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -391,7 +435,8 @@ def build_phosphatase(name: str, src_main: str, src_onehot: str, out_path: str |
         logger.info('[%s] Adding onehot column', name)
         phosph = add_array_column(phosph, po.values, col_name='onehot')
         logger.info('[%s] Curating phosphatase reactions', name)
-        curated = curate_reactions(phosph, data_name='phosphatase', rxn_col='AAM', target_cols='Conversion', split_col='onehot', index_base=1, keep_other_columns=False)
+        curated = curate_reactions(phosph, data_name='phosphatase', rxn_col='AAM', target_cols='Conversion',
+                                   split_col='onehot', index_base=1, keep_other_columns=False)
         curated = curated.dropna(subset=['rxn', 'Conversion'])
         curated = curated.rename(columns={'rxn': 'aam'})
         curated = _add_r_id_column(curated, prefix=name)
@@ -410,14 +455,24 @@ def build_phosphatase(name: str, src_main: str, src_onehot: str, out_path: str |
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': f'{src_main} + {src_onehot}', 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
+    return {
+        'name': name, 'src': f'{src_main} + {src_onehot}', 'out': str(out_path), 'status': status, 'message': message,
+        'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run),
+        'time_s': time_s
+    }
+
+
 CHEMPROP_ZENODO_URL = 'https://zenodo.org/records/10078142/files/data.tar.gz?download=1'
 CHEMPROP_TARGETS = ['barriers_e2', 'barriers_sn2', 'barriers_cycloadd', 'barriers_rdb7', 'barriers_rgd1']
+
 
 def _normalize_token(s: str) -> str:
     return re.sub('[^0-9a-z]', '_', s.lower())
 
-def stream_extract_selected_from_targz_safe(url: str, targets: List[str], dest_dir: str='chemprop_zenodo', timeout: int=1000, max_no_progress: int=100000, min_matches_per_target: int=1) -> Dict[str, List[Path]]:
+
+def stream_extract_selected_from_targz_safe(url: str, targets: List[str], dest_dir: str = 'chemprop_zenodo',
+                                            timeout: int = 1000, max_no_progress: int = 100000,
+                                            min_matches_per_target: int = 1) -> Dict[str, List[Path]]:
     """
     Stream-download a .tar.gz and extract only members matching tokens in `targets`.
     """
@@ -505,16 +560,19 @@ def stream_extract_selected_from_targz_safe(url: str, targets: List[str], dest_d
         print(f"Target '{target_map[nt]}' -> extracted {len(extracted_by_target[nt])} item(s).")
     return extracted_by_target
 
-def ensure_chemprop_extracted(root: str='chemprop_zenodo') -> None:
+
+def ensure_chemprop_extracted(root: str = 'chemprop_zenodo') -> None:
     root_path = Path(root)
     needed_dirs = [root_path / 'data' / t for t in CHEMPROP_TARGETS]
     if all((d.exists() for d in needed_dirs)):
         logger.info('Chemprop barriers already extracted under %s', root_path)
         return
     logger.info('Extracting chemprop barriers from Zenodo into %s', root_path)
-    stream_extract_selected_from_targz_safe(CHEMPROP_ZENODO_URL, CHEMPROP_TARGETS, dest_dir=root, timeout=1000, min_matches_per_target=1)
+    stream_extract_selected_from_targz_safe(CHEMPROP_ZENODO_URL, CHEMPROP_TARGETS, dest_dir=root, timeout=1000,
+                                            min_matches_per_target=1)
 
-def _try_read_csv(path: Path, encodings: Optional[List[str]]=None, **pd_kwargs) -> pd.DataFrame:
+
+def _try_read_csv(path: Path, encodings: Optional[List[str]] = None, **pd_kwargs) -> pd.DataFrame:
     if encodings is None:
         encodings = ['utf-8', 'cp1252', 'latin1', 'iso-8859-1', 'utf-16']
     raw = path.read_bytes()
@@ -530,7 +588,11 @@ def _try_read_csv(path: Path, encodings: Optional[List[str]]=None, **pd_kwargs) 
     except Exception as final_e:
         raise RuntimeError(f'Failed to read CSV {path!s}. Last error: {last_exc!r}; final attempt: {final_e!r}')
 
-def combine_barriers_split(base_dir: str, patterns_split: Optional[List[tuple]]=None, encodings: Optional[List[str]]=None, verbose: bool=True, save: bool=False, out_csv: str='combined.csv', return_splits: bool=False) -> pd.DataFrame | Tuple[pd.DataFrame, Dict[str, pd.DataFrame]]:
+
+def combine_barriers_split(base_dir: str, patterns_split: Optional[List[tuple]] = None,
+                           encodings: Optional[List[str]] = None, verbose: bool = True, save: bool = False,
+                           out_csv: str = 'combined.csv',
+                           return_splits: bool = False) -> pd.DataFrame | Tuple[pd.DataFrame, Dict[str, pd.DataFrame]]:
     """
     Combine train/val/test CSVs under base_dir into one DataFrame with a 'split' column.
     """
@@ -595,11 +657,16 @@ def combine_barriers_split(base_dir: str, patterns_split: Optional[List[tuple]]=
     if verbose:
         print(f'Combined {files_used} file(s) -> {combined.shape[0]} rows, {combined.shape[1]} cols')
     if return_splits:
-        per_split = {k: pd.concat(v, ignore_index=True, sort=False) if v else pd.DataFrame() for k, v in split_frames.items()}
+        per_split = {
+            k: pd.concat(v, ignore_index=True, sort=False) if v else pd.DataFrame()
+            for k, v in split_frames.items()
+        }
         return (combined, per_split)
     return combined
 
-def build_barrier_dataset(name: str, barrier_key: str, out_path: str | Path, *, rxn_col: str, target_cols: Union[str, List[str]], dry_run: bool) -> Dict[str, Any]:
+
+def build_barrier_dataset(name: str, barrier_key: str, out_path: str | Path, *, rxn_col: str,
+                          target_cols: Union[str, List[str]], dry_run: bool) -> Dict[str, Any]:
     saver = _get_saver()
     out_path = Path(out_path)
     status = 'failed'
@@ -612,7 +679,8 @@ def build_barrier_dataset(name: str, barrier_key: str, out_path: str | Path, *, 
         logger.info('[%s] Combining barrier CSVs from %s', name, base_dir)
         df = combine_barriers_split(base_dir, verbose=False)
         logger.info('[%s] Curating barrier reactions', name)
-        curated = curate_reactions(df, data_name=name, rxn_col=rxn_col, target_cols=target_cols, split_col='split', index_base=1, keep_other_columns=False)
+        curated = curate_reactions(df, data_name=name, rxn_col=rxn_col, target_cols=target_cols, split_col='split',
+                                   index_base=1, keep_other_columns=False)
         tcols = [target_cols] if isinstance(target_cols, str) else list(target_cols)
         curated = curated.dropna(subset=['rxn'] + tcols)
         curated = curated.rename(columns={'rxn': 'aam'})
@@ -632,8 +700,43 @@ def build_barrier_dataset(name: str, barrier_key: str, out_path: str | Path, *, 
     time_s = round(end - start, 3)
     if len(message) > 400:
         message = message[:400] + '...(truncated)'
-    return {'name': name, 'src': f'chemprop barriers ({barrier_key})', 'out': str(out_path), 'status': status, 'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success' and (not dry_run), 'time_s': time_s}
-DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {'b97xd3': {'kind': 'b97xd3', 'src': B97XD3_URL, 'out': 'Data/property/b97xd3.csv.gz'}, 'snar': {'kind': 'snar', 'src': SNAR_ZIP_URL, 'out': 'Data/property/snar.csv.gz'}, 'e2sn2': {'kind': 'simple', 'src': E2SN2_URL, 'out': 'Data/property/e2sn2.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'ea'}, 'rad6re': {'kind': 'simple', 'src': RAD6RE_URL, 'out': 'Data/property/rad6re.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'dh'}, 'lograte': {'kind': 'simple', 'src': LOGRATE_URL, 'out': 'Data/property/lograte.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'lograte'}, 'phosphatase': {'kind': 'phosphatase', 'src_main': PHOSPHATASE_CSV, 'src_onehot': PHOSPHATASE_ONEHOT, 'out': 'Data/property/phosphatase.csv.gz'}, 'e2': {'kind': 'barrier', 'barrier_key': 'barriers_e2', 'out': 'Data/property/e2.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'ea'}, 'sn2': {'kind': 'barrier', 'barrier_key': 'barriers_sn2', 'out': 'Data/property/sn2.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'ea'}, 'rdb7': {'kind': 'barrier', 'barrier_key': 'barriers_rdb7', 'out': 'Data/property/rdb7.csv.gz', 'rxn_col': 'smiles', 'target_cols': 'ea'}, 'cycloadd': {'kind': 'barrier', 'barrier_key': 'barriers_cycloadd', 'out': 'Data/property/cycloadd.csv.gz', 'rxn_col': 'rxn_smiles', 'target_cols': ['G_act', 'G_r']}, 'rgd1': {'kind': 'barrier', 'barrier_key': 'barriers_rgd1', 'out': 'Data/property/rgd1.csv.gz', 'rxn_col': 'smiles', 'target_cols': 'ea'}}
+    return {
+        'name': name, 'src': f'chemprop barriers ({barrier_key})', 'out': str(out_path), 'status': status,
+        'message': message, 'input_size': None, 'processed_items': processed_count, 'saved': status == 'success'
+        and (not dry_run), 'time_s': time_s
+    }
+
+
+DEFAULT_CONFIG: Dict[str, Dict[str, Any]] = {
+    'b97xd3': {'kind': 'b97xd3', 'src': B97XD3_URL, 'out': 'Data/property/b97xd3.csv.gz'},
+    'snar': {'kind': 'snar', 'src': SNAR_ZIP_URL, 'out': 'Data/property/snar.csv.gz'}, 'e2sn2': {
+        'kind': 'simple', 'src': E2SN2_URL, 'out': 'Data/property/e2sn2.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'ea'
+    }, 'rad6re': {
+        'kind': 'simple', 'src': RAD6RE_URL, 'out': 'Data/property/rad6re.csv.gz', 'rxn_col': 'AAM', 'target_cols': 'dh'
+    }, 'lograte': {
+        'kind': 'simple', 'src': LOGRATE_URL, 'out': 'Data/property/lograte.csv.gz', 'rxn_col': 'AAM',
+        'target_cols': 'lograte'
+    }, 'phosphatase': {
+        'kind': 'phosphatase', 'src_main': PHOSPHATASE_CSV, 'src_onehot': PHOSPHATASE_ONEHOT,
+        'out': 'Data/property/phosphatase.csv.gz'
+    }, 'e2': {
+        'kind': 'barrier', 'barrier_key': 'barriers_e2', 'out': 'Data/property/e2.csv.gz', 'rxn_col': 'AAM',
+        'target_cols': 'ea'
+    }, 'sn2': {
+        'kind': 'barrier', 'barrier_key': 'barriers_sn2', 'out': 'Data/property/sn2.csv.gz', 'rxn_col': 'AAM',
+        'target_cols': 'ea'
+    }, 'rdb7': {
+        'kind': 'barrier', 'barrier_key': 'barriers_rdb7', 'out': 'Data/property/rdb7.csv.gz', 'rxn_col': 'smiles',
+        'target_cols': 'ea'
+    }, 'cycloadd': {
+        'kind': 'barrier', 'barrier_key': 'barriers_cycloadd', 'out': 'Data/property/cycloadd.csv.gz',
+        'rxn_col': 'rxn_smiles', 'target_cols': ['G_act', 'G_r']
+    }, 'rgd1': {
+        'kind': 'barrier', 'barrier_key': 'barriers_rgd1', 'out': 'Data/property/rgd1.csv.gz', 'rxn_col': 'smiles',
+        'target_cols': 'ea'
+    }
+}
+
 
 def _print_summary_table(results: List[Dict[str, Any]]) -> None:
     cols = ['name', 'status', 'processed_items', 'saved', 'out', 'time_s', 'message']
@@ -648,17 +751,23 @@ def _print_summary_table(results: List[Dict[str, Any]]) -> None:
     except Exception:
         print(df[cols].to_string(index=False))
 
+
 def parse_args():
     p = argparse.ArgumentParser(description='Build property datasets (b97xd3, SnAr, E2SN2, etc.)')
-    p.add_argument('--entries', help='Comma-separated subset of datasets to build (default: all). Choices: ' + ','.join(DEFAULT_CONFIG.keys()))
+    p.add_argument(
+        '--entries',
+        help='Comma-separated subset of datasets to build (default: all). Choices: ' + ','.join(DEFAULT_CONFIG.keys()))
     p.add_argument('--dry-run', action='store_true', help='Do everything except saving files.')
     p.add_argument('--log-level', default='INFO', help='Logging level (DEBUG/INFO/WARNING/ERROR).')
-    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/property_summary.csv.gz', help='Path to write summary CSV (gzipped).')
+    p.add_argument('--summary-out', default='.cache/synrxn/runs/builders/property_summary.csv.gz',
+                   help='Path to write summary CSV (gzipped).')
     return p.parse_args()
+
 
 def main():
     args = parse_args()
-    logging.basicConfig(level=getattr(args, 'log_level', 'INFO').upper(), format='%(asctime)s %(levelname)s - %(message)s')
+    logging.basicConfig(level=getattr(args, 'log_level', 'INFO').upper(),
+                        format='%(asctime)s %(levelname)s - %(message)s')
     logger.info('build_property_dataset starting')
     cfg = DEFAULT_CONFIG.copy()
     entries: Optional[List[str]] = None
@@ -678,11 +787,16 @@ def main():
             elif kind == 'snar':
                 row = build_snar(name=name, src=info['src'], out_path=info['out'], dry_run=args.dry_run)
             elif kind == 'simple':
-                row = build_simple_property_csv(name=name, src=info['src'], out_path=info['out'], rxn_col=info['rxn_col'], target_cols=info['target_cols'], dry_run=args.dry_run)
+                row = build_simple_property_csv(name=name, src=info['src'], out_path=info['out'],
+                                                rxn_col=info['rxn_col'], target_cols=info['target_cols'],
+                                                dry_run=args.dry_run)
             elif kind == 'phosphatase':
-                row = build_phosphatase(name=name, src_main=info['src_main'], src_onehot=info['src_onehot'], out_path=info['out'], dry_run=args.dry_run)
+                row = build_phosphatase(name=name, src_main=info['src_main'], src_onehot=info['src_onehot'],
+                                        out_path=info['out'], dry_run=args.dry_run)
             elif kind == 'barrier':
-                row = build_barrier_dataset(name=name, barrier_key=info['barrier_key'], out_path=info['out'], rxn_col=info['rxn_col'], target_cols=info['target_cols'], dry_run=args.dry_run)
+                row = build_barrier_dataset(name=name, barrier_key=info['barrier_key'], out_path=info['out'],
+                                            rxn_col=info['rxn_col'], target_cols=info['target_cols'],
+                                            dry_run=args.dry_run)
             else:
                 raise ValueError(f'Unknown dataset kind: {kind!r}')
         except Exception as exc:
@@ -690,7 +804,10 @@ def main():
             if len(msg) > 400:
                 msg = msg[:400] + '...(truncated)'
             logger.exception('Failed to build dataset %s: %s', name, exc)
-            row = {'name': name, 'src': info.get('src', ''), 'out': info.get('out', ''), 'status': 'failed', 'message': msg, 'processed_items': None, 'saved': False, 'time_s': None}
+            row = {
+                'name': name, 'src': info.get('src', ''), 'out': info.get('out', ''), 'status': 'failed',
+                'message': msg, 'processed_items': None, 'saved': False, 'time_s': None
+            }
         results.append(row)
     _print_summary_table(results)
     try:
@@ -702,6 +819,8 @@ def main():
     except Exception:
         logger.exception('Failed to write summary CSV; printing only.')
     logger.info('build_property_dataset finished')
+
+
 __configure_runtime(globals(), 'script/build_property_dataset.py')
 if __name__ == '__main__':
     main()

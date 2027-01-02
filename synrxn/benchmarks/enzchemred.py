@@ -1,4 +1,4 @@
-"""Run independent GPT predictions on the SynRXN EnzChemRED test split."""
+"""Run independent model predictions on the SynRXN EnzChemRED test split."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -67,10 +67,52 @@ def prompt(task, data):
     return PROMPTS[task] + "\n" + json.dumps(payload, ensure_ascii=False)
 
 
-def predict(text):
+SYSTEM = "Follow the instructions in the user message exactly. Return only the requested JSON."
+
+
+def predict_claude(text, model):
+    """Use a fresh Claude Code session without tools, settings or saved history for each case."""
+    command = ["claude", "-p", "--model", model, "--tools", "", "--no-session-persistence",
+               "--setting-sources", "", "--system-prompt", SYSTEM, "--output-format", "json"]
+    with tempfile.TemporaryDirectory() as work:
+        result = subprocess.run(command, cwd=work, input=text, capture_output=True,
+                                text=True, timeout=300)
+    try:
+        reply = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"Claude request failed: {result.stderr[:300]}") from None
+    if result.returncode or reply.get("is_error") or not isinstance(reply.get("result"), str):
+        raise RuntimeError(f"Claude request failed: {str(reply.get('result'))[:300]}")
+    use = reply["usage"]
+    cached = use.get("cache_read_input_tokens", 0)
+    return {"response": reply["result"], "usage": {
+        "input_tokens": use["input_tokens"] + cached + use.get("cache_creation_input_tokens", 0),
+        "cached_input_tokens": cached, "output_tokens": use["output_tokens"]}}
+
+
+def predict_agy(text, model):
+    """Use a fresh Antigravity CLI session without slash commands or saved history."""
+    command = ["agy", "-p", f"{SYSTEM}\n\n{text}", "--model", model, "--effort", "low",
+               "--output-format", "json", "--disable-slash-commands"]
+    with tempfile.TemporaryDirectory() as work:
+        result = subprocess.run(command, cwd=work, capture_output=True, text=True, timeout=300)
+    try:
+        reply = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"Antigravity request failed: {result.stderr[:300]}") from None
+    if result.returncode or reply.get("status") != "SUCCESS" or not isinstance(reply.get("response"), str):
+        raise RuntimeError(f"Antigravity request failed: {str(reply)[:300]}")
+    return {"response": reply["response"], "usage": reply.get("usage", {})}
+
+
+def predict(text, model=MODEL):
     """Use a fresh, read-only CLI session in an empty directory for each case."""
+    if model.startswith("claude"):
+        return predict_claude(text, model)
+    if model.startswith("gemini"):
+        return predict_agy(text, model)
     command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
-               "--sandbox", "read-only", "--json", "-m", MODEL, "-c", 'model_reasoning_effort="low"',
+               "--sandbox", "read-only", "--json", "-m", model, "-c", 'model_reasoning_effort="low"',
                "-c", 'approval_policy="never"', "-"]
     with tempfile.TemporaryDirectory() as work:
         result = subprocess.run(command, cwd=work, input=text, capture_output=True,
@@ -86,26 +128,26 @@ def predict(text):
     return {"response": items[-1]["text"], "usage": usage}
 
 
-def run(folder, workers):
+def run(folder, workers, model=MODEL, limit=None):
     """Checkpoint individual predictions and verify the prompt on resume."""
     jobs = []
     for task in TABLES:
-        for row in rows(task, ["sample_id", "inputs_json"]):
+        for row in rows(task, ["sample_id", "inputs_json"])[:limit]:
             text = prompt(task, json.loads(row["inputs_json"]))
             path = folder / task / (row["sample_id"].split(":")[-1] + ".json")
             path.parent.mkdir(parents=True, exist_ok=True)
             digest = hashlib.sha256(text.encode()).hexdigest()
             if path.exists():
                 saved = json.loads(path.read_text())
-                if saved["model"] != MODEL or saved["prompt_sha256"] != digest:
+                if saved["model"] != model or saved["prompt_sha256"] != digest:
                     raise ValueError(f"Different model or input in {path}")
                 continue
             jobs.append((path, digest, text))
 
     def save(job):
         path, digest, text = job
-        output = predict(text)
-        output.update(model=MODEL, prompt_sha256=digest)
+        output = predict(text, model)
+        output.update(model=model, prompt_sha256=digest)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(output, ensure_ascii=False, indent=2))
         temporary.replace(path)
@@ -193,12 +235,12 @@ def decode(task, data, response):
     return {"entities": set(spans), "relations": relations}
 
 
-def score(folder):
+def score(folder, model=MODEL, limit=None):
     """Score all eligible rows, including missing and malformed predictions."""
     results = {}
     for task in TABLES:
         pairs = {}
-        for row in rows(task, ["sample_id", "inputs_json", "targets_json"]):
+        for row in rows(task, ["sample_id", "inputs_json", "targets_json"])[:limit]:
             data = json.loads(row["inputs_json"])
             gold = references(task, data, json.loads(row["targets_json"]))
             path = folder / task / (row["sample_id"].split(":")[-1] + ".json")
@@ -206,7 +248,7 @@ def score(folder):
             if path.exists():
                 saved = json.loads(path.read_text())
                 digest = hashlib.sha256(prompt(task, data).encode()).hexdigest()
-                if saved["model"] != MODEL or saved["prompt_sha256"] != digest:
+                if saved["model"] != model or saved["prompt_sha256"] != digest:
                     raise ValueError(f"Different model or input in {path}")
                 try:
                     prediction = decode(task, data, saved["response"])
@@ -225,13 +267,17 @@ def score(folder):
 def main():
     """Run or rescore the benchmark."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "results_benchmark" / MODEL)
+    parser.add_argument("--model", default=MODEL,
+                        help="gpt-5.6-luna uses Codex, claude-* uses Claude Code, gemini-* uses Antigravity")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--limit", type=int, help="Use only the first cases of each task, for a trial run")
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
+    output = args.output or ROOT / "results_benchmark" / args.model
     if not args.score_only:
-        run(args.output, args.workers)
-    score(args.output)
+        run(output, args.workers, args.model, args.limit)
+    score(output, args.model, args.limit)
 
 
 if __name__ == "__main__":

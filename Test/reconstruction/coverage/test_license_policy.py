@@ -3,7 +3,13 @@ import hashlib
 import json
 
 from synrxn.reconstruction.coverage import rights, verify_release
-from synrxn.reconstruction.coverage.license_policy import permitted, partition_for, commercial_allowed, obligations, PNAS_EDUCATIONAL
+from synrxn.reconstruction.coverage.license_policy import (
+    permitted,
+    partition_for,
+    commercial_allowed,
+    obligations,
+    PNAS_EDUCATIONAL,
+)
 
 
 def test_nc_and_nc_sharealike_have_real_separate_partitions():
@@ -16,7 +22,13 @@ def test_nc_and_nc_sharealike_have_real_separate_partitions():
 
 
 def test_nd_and_internal_use_are_not_redistribution_grants():
-    for expression in ['CC-BY-NC-ND-4.0', 'CC-BY-ND-4.0', 'MIT; academic use only', 'internal noncommercial use only', '']:
+    for expression in [
+        'CC-BY-NC-ND-4.0',
+        'CC-BY-ND-4.0',
+        'MIT; academic use only',
+        'internal noncommercial use only',
+        '',
+    ]:
         assert not permitted(expression)
 
 
@@ -30,14 +42,22 @@ def test_gnu_and_database_source_conditions_survive_compilation():
 def test_actual_nc_grant_clears_noncommercial_use_but_not_a_ccby_relabel(tmp_path):
     path = tmp_path / 'grant.json'
     path.write_text(json.dumps({'id': 42, 'license': {'name': 'CC BY-NC 4.0'}}))
-    source = {'id': 'fixture', 'license': 'CC-BY-NC-4.0', 'redistribution_allowed': True,
-              'rights': {'grant_url': 'https://api.figshare.com/v2/articles/42',
-                         'grant_snapshot': {'path': 'grant.json', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}}}
+    source = {
+        'id': 'fixture',
+        'license': 'CC-BY-NC-4.0',
+        'redistribution_allowed': True,
+        'rights': {
+            'grant_url': 'https://api.figshare.com/v2/articles/42',
+            'grant_snapshot': {'path': 'grant.json', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()},
+        },
+    }
     table = {'id': 'native', 'license': 'CC-BY-NC-4.0'}
     decision = verify_release.release_decision(table, source, {'sources': [source]}, tmp_path)
     assert decision['release_eligible']
     assert decision['partition'] == 'noncommercial' and not decision['commercial_use_allowed']
-    assert not verify_release.release_decision({**table, 'license': 'CC-BY-4.0'}, source, {}, tmp_path)['release_eligible']
+    assert not verify_release.release_decision({**table, 'license': 'CC-BY-4.0'}, source, {}, tmp_path)[
+        'release_eligible'
+    ]
 
 
 def test_nc_legal_code_cannot_clear_an_unrestricted_ccby_grant():
@@ -71,8 +91,13 @@ def test_pnas_publisher_policy_cannot_authorize_an_unrelated_catalog_source(tmp_
     Anyone may, without requesting permission, use original figures or tables
     for noncommercial and educational use with the full journal reference.
     Commercial reuse of figures and tables requires permission from PNAS.''')
-    source = {'id': 'unrelated', 'license': PNAS_EDUCATIONAL,
-              'rights': {'grant_url': 'https://www.pnas.org/author-center/publication-charges/standard-pnas-license-terms',
-                         'grant_snapshot': {'path': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}}}
+    source = {
+        'id': 'unrelated',
+        'license': PNAS_EDUCATIONAL,
+        'rights': {
+            'grant_url': 'https://www.pnas.org/author-center/publication-charges/standard-pnas-license-terms',
+            'grant_snapshot': {'path': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()},
+        },
+    }
     assert not rights.source_has_evidence(source, {'sources': [source]}, tmp_path)
     assert not verify_release.release_decision({'license': PNAS_EDUCATIONAL}, source, {}, tmp_path)['release_eligible']

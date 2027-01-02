@@ -39,16 +39,21 @@ def _default_fixture(task_id):
     """Construct independent synthetic train and held-out input schemas."""
     kind = get_dummy_protocol(task_id).scorer
     config = {
-        "regression": ("train_mean", [1., 3.], [1., 3.], {"unit": "native"}),
+        "regression": ("train_mean", [1.0, 3.0], [1.0, 3.0], {"unit": "native"}),
         "classification": ("train_majority", ["a", "b"], ["a", "b"], {}),
         "binary": ("train_prior", [0, 1], [0, 1], {}),
         "set_recovery": ("empty", None, [{"a"}, {"b"}], {}),
         "sequence_recovery": ("empty", None, [["add"], ["heat"]], {}),
-        "composition": ("train_mean", [[.7, .1], [.5, .3]], [[.6, .2], [.6, .2]], {"unit": "fraction"}),
+        "composition": ("train_mean", [[0.7, 0.1], [0.5, 0.3]], [[0.6, 0.2], [0.6, 0.2]], {"unit": "fraction"}),
         "ranked_retrieval": ("random_order", None, [{"a": 1, "b": 0}] * 2, {}),
         "observed_optimization": ("random_order", None, [{"a": 1, "b": 3}] * 2, {"unit": "native", "budgets": (1, 2)}),
         "clustering": ("one_cluster", None, [0, 1], {}),
-        "trajectory": ("causal_persistence", None, [[1, 2, 3], [2, 3, 4]], {"unit": "native", "times": [[0, 1, 2]] * 2, "time_unit": "s"}),
+        "trajectory": (
+            "causal_persistence",
+            None,
+            [[1, 2, 3], [2, 3, 4]],
+            {"unit": "native", "times": [[0, 1, 2]] * 2, "time_unit": "s"},
+        ),
         "residue_probabilities": ("train_prior", [[0, 1], [0, 1]], [[0, 1], [0, 1]], {}),
     }
     strategy, training, reference, context = config[kind]

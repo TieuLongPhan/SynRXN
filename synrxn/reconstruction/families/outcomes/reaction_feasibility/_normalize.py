@@ -10,7 +10,12 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import _hash, _reaction_parts, canonical_unmapped_reaction, sha256_path
+from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import (
+    _hash,
+    _reaction_parts,
+    canonical_unmapped_reaction,
+    sha256_path,
+)
 
 
 URSA_SOURCE_REVISION = "6733b1149e99b0986f8b627c4d0c3df5efb16852"

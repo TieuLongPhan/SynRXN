@@ -19,7 +19,12 @@ import signal
 
 from synrxn.reconstruction.paths import REPO as ROOT, repo_path
 from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_overlap import bounded_map
-from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_partial_canon import collect, csv_rows, diagnostic_rows, quiet
+from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_aam_partial_canon import (
+    collect,
+    csv_rows,
+    diagnostic_rows,
+    quiet,
+)
 from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import csv_writer
 from synrxn.reconstruction.families.representation.atom_mapping._sources.build_unique_aam import CORE
 from synrxn.reconstruction.families.representation.atom_mapping._sources import aam_mapping_constraints as constraints
@@ -182,12 +187,16 @@ def record(result, completed=False):
 
 def implementation_pins():
     import synkit
-    local = [Path(__file__).resolve(), ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_partial_canon.py',
-             ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_overlap.py', ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/build_unique_aam.py',
-             ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_metamdb_aam.py',
-             ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
-             ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py',
-             ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_sources.py']
+    local = [
+        Path(__file__).resolve(),
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_partial_canon.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_aam_overlap.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/build_unique_aam.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_metamdb_aam.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_overlap_chem.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_mapping_constraints.py',
+        ROOT / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/aam_sources.py'
+    ]
     package = Path(inspect.getfile(synkit)).parent
     return ({str(p.relative_to(ROOT)): digest(p) for p in local},
             {str(p.relative_to(package)): digest(p) for p in sorted(package.rglob('*.py'))})

@@ -53,27 +53,35 @@ MAP_PATTERN = re.compile(':(\\d+)\\]')
 MAPPED_SMILES_PARSER = Chem.SmilesParserParams()
 MAPPED_SMILES_PARSER.removeHs = False
 
-def parse_args(argv: list[str] | None=None) -> argparse.Namespace:
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument('--elementary-output', type=Path, default=DEFAULT_ELEMENTARY_OUTPUT)
     parser.add_argument('--composite-output', type=Path, default=DEFAULT_COMPOSITE_OUTPUT)
-    parser.add_argument('--elementary-provenance-output', type=Path, help='Optional downstream elementary JSON provenance report.')
-    parser.add_argument('--composite-provenance-output', type=Path, help='Optional downstream composite JSON provenance report.')
+    parser.add_argument('--elementary-provenance-output', type=Path,
+                        help='Optional downstream elementary JSON provenance report.')
+    parser.add_argument('--composite-provenance-output', type=Path,
+                        help='Optional downstream composite JSON provenance report.')
     parser.add_argument('--refresh', action='store_true')
     parser.add_argument('--timeout', type=float, default=240.0)
-    parser.add_argument('--workers', type=int, default=min(12, os.cpu_count() or 1), help='Processes used for SynKit hydrogen normalization.')
+    parser.add_argument('--workers', type=int, default=min(12,
+                                                           os.cpu_count() or 1),
+                        help='Processes used for SynKit hydrogen normalization.')
     return parser.parse_args(argv)
 
-def file_digest(path: Path, algorithm: str='sha256') -> str:
+
+def file_digest(path: Path, algorithm: str = 'sha256') -> str:
     digest = hashlib.new(algorithm)
     with path.open('rb') as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
 
+
 def download_archive(path: Path, timeout: float) -> None:
-    retry = Retry(total=5, connect=5, read=5, backoff_factor=1.0, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=frozenset({'GET'}))
+    retry = Retry(total=5, connect=5, read=5, backoff_factor=1.0, status_forcelist=(429, 500, 502, 503, 504),
+                  allowed_methods=frozenset({'GET'}))
     session = requests.Session()
     session.mount('https://', HTTPAdapter(max_retries=retry))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,6 +94,7 @@ def download_archive(path: Path, timeout: float) -> None:
                     handle.write(block)
     temporary.replace(path)
 
+
 def require_archive(args: argparse.Namespace) -> Path:
     if args.refresh or not args.archive.is_file():
         download_archive(args.archive, args.timeout)
@@ -94,10 +103,13 @@ def require_archive(args: argparse.Namespace) -> Path:
         raise ValueError(f'FlowER archive MD5 mismatch: expected {ARCHIVE_MD5}, got {observed}')
     return args.archive
 
+
 def bijective_maps(left: str, right: str) -> bool:
     left_maps = MAP_PATTERN.findall(left)
     right_maps = MAP_PATTERN.findall(right)
-    return bool(left_maps) and (len(left_maps) == len(set(left_maps)) and len(right_maps) == len(set(right_maps)) and (set(left_maps) == set(right_maps)))
+    return bool(left_maps) and (len(left_maps) == len(set(left_maps)) and len(right_maps) == len(set(right_maps)) and
+                                (set(left_maps) == set(right_maps)))
+
 
 def deterministic_csv_writer(path: Path) -> tuple[BinaryIO, io.TextIOWrapper, object]:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,9 +118,11 @@ def deterministic_csv_writer(path: Path) -> tuple[BinaryIO, io.TextIOWrapper, ob
     text = io.TextIOWrapper(compressed, encoding='utf-8', newline='')
     return (raw, text, csv.writer(text, lineterminator='\n'))
 
+
 def normalize_state(state: str) -> str:
     """Normalize participant order without changing mapped molecular graphs."""
     return '.'.join(sorted(state.split('.')))
+
 
 def canonical_unmapped_reaction(mapped_reaction: str) -> str:
     """Return canonical unmapped SMILES with all explicit H atoms removed."""
@@ -125,15 +139,20 @@ def canonical_unmapped_reaction(mapped_reaction: str) -> str:
         raise ValueError("Reaction must contain exactly one '>>' separator")
     return '>>'.join(canonical_sides)
 
+
 def explicit_hydrogen_signatures(molecule: Chem.Mol) -> dict[int, tuple]:
     """Describe mapped explicit H atoms by charge, isotope, and mapped bonds."""
     signatures = {}
     for atom in molecule.GetAtoms():
         if atom.GetAtomicNum() != 1 or atom.GetAtomMapNum() == 0:
             continue
-        neighbors = tuple(sorted(((neighbor.GetAtomMapNum(), str(molecule.GetBondBetweenAtoms(atom.GetIdx(), neighbor.GetIdx()).GetBondType())) for neighbor in atom.GetNeighbors())))
+        neighbors = tuple(
+            sorted(((neighbor.GetAtomMapNum(),
+                     str(molecule.GetBondBetweenAtoms(atom.GetIdx(), neighbor.GetIdx()).GetBondType()))
+                    for neighbor in atom.GetNeighbors())))
         signatures[atom.GetAtomMapNum()] = (atom.GetFormalCharge(), atom.GetIsotope(), neighbors)
     return signatures
+
 
 def remove_unchanged_explicit_hydrogens(mapped_reaction: str) -> str:
     """Remove mapped explicit H atoms whose state is identical on both sides."""
@@ -144,17 +163,25 @@ def remove_unchanged_explicit_hydrogens(mapped_reaction: str) -> str:
     if any((molecule is None for molecule in molecules)):
         raise ValueError('RDKit could not parse normalized mapped reaction')
     signatures = [explicit_hydrogen_signatures(molecule) for molecule in molecules]
-    unchanged_maps = {atom_map for atom_map in signatures[0].keys() & signatures[1].keys() if signatures[0][atom_map] == signatures[1][atom_map]}
+    unchanged_maps = {
+        atom_map
+        for atom_map in signatures[0].keys() & signatures[1].keys()
+        if signatures[0][atom_map] == signatures[1][atom_map]
+    }
     cleaned_sides = []
     for molecule in molecules:
         editable = Chem.RWMol(molecule)
-        remove_indices = sorted((atom.GetIdx() for atom in editable.GetAtoms() if atom.GetAtomicNum() == 1 and atom.GetAtomMapNum() in unchanged_maps), reverse=True)
+        remove_indices = sorted(
+            (atom.GetIdx()
+             for atom in editable.GetAtoms() if atom.GetAtomicNum() == 1 and atom.GetAtomMapNum() in unchanged_maps),
+            reverse=True)
         for atom_index in remove_indices:
             editable.RemoveAtom(atom_index)
         cleaned = editable.GetMol()
         Chem.SanitizeMol(cleaned)
         cleaned_sides.append(Chem.MolToSmiles(cleaned, canonical=True, isomericSmiles=True))
     return '>>'.join(cleaned_sides)
+
 
 def standardize_candidate(candidate: tuple[str, str, int | None]) -> tuple[dict[str, object] | None, str | None]:
     """Normalize one mapping while retaining only reaction-center hydrogens."""
@@ -167,12 +194,19 @@ def standardize_candidate(candidate: tuple[str, str, int | None]) -> tuple[dict[
         if not bijective_maps(*normalized.split('>>', 1)):
             return (None, 'nonBijectiveAfterStandardization')
         reaction = canonical_unmapped_reaction(normalized)
-        retained_hydrogens = sum((atom.GetAtomicNum() == 1 for side in normalized.split('>>') for atom in Chem.MolFromSmiles(side).GetAtoms()))
-        return ({'ground_truth': normalized, 'rxn': reaction, 'original_id': original_id, 'n_steps': n_steps, 'removed_hydrogens': len(MAP_PATTERN.findall(mapped_reaction)) - len(MAP_PATTERN.findall(normalized)), 'retained_hydrogens': retained_hydrogens}, None)
+        retained_hydrogens = sum((atom.GetAtomicNum() == 1 for side in normalized.split('>>')
+                                  for atom in Chem.MolFromSmiles(side).GetAtoms()))
+        return ({
+            'ground_truth': normalized, 'rxn': reaction, 'original_id': original_id, 'n_steps': n_steps,
+            'removed_hydrogens': len(MAP_PATTERN.findall(mapped_reaction)) - len(MAP_PATTERN.findall(normalized)),
+            'retained_hydrogens': retained_hydrogens
+        }, None)
     except Exception:
         return (None, 'standardizationFailures')
 
-def standardize_candidates(candidates: list[tuple[str, str, int | None]], workers: int, counts: Counter[str]) -> dict[str, dict[str, object]]:
+
+def standardize_candidates(candidates: list[tuple[str, str, int | None]], workers: int,
+                           counts: Counter[str]) -> dict[str, dict[str, object]]:
     """Standardize and deduplicate candidates in deterministic input order."""
     if workers < 1:
         raise ValueError('workers must be at least 1')
@@ -207,7 +241,9 @@ def standardize_candidates(candidates: list[tuple[str, str, int | None]], worker
     counts['outputRows'] = len(rows)
     return rows
 
-def add_composite_paths(sequence_id: str | None, edges: list[tuple[str, str]], terminals: set[str], rows: dict[str, dict[str, object]], counts: Counter[str]) -> None:
+
+def add_composite_paths(sequence_id: str | None, edges: list[tuple[str, str]], terminals: set[str],
+                        rows: dict[str, dict[str, object]], counts: Counter[str]) -> None:
     """Add unique root-to-terminal mappings for one numeric source group."""
     if sequence_id is None or not sequence_id.isdigit():
         return
@@ -251,7 +287,9 @@ def add_composite_paths(sequence_id: str | None, edges: list[tuple[str, str]], t
                 continue
             mapped_reaction = f'{root}>>{target}'
             path_index += 1
-            candidate = {'ground_truth': mapped_reaction, 'original_id': f'{sequence_id}:p{path_index}', 'n_steps': distance}
+            candidate = {
+                'ground_truth': mapped_reaction, 'original_id': f'{sequence_id}:p{path_index}', 'n_steps': distance
+            }
             previous = rows.get(mapped_reaction)
             if previous is None:
                 rows[mapped_reaction] = candidate
@@ -260,7 +298,9 @@ def add_composite_paths(sequence_id: str | None, edges: list[tuple[str, str]], t
                 if distance < int(previous['n_steps']):
                     rows[mapped_reaction] = candidate
 
-def build(archive: Path, elementary_output: Path, composite_output: Path, workers: int) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
+
+def build(archive: Path, elementary_output: Path, composite_output: Path,
+          workers: int) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
     elementary_counts: Counter[str] = Counter()
     composite_counts: Counter[str] = Counter()
     sequence_steps: defaultdict[str, int] = defaultdict(int)
@@ -307,7 +347,9 @@ def build(archive: Path, elementary_output: Path, composite_output: Path, worker
                         else:
                             active_edges[sequence_id].append((normalized_left, normalized_right))
                         if line_number == last_numeric_line[sequence_id]:
-                            add_composite_paths(sequence_id, active_edges.pop(sequence_id, []), active_terminals.pop(sequence_id, set()), composite_raw_rows, composite_counts)
+                            add_composite_paths(sequence_id, active_edges.pop(sequence_id, []),
+                                                active_terminals.pop(sequence_id, set()), composite_raw_rows,
+                                                composite_counts)
                     else:
                         composite_counts['nonNumericSourceRowsExcluded'] += 1
                     sequence_steps[sequence_id] += 1
@@ -332,7 +374,8 @@ def build(archive: Path, elementary_output: Path, composite_output: Path, worker
         raw.close()
         composite_raw, composite_text, composite_writer = deterministic_csv_writer(composite_temporary)
         composite_writer.writerow(['r_id', 'ground_truth', 'rxn', 'original_id', 'n_steps'])
-        composite_candidates = [(str(row['ground_truth']), str(row['original_id']), int(row['n_steps'])) for row in composite_raw_rows.values()]
+        composite_candidates = [(str(row['ground_truth']), str(row['original_id']), int(row['n_steps']))
+                                for row in composite_raw_rows.values()]
         print(f'Standardizing {len(composite_candidates)} composite candidates with {workers} workers...', flush=True)
         composite_rows = standardize_candidates(composite_candidates, workers, composite_counts)
         for r_id, row in enumerate(composite_rows.values()):
@@ -353,24 +396,58 @@ def build(archive: Path, elementary_output: Path, composite_output: Path, worker
         raise
     elementary_counts['sourceSequences'] = len(sequences)
     step_histogram = Counter((int(row['n_steps']) for row in composite_rows.values()))
-    return (dict(elementary_counts), dict(composite_counts), {str(key): value for key, value in sorted(step_histogram.items())})
+    return (dict(elementary_counts), dict(composite_counts),
+            {str(key): value
+             for key, value in sorted(step_histogram.items())})
 
-def main(argv: list[str] | None=None) -> int:
+
+def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     archive = require_archive(args)
-    elementary_counts, composite_counts, step_histogram = build(archive, args.elementary_output, args.composite_output, args.workers)
-    common_provenance = {'builder': Path(__source_file__).name, 'builtAt': datetime.now(timezone.utc).isoformat(), 'source': 'FlowER', 'sourceDoi': SOURCE_DOI, 'sourceUrl': SOURCE_URL, 'sourceArchiveFile': 'data.zip', 'sourceArchiveMd5': ARCHIVE_MD5, 'sourceArchiveMember': SOURCE_MEMBER, 'license': LICENSE, 'synkitVersion': version('synkit')}
-    elementary_provenance = {**common_provenance, 'dataset': 'FlowER revised test-set elementary atom mappings', 'selection': {'split': 'test', 'revisedDatasetOnly': True, 'nameRxnOodSetsIncluded': False, 'exactNoChangeStepsExcluded': True, 'exactMappedDuplicatesExcluded': True, 'completeBijectiveAtomMapRequired': True, 'reactingExplicitHydrogensPreserved': True, 'nonReactingExplicitHydrogensMadeImplicit': True, 'rxnCanonicalUnmapped': True, 'rxnRemovableExplicitHydrogensMadeImplicit': True, 'rxnStandaloneReactingHydrogenSpeciesPreserved': True}, 'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id'], 'counts': elementary_counts, 'output': str(args.elementary_output), 'outputSha256': file_digest(args.elementary_output)}
-    composite_provenance = {**common_provenance, 'dataset': 'FlowER revised test-set composite atom mappings', 'selection': {'split': 'test', 'revisedDatasetOnly': True, 'nameRxnOodSetsIncluded': False, 'numericOverallReactionGroupsOnly': True, 'construction': 'mapped-state graph root to reachable terminal', 'terminalDefinition': 'upstream no-change marker; graph leaf fallback', 'minimumElementarySteps': 2, 'componentOrderNormalized': True, 'exactMappedDuplicatesExcluded': True, 'completeBijectiveAtomMapRequired': True, 'reactingExplicitHydrogensPreserved': True, 'nonReactingExplicitHydrogensMadeImplicit': True, 'rxnCanonicalUnmapped': True, 'rxnRemovableExplicitHydrogensMadeImplicit': True, 'rxnStandaloneReactingHydrogenSpeciesPreserved': True}, 'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id', 'n_steps'], 'counts': composite_counts, 'stepCountHistogram': step_histogram, 'output': str(args.composite_output), 'outputSha256': file_digest(args.composite_output)}
+    elementary_counts, composite_counts, step_histogram = build(archive, args.elementary_output, args.composite_output,
+                                                                args.workers)
+    common_provenance = {
+        'builder': Path(__source_file__).name, 'builtAt': datetime.now(timezone.utc).isoformat(), 'source': 'FlowER',
+        'sourceDoi': SOURCE_DOI, 'sourceUrl': SOURCE_URL, 'sourceArchiveFile': 'data.zip',
+        'sourceArchiveMd5': ARCHIVE_MD5, 'sourceArchiveMember': SOURCE_MEMBER, 'license': LICENSE,
+        'synkitVersion': version('synkit')
+    }
+    elementary_provenance = {
+        **common_provenance, 'dataset': 'FlowER revised test-set elementary atom mappings', 'selection': {
+            'split': 'test', 'revisedDatasetOnly': True, 'nameRxnOodSetsIncluded': False,
+            'exactNoChangeStepsExcluded': True, 'exactMappedDuplicatesExcluded': True,
+            'completeBijectiveAtomMapRequired': True, 'reactingExplicitHydrogensPreserved': True,
+            'nonReactingExplicitHydrogensMadeImplicit': True, 'rxnCanonicalUnmapped': True,
+            'rxnRemovableExplicitHydrogensMadeImplicit': True, 'rxnStandaloneReactingHydrogenSpeciesPreserved': True
+        }, 'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id'], 'counts': elementary_counts,
+        'output': str(args.elementary_output), 'outputSha256': file_digest(args.elementary_output)
+    }
+    composite_provenance = {
+        **common_provenance, 'dataset': 'FlowER revised test-set composite atom mappings', 'selection': {
+            'split': 'test', 'revisedDatasetOnly': True, 'nameRxnOodSetsIncluded': False,
+            'numericOverallReactionGroupsOnly': True, 'construction': 'mapped-state graph root to reachable terminal',
+            'terminalDefinition': 'upstream no-change marker; graph leaf fallback', 'minimumElementarySteps': 2,
+            'componentOrderNormalized': True, 'exactMappedDuplicatesExcluded': True,
+            'completeBijectiveAtomMapRequired': True, 'reactingExplicitHydrogensPreserved': True,
+            'nonReactingExplicitHydrogensMadeImplicit': True, 'rxnCanonicalUnmapped': True,
+            'rxnRemovableExplicitHydrogensMadeImplicit': True, 'rxnStandaloneReactingHydrogenSpeciesPreserved': True
+        }, 'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id',
+                             'n_steps'], 'counts': composite_counts, 'stepCountHistogram': step_histogram,
+        'output': str(args.composite_output), 'outputSha256': file_digest(args.composite_output)
+    }
     if args.elementary_provenance_output is not None:
         args.elementary_provenance_output.parent.mkdir(parents=True, exist_ok=True)
-        args.elementary_provenance_output.write_text(json.dumps(elementary_provenance, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        args.elementary_provenance_output.write_text(
+            json.dumps(elementary_provenance, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     if args.composite_provenance_output is not None:
         args.composite_provenance_output.parent.mkdir(parents=True, exist_ok=True)
-        args.composite_provenance_output.write_text(json.dumps(composite_provenance, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        args.composite_provenance_output.write_text(
+            json.dumps(composite_provenance, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     print(f"Saved {elementary_counts['outputRows']} elementary reactions to {args.elementary_output}")
     print(f"Saved {composite_counts['outputRows']} composite reactions to {args.composite_output}")
     return 0
+
+
 __configure_runtime(globals(), 'script/build_flower_test.py')
 if __name__ == '__main__':
     raise SystemExit(main())

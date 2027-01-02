@@ -22,12 +22,15 @@ https://www.brenda-enzymes.org/license.php
 
 Smoke-test five reactions using the ``synrxn`` Conda environment::
 
-    conda run -n synrxn python -m synrxn.reconstruction.families.representation.atom_mapping._sources.brenda_balanced         --max-reactions 5 --output /tmp/brenda-smoke.csv.gz         --provenance-output /tmp/brenda-smoke.provenance.json
+    conda run -n synrxn python -m synrxn.reconstruction.families.representation.atom_mapping._sources.brenda_balanced \
+        --max-reactions 5 --output /tmp/brenda-smoke.csv.gz \
+        --provenance-output /tmp/brenda-smoke.provenance.json
 
 Build the complete conservative subset::
 
     conda run -n synrxn python -m synrxn.reconstruction.families.representation.atom_mapping._sources.brenda_balanced
 """
+
 from __future__ import annotations
 from synrxn.reconstruction.paths import historical_file as __historical_file
 from synrxn.reconstruction.provenance.compat import configure_runtime as __configure_runtime
@@ -56,17 +59,20 @@ SCHEMA_PREFIX = 'https://purl.dsmz.de/schema/'
 LOGGER = logging.getLogger('build_brenda_balanced')
 _MAPPER: Any = None
 
-def parse_args(argv: list[str] | None=None) -> argparse.Namespace:
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument('--provenance-output', type=Path, help='Optional downstream JSON provenance report.')
     parser.add_argument('--cache', type=Path, default=DEFAULT_CACHE)
     parser.add_argument('--refresh', action='store_true', help='Ignore and replace the source cache.')
     parser.add_argument('--page-size', type=int, default=10000)
-    parser.add_argument('--max-source-pages', type=int, help='Fetch at most this many pages per query (smoke tests only).')
+    parser.add_argument('--max-source-pages', type=int,
+                        help='Fetch at most this many pages per query (smoke tests only).')
     parser.add_argument('--timeout', type=float, default=240.0)
     parser.add_argument('--workers', type=int, default=1)
-    parser.add_argument('--max-reactions', type=int, help='Map at most this many structurally complete candidates (smoke tests).')
+    parser.add_argument('--max-reactions', type=int,
+                        help='Map at most this many structurally complete candidates (smoke tests).')
     parser.add_argument('--all-reactions', action='store_true', help="Do not require BRENDA's isIubmbReaction marker.")
     parser.add_argument('--log-level', default='INFO')
     args = parser.parse_args(argv)
@@ -80,12 +86,18 @@ def parse_args(argv: list[str] | None=None) -> argparse.Namespace:
         parser.error('--max-source-pages must be positive')
     return args
 
+
 def session_with_retries() -> requests.Session:
-    retry = Retry(total=5, connect=5, read=5, backoff_factor=1.0, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=frozenset({'GET'}))
+    retry = Retry(total=5, connect=5, read=5, backoff_factor=1.0, status_forcelist=(429, 500, 502, 503, 504),
+                  allowed_methods=frozenset({'GET'}))
     session = requests.Session()
     session.mount('https://', HTTPAdapter(max_retries=retry))
-    session.headers.update({'Accept': 'application/qlever-results+json', 'User-Agent': 'SynRXN-BRENDA-builder/1.0 (CC-BY-4.0 attribution build)'})
+    session.headers.update({
+        'Accept': 'application/qlever-results+json',
+        'User-Agent': 'SynRXN-BRENDA-builder/1.0 (CC-BY-4.0 attribution build)'
+    })
     return session
+
 
 def decode_rdf_term(value: str | None) -> str | None:
     """Decode QLever's compact RDF rendering into a plain Python string."""
@@ -103,6 +115,7 @@ def decode_rdf_term(value: str | None) -> str | None:
                 return match.group(1)
     return value
 
+
 def execute_query(session: requests.Session, query: str, timeout: float) -> list[dict[str, str | None]]:
     response = session.get(ENDPOINT, params={'query': query}, timeout=timeout)
     response.raise_for_status()
@@ -110,27 +123,46 @@ def execute_query(session: requests.Session, query: str, timeout: float) -> list
     if payload.get('status') != 'OK':
         raise RuntimeError(f'BRENDA SPARQL query failed: {payload}')
     selected = [str(name).lstrip('?') for name in payload.get('selected', [])]
-    return [{name: decode_rdf_term(value) for name, value in zip(selected, values, strict=True)} for values in payload.get('res', [])]
+    return [{name: decode_rdf_term(value)
+             for name, value in zip(selected, values, strict=True)} for values in payload.get('res', [])]
+
 
 def iubmb_clause(all_reactions: bool) -> str:
     if all_reactions:
         return ''
     return ' ; d3o:isIubmbReaction "1"'
 
+
 def component_query(*, limit: int, offset: int, all_reactions: bool) -> str:
     marker = iubmb_clause(all_reactions)
-    return f'\nPREFIX d3o: <{SCHEMA_PREFIX}>\nSELECT DISTINCT ?reagent ?compound ?inchi ?type ?reaction WHERE {{\n  VALUES (?role ?type) {{\n    (d3o:Substrate "substrate")\n    (d3o:Product "product")\n  }}\n  ?reaction a d3o:Reaction{marker} ; d3o:catalyzedByClass ?ec .\n  ?reagent a ?role ; d3o:partOf ?reaction ; d3o:refersToCompound ?compound .\n  OPTIONAL {{\n    ?compound d3o:hasStructure ?structure .\n    ?structure d3o:hasInChI ?inchi .\n  }}\n}}\nORDER BY ?reaction ?reagent ?inchi\nLIMIT {limit}\nOFFSET {offset}\n'.strip()
+    return (
+        f'\nPREFIX d3o: <{SCHEMA_PREFIX}>\nSELECT DISTINCT ?reagent ?compound ?inchi ?type ?reaction WHERE {{\n  VALUES'
+        ' (?role ?type) {\n    (d3o:Substrate "substrate")\n    (d3o:Product "product")\n  }\n  ?reaction a'
+        f' d3o:Reaction{marker} ; d3o:catalyzedByClass ?ec .\n  ?reagent a ?role ; d3o:partOf ?reaction ;'
+        ' d3o:refersToCompound ?compound .\n  OPTIONAL {\n    ?compound d3o:hasStructure ?structure .\n    ?structure'
+        f' d3o:hasInChI ?inchi .\n  }}\n}}\nORDER BY ?reaction ?reagent ?inchi\n'
+        f'LIMIT {limit}\nOFFSET {offset}\n'.strip()
+    )
+
 
 def reference_query(*, limit: int, offset: int, all_reactions: bool) -> str:
     marker = iubmb_clause(all_reactions)
-    return f'\nPREFIX d3o: <{SCHEMA_PREFIX}>\nSELECT DISTINCT ?reaction ?reference ?pubmed WHERE {{\n  ?reaction a d3o:Reaction{marker} .\n  OPTIONAL {{\n    ?reaction d3o:hasReference ?reference .\n    OPTIONAL {{ ?reference d3o:hasPubMedID ?pubmed . }}\n  }}\n}}\nORDER BY ?reaction ?reference\nLIMIT {limit}\nOFFSET {offset}\n'.strip()
+    return (
+        f'\nPREFIX d3o: <{SCHEMA_PREFIX}>\nSELECT DISTINCT ?reaction ?reference ?pubmed WHERE {{\n  ?reaction a'
+        f' d3o:Reaction{marker} .\n  OPTIONAL {{\n    ?reaction d3o:hasReference ?reference .\n    OPTIONAL {{'
+        f' ?reference d3o:hasPubMedID ?pubmed . }}\n  }}\n}}\nORDER BY ?reaction ?reference\nLIMIT {limit}\nOFFSET'
+        f' {offset}\n'.strip()
+    )
 
-def fetch_all_pages(session: requests.Session, query_factory: Any, *, page_size: int, timeout: float, all_reactions: bool, max_pages: int | None) -> list[dict[str, str | None]]:
+
+def fetch_all_pages(session: requests.Session, query_factory: Any, *, page_size: int, timeout: float,
+                    all_reactions: bool, max_pages: int | None) -> list[dict[str, str | None]]:
     rows: list[dict[str, str | None]] = []
     offset = 0
     pages = 0
     while True:
-        page = execute_query(session, query_factory(limit=page_size, offset=offset, all_reactions=all_reactions), timeout)
+        page = execute_query(session, query_factory(limit=page_size, offset=offset, all_reactions=all_reactions),
+                             timeout)
         rows.extend(page)
         pages += 1
         LOGGER.info('Downloaded %d rows from BRENDA', len(rows))
@@ -139,10 +171,12 @@ def fetch_all_pages(session: requests.Session, query_factory: Any, *, page_size:
         offset += page_size
     return rows
 
+
 def save_cache(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, 'wt', encoding='utf-8') as handle:
         json.dump(payload, handle, ensure_ascii=False, separators=(',', ':'))
+
 
 def load_source(args: argparse.Namespace) -> dict[str, Any]:
     if args.cache.is_file() and (not args.refresh):
@@ -155,11 +189,18 @@ def load_source(args: argparse.Namespace) -> dict[str, Any]:
         LOGGER.info('Loaded BRENDA source cache %s', args.cache)
         return payload
     session = session_with_retries()
-    components = fetch_all_pages(session, component_query, page_size=args.page_size, timeout=args.timeout, all_reactions=args.all_reactions, max_pages=args.max_source_pages)
-    references = fetch_all_pages(session, reference_query, page_size=args.page_size, timeout=args.timeout, all_reactions=args.all_reactions, max_pages=args.max_source_pages)
-    payload = {'endpoint': ENDPOINT, 'fetchedAt': datetime.now(timezone.utc).isoformat(), 'allReactions': bool(args.all_reactions), 'complete': args.max_source_pages is None, 'components': components, 'references': references}
+    components = fetch_all_pages(session, component_query, page_size=args.page_size, timeout=args.timeout,
+                                 all_reactions=args.all_reactions, max_pages=args.max_source_pages)
+    references = fetch_all_pages(session, reference_query, page_size=args.page_size, timeout=args.timeout,
+                                 all_reactions=args.all_reactions, max_pages=args.max_source_pages)
+    payload = {
+        'endpoint': ENDPOINT, 'fetchedAt': datetime.now(timezone.utc).isoformat(),
+        'allReactions': bool(args.all_reactions), 'complete': args.max_source_pages is None, 'components': components,
+        'references': references
+    }
     save_cache(args.cache, payload)
     return payload
+
 
 def uri_tail(uri: str | None, marker: str) -> str:
     if not uri:
@@ -168,13 +209,20 @@ def uri_tail(uri: str | None, marker: str) -> str:
         return uri.split(marker, 1)[1]
     return uri.rsplit('/', 1)[-1]
 
+
 def group_source(payload: dict[str, Any]) -> list[dict[str, Any]]:
     grouped: dict[str, dict[str, Any]] = {}
     for row in payload['components']:
         reaction = str(row['reaction'])
-        record = grouped.setdefault(reaction, {'reaction_uri': reaction, 'original_id': uri_tail(reaction, '/reaction/'), 'components': {}, 'reference_uris': set(), 'pubmed_ids': set()})
+        record = grouped.setdefault(
+            reaction, {
+                'reaction_uri': reaction, 'original_id': uri_tail(reaction, '/reaction/'), 'components': {},
+                'reference_uris': set(), 'pubmed_ids': set()
+            })
         reagent = str(row['reagent'])
-        component = record['components'].setdefault(reagent, {'reagent_uri': reagent, 'compound_uri': row.get('compound'), 'role': row.get('type'), 'inchis': set()})
+        component = record['components'].setdefault(
+            reagent,
+            {'reagent_uri': reagent, 'compound_uri': row.get('compound'), 'role': row.get('type'), 'inchis': set()})
         if row.get('inchi'):
             component['inchis'].add(row['inchi'])
     for row in payload.get('references', []):
@@ -193,6 +241,7 @@ def group_source(payload: dict[str, Any]) -> list[dict[str, Any]]:
         records.append(record)
     return sorted(records, key=lambda item: item['reaction_uri'])
 
+
 def molecule_inventory(mol: Any) -> tuple[Counter[int], int]:
     atoms: Counter[int] = Counter()
     charge = 0
@@ -204,6 +253,7 @@ def molecule_inventory(mol: Any) -> tuple[Counter[int], int]:
             atoms[1] += int(atom.GetTotalNumHs(includeNeighbors=False))
     return (atoms, charge)
 
+
 def side_inventory(molecules: Iterable[Any]) -> tuple[Counter[int], int]:
     atoms: Counter[int] = Counter()
     charge = 0
@@ -212,6 +262,7 @@ def side_inventory(molecules: Iterable[Any]) -> tuple[Counter[int], int]:
         atoms.update(mol_atoms)
         charge += mol_charge
     return (atoms, charge)
+
 
 def prepare_candidate(record: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
     from rdkit import Chem
@@ -245,8 +296,12 @@ def prepare_candidate(record: dict[str, Any]) -> tuple[dict[str, Any] | None, st
         return (None, 'charge_unbalanced')
     left = '.'.join(sorted((smiles for smiles, _ in substrates)))
     right = '.'.join(sorted((smiles for smiles, _ in products)))
-    candidate = {'original_id': record['original_id'], 'rxn': f'{left}>>{right}', 'pubmed_ids': json.dumps(record['pubmed_ids'], separators=(',', ':'))}
+    candidate = {
+        'original_id': record['original_id'], 'rxn': f'{left}>>{right}',
+        'pubmed_ids': json.dumps(record['pubmed_ids'], separators=(',', ':'))
+    }
     return (candidate, 'selected')
+
 
 def map_candidate(candidate: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
     global _MAPPER
@@ -256,8 +311,12 @@ def map_candidate(candidate: dict[str, Any]) -> tuple[dict[str, Any] | None, str
             _MAPPER = AAMapper(deterministic_labels=True)
         else:
             _MAPPER.reset()
-        _MAPPER.map_smiles(candidate['rxn'], add_Hs=False, break_sym='heavy', unique=True, certify=False, electron_balance=False)
-        acceptable = [result for result in _MAPPER.results if result.get('its_smiles') and mapping_is_bijective(result['its_smiles'])]
+        _MAPPER.map_smiles(candidate['rxn'], add_Hs=False, break_sym='heavy', unique=True, certify=False,
+                           electron_balance=False)
+        acceptable = [
+            result for result in _MAPPER.results
+            if result.get('its_smiles') and mapping_is_bijective(result['its_smiles'])
+        ]
         if not acceptable:
             return (None, 'mapping_qc_failed')
         best = min(acceptable, key=lambda result: float(result.get('cd', float('inf'))))
@@ -267,6 +326,7 @@ def map_candidate(candidate: dict[str, Any]) -> tuple[dict[str, Any] | None, str
         return (output, 'mapped')
     except Exception as exc:
         return (None, f'mapping_error:{type(exc).__name__}')
+
 
 def mapping_is_bijective(mapped_reaction: str) -> bool:
     """Require one positive, unique map number per explicit atom on both sides."""
@@ -294,7 +354,9 @@ def mapping_is_bijective(mapped_reaction: str) -> bool:
     right_maps = maps(right)
     if left_maps is None or right_maps is None:
         return False
-    return len(left_maps) == len(set(left_maps)) and len(right_maps) == len(set(right_maps)) and (set(left_maps) == set(right_maps))
+    return len(left_maps) == len(set(left_maps)) and len(right_maps) == len(set(right_maps)) and (set(left_maps)
+                                                                                                  == set(right_maps))
+
 
 def stable_deduplicate(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     by_mapping: dict[str, dict[str, Any]] = {}
@@ -307,17 +369,23 @@ def stable_deduplicate(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]]
         duplicates += 1
         previous = by_mapping[key]
         previous['original_id'] = ';'.join(sorted(set(previous['original_id'].split(';')) | {row['original_id']}))
-        previous['pubmed_ids'] = json.dumps(sorted(set(json.loads(previous['pubmed_ids'])) | set(json.loads(row['pubmed_ids']))), separators=(',', ':'))
+        previous['pubmed_ids'] = json.dumps(
+            sorted(set(json.loads(previous['pubmed_ids'])) | set(json.loads(row['pubmed_ids']))), separators=(',', ':'))
     return (list(by_mapping.values()), duplicates)
+
 
 def save_output(rows: list[dict[str, Any]], path: Path) -> None:
     columns = ['r_id', 'ground_truth', 'rxn', 'original_id', 'pubmed_ids']
     normalized = []
     for index, row in enumerate(rows):
-        normalized.append({'r_id': index, 'ground_truth': row['ground_truth'], 'rxn': row['rxn'], 'original_id': row['original_id'], 'pubmed_ids': row['pubmed_ids']})
+        normalized.append({
+            'r_id': index, 'ground_truth': row['ground_truth'], 'rxn': row['rxn'], 'original_id': row['original_id'],
+            'pubmed_ids': row['pubmed_ids']
+        })
     frame = pd.DataFrame(normalized, columns=columns)
     path.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(path, index=False, compression={'method': 'gzip', 'compresslevel': 9, 'mtime': 0})
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -326,7 +394,8 @@ def sha256(path: Path) -> str:
             digest.update(block)
     return digest.hexdigest()
 
-def main(argv: list[str] | None=None) -> int:
+
+def main(argv: list[str] | None = None) -> int:
     import synkit
     from rdkit import RDLogger
     args = parse_args(argv)
@@ -363,12 +432,29 @@ def main(argv: list[str] | None=None) -> int:
     mapped, duplicate_count = stable_deduplicate(mapped)
     counts['mapping_duplicates'] = duplicate_count
     save_output(mapped, args.output)
-    provenance = {'builder': Path(__source_file__).name, 'builtAt': datetime.now(timezone.utc).isoformat(), 'dataset': 'BRENDA IUBMB-curated balanced atom mappings', 'source': 'BRENDA', 'endpoint': ENDPOINT, 'downloadPage': DOWNLOAD_URL, 'license': 'CC-BY-4.0', 'licenseUrl': LICENSE_URL, 'mappingSoftware': 'SynKit AAMapper', 'mappingSoftwareVersion': synkit.__version__, 'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id', 'pubmed_ids'], 'sourceFetchedAt': source.get('fetchedAt'), 'selection': {'iubmbOnly': not args.all_reactions, 'allParticipantsStructurallyResolved': True, 'exactAtomBalanceIncludingHydrogen': True, 'formalChargeBalance': True, 'mappingBijectionQc': True, 'independentlyValidated': False}, 'notes': 'isIubmbReaction and BRENDA curation are source-curation markers, not independent experimental validation. Atom mappings were generated by SynKit and computationally checked.', 'counts': {'sourceReactions': len(grouped), 'mappingCandidates': len(candidates), 'outputRows': len(mapped), **dict(sorted(counts.items()))}, 'output': str(args.output), 'outputSha256': sha256(args.output)}
+    provenance = {
+        'builder': Path(__source_file__).name, 'builtAt': datetime.now(timezone.utc).isoformat(),
+        'dataset': 'BRENDA IUBMB-curated balanced atom mappings', 'source': 'BRENDA', 'endpoint': ENDPOINT,
+        'downloadPage': DOWNLOAD_URL, 'license': 'CC-BY-4.0', 'licenseUrl': LICENSE_URL,
+        'mappingSoftware': 'SynKit AAMapper', 'mappingSoftwareVersion': synkit.__version__,
+        'schemaColumns': ['r_id', 'ground_truth', 'rxn', 'original_id', 'pubmed_ids'],
+        'sourceFetchedAt': source.get('fetchedAt'), 'selection': {
+            'iubmbOnly': not args.all_reactions, 'allParticipantsStructurallyResolved': True,
+            'exactAtomBalanceIncludingHydrogen': True, 'formalChargeBalance': True, 'mappingBijectionQc': True,
+            'independentlyValidated': False
+        }, 'notes': 'isIubmbReaction and BRENDA curation are source-curation markers, not independent experimental '
+        'validation. Atom mappings were generated by SynKit and computationally checked.', 'counts': {
+            'sourceReactions': len(grouped), 'mappingCandidates': len(candidates), 'outputRows': len(mapped),
+            **dict(sorted(counts.items()))
+        }, 'output': str(args.output), 'outputSha256': sha256(args.output)
+    }
     if args.provenance_output is not None:
         args.provenance_output.parent.mkdir(parents=True, exist_ok=True)
         args.provenance_output.write_text(json.dumps(provenance, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     LOGGER.info('Saved %d reactions to %s', len(mapped), args.output)
     return 0
+
+
 __configure_runtime(globals(), 'script/build_brenda_balanced.py')
 if __name__ == '__main__':
     raise SystemExit(main())

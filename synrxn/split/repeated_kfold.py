@@ -326,7 +326,7 @@ class RepeatedKFoldsSplitter:
                     shuffled_groups = unique_groups.copy()
                     rs.shuffle(shuffled_groups)
                     val_group_count = max(1, min(len(shuffled_groups) - 1,
-                                               round(len(shuffled_groups) * self._val_frac_within_holdout)))
+                                                 round(len(shuffled_groups) * self._val_frac_within_holdout)))
                     validation_groups = shuffled_groups[:val_group_count]
                     validation_mask = np.isin(group_values, validation_groups)
                     val_idx = hold_idx[validation_mask]

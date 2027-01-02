@@ -31,11 +31,14 @@ class _HistoricalImports(ast.NodeTransformer):
             if redirected:
                 statements.append(ast.ImportFrom(module='synrxn.reconstruction.paths', names=redirected, level=0))
             return [ast.copy_location(item, node) for item in statements]
-        if node.level == 0 and node.module and (node.module == 'kdd.coverage' or node.module.startswith('kdd.coverage.')):
+        if node.level == 0 and node.module and (node.module == 'kdd.coverage'
+                                                or node.module.startswith('kdd.coverage.')):
             node.module = 'synrxn.reconstruction.coverage' + node.module.removeprefix('kdd.coverage')
         elif node.module in {'kdd.reproduce', 'kdd.prepare_ncs_yield_splits'} and node.level == 0:
-            node.module = {'kdd.reproduce': 'synrxn.reconstruction.families.suite',
-                           'kdd.prepare_ncs_yield_splits': 'synrxn.reconstruction.families.outcomes.reaction_success._bh_hte_ood'}[node.module]
+            node.module = {
+                'kdd.reproduce': 'synrxn.reconstruction.families.suite',
+                'kdd.prepare_ncs_yield_splits': 'synrxn.reconstruction.families.outcomes.reaction_success._bh_hte_ood'
+            }[node.module]
         elif node.module == 'kdd' and node.level == 0:
             names = {'reproduce': 'suite', 'prepare_ncs_yield_splits': 'assay'}
             if any(alias.name not in names for alias in node.names):
@@ -46,25 +49,32 @@ class _HistoricalImports(ast.NodeTransformer):
         elif node.module in {'process.aam', 'process.rbl'} and node.level == 0:
             task = {'process.aam': 'atom_mapping', 'process.rbl': 'reaction_balancing'}[node.module]
             node.module = f'synrxn.reconstruction.families.representation.{task}._sources.conversion'
-        elif node.module in {'script.build_classification_dataset', 'script.build_synthesis_dataset'} and node.level == 0:
-            node.module = {'script.build_classification_dataset': 'synrxn.reconstruction.families.representation.reaction_classification._classification',
-                           'script.build_synthesis_dataset': 'synrxn.reconstruction.families.transformations._synthesis'}[node.module]
+        elif node.module in {'script.build_classification_dataset', 'script.build_synthesis_dataset'
+                             } and node.level == 0:
+            node.module = {
+                'script.build_classification_dataset': (
+                    'synrxn.reconstruction.families.representation.reaction_classification._classification'
+                ),
+                'script.build_synthesis_dataset': 'synrxn.reconstruction.families.transformations._synthesis',
+            }[node.module]
         elif node.module == 'script.audit_ncs_baselines' and node.level == 0:
-            statements = ast.parse('from synrxn.reconstruction.provenance.source_history import load_tool as __load_tool\n'
-                                   '__old_tool = __load_tool("audit_ncs_baselines")').body
+            statements = ast.parse(
+                'from synrxn.reconstruction.provenance.source_history import load_tool as __load_tool\n'
+                '__old_tool = __load_tool("audit_ncs_baselines")').body
             for alias in node.names:
                 if alias.name == '*':
                     raise ValueError('Historical wildcard imports require an explicit package facade')
                 statements.append(ast.Assign(targets=[ast.Name(id=alias.asname or alias.name, ctx=ast.Store())],
-                                              value=ast.Attribute(value=ast.Name(id='__old_tool', ctx=ast.Load()),
-                                                                  attr=alias.name, ctx=ast.Load())))
+                                             value=ast.Attribute(value=ast.Name(id='__old_tool', ctx=ast.Load()),
+                                                                 attr=alias.name, ctx=ast.Load())))
             return [ast.copy_location(item, node) for item in statements]
         return node
 
     def visit_keyword(self, node):
         if node.arg == 'default':
             value = node.value
-            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == 'Path' and value.args:
+            if isinstance(value, ast.Call) and isinstance(value.func,
+                                                          ast.Name) and value.func.id == 'Path' and value.args:
                 value = value.args[0]
             if isinstance(value, ast.Constant) and isinstance(value.value, str) and value.value.startswith('reports/'):
                 value.value = '.cache/synrxn/runs/builders/' + value.value.removeprefix('reports/')
@@ -127,7 +137,9 @@ class _PackagedMcsaSubprocess:
     def run(self, command, *args, **kwargs):
         if (isinstance(command, (list, tuple)) and len(command) >= 2
                 and str(command[1]) == str(REPO / 'script/prepare_mcsa_task.py')):
-            command = [command[0], '-m', 'synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa', *command[2:]]
+            command = [
+                command[0], '-m', 'synrxn.reconstruction.families.mechanisms.mechanistic_prediction._mcsa', *command[2:]
+            ]
         return self.module.run(command, *args, **kwargs)
 
 
@@ -252,6 +264,7 @@ def configure_runtime(namespace, relative):
             namespace[name] = aliased
     if relative == 'kdd/coverage/rights.py' and '_path' in namespace:
         original_path = namespace['_path']
+
         def aliased_rights_path(repo, value):
             path = original_path(repo, value)
             return source_path(path, repo) if path is not None else None
@@ -273,9 +286,11 @@ def materialize_source(relative, original_path=None):
     guards = [node for node in tree.body if _main_guard(node)]
     definitions = [node for node in tree.body if not _main_guard(node)]
     position = 0
-    if definitions and isinstance(definitions[0], ast.Expr) and isinstance(definitions[0].value, ast.Constant) and isinstance(definitions[0].value.value, str):
+    if definitions and isinstance(definitions[0], ast.Expr) and isinstance(
+            definitions[0].value, ast.Constant) and isinstance(definitions[0].value.value, str):
         position = 1
-    while position < len(definitions) and isinstance(definitions[position], ast.ImportFrom) and definitions[position].module == '__future__':
+    while position < len(definitions) and isinstance(definitions[position],
+                                                     ast.ImportFrom) and definitions[position].module == '__future__':
         position += 1
     used_names = {node.id for node in ast.walk(tree)
                   if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)}
@@ -290,7 +305,8 @@ def materialize_source(relative, original_path=None):
         'from synrxn.reconstruction.provenance.compat import ' + ', '.join(runtime_imports) + '\n'
         '__source_file__ = __historical_file(' + repr(relative) + ')\n').body
     configure = ast.parse('__configure_runtime(globals(), ' + repr(relative) + ')').body
-    tree = ast.Module(body=[*definitions[:position], *header, *definitions[position:], *configure, *guards], type_ignores=[])
+    tree = ast.Module(body=[*definitions[:position], *header, *definitions[position:], *configure, *guards],
+                      type_ignores=[])
     ast.fix_missing_locations(tree)
     # Compiling here catches invalid future-import ordering or transformed AST
     # before a caller replaces the current package implementation.

@@ -201,7 +201,6 @@ class OfflineNativeExtraction(unittest.TestCase):
             self.assertEqual(before, after, "Offline parsing must preserve already verified native cache files")
 
 
-
 def test_native_outputs_compare_against_relocated_sources_and_detect_changes(tmp_path):
     repo, workspace = tmp_path / 'repo', tmp_path / 'workspace'
     stored = repo / 'Data/tables/coverage/knowledge/documents.csv'
@@ -227,6 +226,7 @@ def test_native_comparison_rejects_unexpected_outputs(tmp_path):
     records = rebuild.compare_workspace(workspace, repo)
     assert sum(r['status'] == 'verified' for r in records) == 1
     assert any(r.get('error') == 'Unexpected generated file' for r in records)
+
 
 if __name__ == "__main__":
     unittest.main()

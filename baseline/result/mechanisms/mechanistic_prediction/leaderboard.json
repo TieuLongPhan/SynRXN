@@ -1,0 +1,380 @@
+[
+  {
+    "id": "mechanistic_prediction/synepd_random",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Random split (5-fold, SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 770.0,
+    "groups": 770.0,
+    "group_unit": "test record",
+    "population": "770",
+    "split": "Five rotating 80/10/10 folds (1,232 train / 154 val / 154 test per fold; 770 total test evaluations) from SynElectra data/benchmark/synepd/random/.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 36.06 \u00b1 0.40%, macro: 36.16 \u00b1 0.40%, Bag@1 micro: 39.91 \u00b1 0.52%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 36.06060606060606,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 23.506493506493506,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 10.0,
+        "status": "reference",
+        "rank": 3
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.7792207792207793,
+        "status": "reference",
+        "rank": 4
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_reaction_center",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Reaction-centre split (5-fold, SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 770.0,
+    "groups": 770.0,
+    "group_unit": "test record",
+    "population": "770",
+    "split": "Five rotating 80/10/10 folds grouped by reaction centre (1,232 train / 154 val / 154 test per fold; 770 total test evaluations) from SynElectra data/benchmark/synepd/reaction_center/.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 36.02 \u00b1 0.92%, macro: 36.49 \u00b1 0.90%, Bag@1 micro: 39.35 \u00b1 1.01%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 36.01731601731602,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 27.142857142857146,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 10.519480519480519,
+        "status": "reference",
+        "rank": 3
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.5194805194805194,
+        "status": "reference",
+        "rank": 4
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_center_length",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Centre-length OOD split (SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 414.0,
+    "groups": 414.0,
+    "group_unit": "test record",
+    "population": "414",
+    "split": "Fixed OOD split (1,065 train / 56 val / 414 test; train/val 1\u20134 arrows, test \u22655 arrows) from SynElectra data/benchmark/synepd/center_length.json.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 6.12 \u00b1 1.24%, macro: 6.04 \u00b1 1.27%, Bag@1 micro: 8.05 \u00b1 1.19%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 6.119162640901771,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_step_junction",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Step-junction OOD split (SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 163.0,
+    "groups": 163.0,
+    "group_unit": "test record",
+    "population": "163",
+    "split": "Fixed OOD split holding out unseen step junctions (1,219 train / 157 val / 163 test) from SynElectra data/benchmark/synepd/step_junction.json.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 4.29 \u00b1 1.23%, macro: 4.29 \u00b1 1.23%, Bag@1 micro: 5.73 \u00b1 0.94%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 4.294478527607362,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 0.6134969325153374,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 3
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 3
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_primitive_arrow",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Primitive-arrow OOD split (SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 208.0,
+    "groups": 208.0,
+    "group_unit": "test record",
+    "population": "208",
+    "split": "Fixed OOD split holding out a primitive arrow type (1,194 train / 133 val / 208 test) from SynElectra data/benchmark/synepd/primitive_arrow.json.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 3.04 \u00b1 0.56%, macro: 3.10 \u00b1 0.57%, Bag@1 micro: 3.37 \u00b1 0.48%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 3.044871794871795,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_transient",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Transient OOD split (SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 134.0,
+    "groups": 134.0,
+    "group_unit": "test record",
+    "population": "134",
+    "split": "Fixed OOD split holding out transient intermediates (1,339 train / 67 val / 134 test) from SynElectra data/benchmark/synepd/transient.json.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 11.44 \u00b1 0.43%, macro: 11.62 \u00b1 0.16%, Bag@1 micro: 12.19 \u00b1 0.43%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 11.44278606965174,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 2.2388059701492535,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 1.4925373134328357,
+        "status": "reference",
+        "rank": 3
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 4
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  },
+  {
+    "id": "mechanistic_prediction/synepd_arrow_composition",
+    "task": "mechanistic_prediction",
+    "family": "mechanisms",
+    "dataset": "SynEPD polar mechanism annotations",
+    "endpoint": "Arrow-composition OOD split (SynEPD-1540) \u2014 Top-1 arrow order",
+    "metric": "Top-1 path recovery",
+    "unit": "%",
+    "better": "Higher",
+    "stage": "Compared",
+    "items": 161.0,
+    "groups": 161.0,
+    "group_unit": "test record",
+    "population": "161",
+    "split": "Fixed OOD split holding out arrow-type compositions (1,219 train / 160 val / 161 test) from SynElectra data/benchmark/synepd/arrow_composition.json.",
+    "evidence": "ChRIMP: SynElectra 3-seed scored archives (seeds 40\u201342); templates: SynRXN paths.py strict SynKit 1.7.0 replay",
+    "notes": "Evaluated on the 1,540-record SynEPD v0.4.1 MC-representative subset (100% matched by source_record_id to SynRXN Table 10) using identical train/test IDs. ChRIMP scores are 3-seed mean \u00b1 SD (seeds 40\u201342) from SynElectra results/synepd/2026-12-18/ (Order@1 micro: 45.76 \u00b1 0.36%, macro: 45.76 \u00b1 0.36%, Bag@1 micro: 46.79 \u00b1 0.36%). Template baselines (Edit template transfer, Local environment retrieval, Most frequent applicable template control) use baseline/script/mechanisms/mechanistic_prediction/paths.py on the exact same train/test partitions; for all three template methods, strict trajectory match equals flat arrow-order match. Diagnostic records synepd:1023 and synepd:1568 (DELTA_CONSISTENT) are excluded from template libraries and retained as misses in the denominator.",
+    "entries": [
+      {
+        "method": "ChRIMP",
+        "role": "Proposed method",
+        "score": 45.75569358178054,
+        "status": "reference",
+        "rank": 1
+      },
+      {
+        "method": "Edit template transfer",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Local environment retrieval",
+        "role": "Alternative method",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      },
+      {
+        "method": "Most frequent applicable template",
+        "role": "Control",
+        "score": 0.0,
+        "status": "reference",
+        "rank": 2
+      }
+    ],
+    "gain": {
+      "value": null,
+      "lower": null,
+      "upper": null,
+      "draws": null
+    }
+  }
+]

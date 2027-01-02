@@ -6,7 +6,7 @@ Release notes
 
 - The review dashboard adds task decisions for 125 candidate evaluations, baseline
   results for the 93 retained evaluations and follow-up studies of those results.
-- ``dashboard/verify_results.py`` checks the saved results offline.
+- ``baseline/script/common/verify_results.py`` checks the saved results offline.
 - The prepared tables are unchanged from 1.5.0 and remain in
   ``Data/releases/1.5.0/``.
 

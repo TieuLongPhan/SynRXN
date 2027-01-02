@@ -20,8 +20,16 @@ from rdkit.Chem.MolStandardize import rdMolStandardize
 from sklearn.model_selection import train_test_split
 
 from synrxn.reconstruction.paths import REPO, physical_path
-from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import csv_writer, inspect_rxn, inspect_smiles
-from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import checked_file, download, digest
+from synrxn.reconstruction.families.representation.atom_mapping._sources.audit_metamdb_aam import (
+    csv_writer,
+    inspect_rxn,
+    inspect_smiles,
+)
+from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import (
+    checked_file,
+    download,
+    digest,
+)
 
 COMMIT = 'b1d428f3ed2d1ef5a1311150cc335ba1a916c06a'
 NAMES = ('metamdb', 'metambd_cyclic')
@@ -190,8 +198,8 @@ def build(name, cases, output, source_pin):
                 if counts['source_rows'] % 10000 == 0:
                     print(f'{name}: inspected {counts["source_rows"]:,} records', flush=True)
         report = {
-            'schema': SCHEMA, 'dataset': name, 'rows': len(identifiers), 'columns': fields,
-            'counts': dict(counts), 'by_role': dict(roles), 'source': source_pin,
+            'schema': SCHEMA, 'dataset': name, 'rows': len(identifiers), 'columns': fields, 'counts': dict(counts),
+            'by_role': dict(roles), 'source': source_pin,
             'reference_policy': 'first supplied reference only; no tautomer canonicalization',
             'deduplication': 'none; all usable source memberships retained',
             'mapping_policy': 'retain source heavy-atom correspondences; no remapping or completion',
@@ -199,12 +207,12 @@ def build(name, cases, output, source_pin):
             'validation_status': 'human_review_unverified',
             'split_policy': ('upstream stratified 80/20 split, random_state=42, cluster strata'
                              if name == 'metambd_cyclic' else 'unsplit; no artificial assignment'),
-            'runtime_versions': {key: version(key) for key in ['rdkit', 'numpy', 'scikit-learn']},
-            'implementation': [
-                {'path': str(path.relative_to(REPO)), 'sha256': digest(path)}
-                for path in [Path(__file__).resolve(), REPO / 'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_metamdb_aam.py']
-            ],
-            'qualification': 'Source reference mappings; no independent human validation claimed.',
+            'runtime_versions': {key: version(key)
+                                 for key in ['rdkit', 'numpy', 'scikit-learn']},
+            'implementation': [{'path': str(path.relative_to(REPO)), 'sha256': digest(path)} for path in [
+                Path(__file__).resolve(), REPO /
+                'synrxn/reconstruction/families/representation/atom_mapping/_sources/audit_metamdb_aam.py'
+            ]], 'qualification': 'Source reference mappings; no independent human validation claimed.',
         }
         write_json(folder / 'native_report.json', report)
         write_json(folder / 'native_source.json', {

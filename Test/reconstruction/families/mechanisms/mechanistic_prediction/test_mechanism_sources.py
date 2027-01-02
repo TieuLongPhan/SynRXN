@@ -33,7 +33,9 @@ def test_endpoint_screen_does_not_certify_supplied_atom_transport():
 
 def test_endpoint_screen_keeps_isotopes_and_explicit_hydrogen_inventory():
     assert audit.endpoint_signature('[13CH4:1]>>[13CH4:1]') != audit.endpoint_signature('[CH4:1]>>[CH4:1]')
-    assert audit.endpoint_signature('[OH2:1]>>[OH2:1]') != audit.endpoint_signature('[O:1]([H:2])[H:3]>>[O:1]([H:2])[H:3]')
+    assert audit.endpoint_signature('[OH2:1]>>[OH2:1]') != audit.endpoint_signature(
+        '[O:1]([H:2])[H:3]>>[O:1]([H:2])[H:3]'
+    )
 
 
 def test_native_group_boundary_changes_are_not_erased_by_invariant_gate():

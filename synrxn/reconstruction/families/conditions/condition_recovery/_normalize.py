@@ -14,7 +14,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterator, Mapping
 
-from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import _canonical_unmapped_side, _clean, _hash, sha256_path
+from synrxn.reconstruction.families.outcomes.yield_conversion._normalize import _canonical_unmapped_side, _clean, _hash, sha256_path  # noqa: E501
 
 CONDITION_COLUMNS = (
     "sample_id",

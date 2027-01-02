@@ -22,7 +22,11 @@ import tempfile
 from synrxn.reconstruction.paths import REPO, repo_path
 
 from synrxn.reconstruction.families.representation.atom_mapping._sources.aam_sources import digest, require, write_json
-from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_dump import COLUMNS, OUTPUT_SCHEMA as SCHEMA, FlowerDump
+from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_dump import (
+    COLUMNS,
+    OUTPUT_SCHEMA as SCHEMA,
+    FlowerDump,
+)
 
 DUMP = repo_path('Data/dumps/flower.dump.zip')
 OUTPUT = REPO / '.cache/flower/native-product'
@@ -156,7 +160,10 @@ def publish(source, output):
 
 
 def combine(args, entries):
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_export import _write_csv, _write_jsonlines
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mc_export import (
+        _write_csv,
+        _write_jsonlines,
+    )
 
     rows, witnesses, summaries = [], [], {}
     for entry in entries:

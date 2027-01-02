@@ -105,7 +105,9 @@ STYLE = {
         "width_cm": 17.78, "height_cm": 11.60, "body_pt": 6.6,
         "title_pt": 8.6, "rule_pt": 0.55, "corner_pt": 2.5, "badge_mm": 4.6,
     },
-    "adaptation": "Periodic-table layout at final KDD width: twelve family columns in reading order from electrons to enzymes, each family coloured along one navy-to-purple spectrum derived from the thesis palette, task tiles shaded by bound table views. No panel frames, badges or bullets.",
+    "adaptation": "Periodic-table layout at final KDD width: twelve family columns in reading order from electrons to "
+    "enzymes, each family coloured along one navy-to-purple spectrum derived from the thesis palette, "
+    "task tiles shaded by bound table views. No panel frames, badges or bullets.",
 }
 NCS_ID = ("canonical", "yield/buchwald_hartwig_ood")
 MINOT_IDS = {
@@ -281,9 +283,12 @@ def render_tikz(inventory):
         r"\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]",
         rf"\path[use as bounding box] (0,0) rectangle ({W},-{H});",
         r"\tikzset{",
-        r" sx head/.style={anchor=west,align=left,inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont" + nohyphen + "},",
+        r" sx head/.style={anchor=west,align=left,inner"
+        r" sep=0pt,text=white,font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont" + nohyphen + "},",
         r" sx icon/.style={circle,fill=white,inner sep=0pt,minimum size=5.0mm,font=\fontsize{8.4}{8.4}\selectfont},",
-        r" sx task/.style={anchor=west,align=left,inner sep=0pt,font=\sffamily\fontsize{6.4}{7.2}\selectfont" + nohyphen + "},",
+        r" sx task/.style={anchor=west,align=left,inner sep=0pt,font=\sffamily\fontsize{6.4}{7.2}\selectfont"
+        + nohyphen
+        + "},",
         r" sx num/.style={anchor=east,inner sep=0pt,font=\sffamily\bfseries\fontsize{6.6}{6.6}\selectfont},",
         r"}",
     ])
@@ -298,7 +303,10 @@ def render_tikz(inventory):
         lines.extend([
             f"% family: {fid}",
             rf"\fill[{colour}] ({left:.3f},{top:.3f}) rectangle ({right:.3f},{top - head:.3f});",
-            rf"\node[sx icon,text={colour}] at ({left + .34:.3f},{top - head / 2:.3f}) {{\faIcon{{{FAMILY_ICONS[fid]}}}}};",
+            (
+                rf"\node[sx icon,text={colour}] at ({left + .34:.3f},{top - head / 2:.3f})"
+                rf" {{\faIcon{{{FAMILY_ICONS[fid]}}}}};"
+            ),
             rf"\node[sx head] at ({left + .66:.3f},{top - head / 2:.3f}) {{{label}}};",
         ])
         y = top - head - tile_gap
@@ -309,7 +317,10 @@ def render_tikz(inventory):
             lines.extend([
                 "% task: " + task["id"],
                 rf"\fill[{colour}!{p}] ({left:.3f},{y:.3f}) rectangle ({right:.3f},{y - tile:.3f});",
-                rf"\node[sx task,text={text},text width={width - .62:.2f}cm] at ({left + .12:.3f},{y - tile / 2:.3f}) {{{latex(task['display_label'])}}};",
+                (
+                    rf"\node[sx task,text={text},text width={width - .62:.2f}cm] at"
+                    rf" ({left + .12:.3f},{y - tile / 2:.3f}) {{{latex(task['display_label'])}}};"
+                ),
                 rf"\node[sx num,text={text}] at ({right - .10:.3f},{y - tile / 2:.3f}) {{{views}}};",
             ])
             y -= tile + tile_gap

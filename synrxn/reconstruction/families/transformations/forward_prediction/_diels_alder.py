@@ -47,7 +47,10 @@ from typing import Any, Callable, DefaultDict, Iterable, Literal, Optional, Sequ
 import pandas as pd
 from synkit.Chem.Reaction.standardize import Standardize
 from synkit.IO import gml_to_its
-DATA_URL = 'https://raw.githubusercontent.com/Goodman-lab/TwoBondChem/refs/heads/main/dataset/diels_alder_data_v7_19052024.csv'
+
+DATA_URL = (
+    'https://raw.githubusercontent.com/Goodman-lab/TwoBondChem/refs/heads/main/dataset/diels_alder_data_v7_19052024.csv'
+)
 DEFAULT_OUTPUT = Path('Data/synthesis/da.csv.gz')
 REACTION_COLUMN = 'reaction'
 ORIGINAL_REACTION_COLUMN = 'reaction_original'
@@ -55,8 +58,25 @@ INFERRED_COLUMN = 'rsmi'
 GroupedRSMI = dict[str, list[str]]
 FailedRSMI = list[tuple[str, Exception]]
 RuleLike = Any
-RULE_1 = '\nrule [\n   ruleID "rule"\n   left [\n      edge [ source 1 target 3 label "=" ]\n      edge [ source 2 target 4 label "=" ]\n      edge [ source 3 target 5 label "-" ]\n      edge [ source 5 target 6 label "=" ]\n   ]\n   context [\n      node [ id 1 label "C" ]\n      node [ id 2 label "C" ]\n      node [ id 3 label "C" ]\n      node [ id 4 label "C" ]\n      node [ id 5 label "C" ]\n      node [ id 6 label "C" ]\n   ]\n   right [\n      edge [ source 1 target 2 label "-" ]\n      edge [ source 1 target 3 label "-" ]\n      edge [ source 2 target 4 label "-" ]\n      edge [ source 3 target 5 label "=" ]\n      edge [ source 4 target 6 label "-" ]\n      edge [ source 5 target 6 label "-" ]\n   ]\n]\n'
-RULE_2 = '\nrule [\n   ruleID "rule"\n   left [\n      edge [ source 1 target 2 label "=" ]\n      edge [ source 2 target 4 label "-" ]\n      edge [ source 3 target 5 label "#" ]\n      edge [ source 4 target 6 label "=" ]\n   ]\n   context [\n      node [ id 1 label "C" ]\n      node [ id 2 label "C" ]\n      node [ id 3 label "C" ]\n      node [ id 4 label "C" ]\n      node [ id 5 label "C" ]\n      node [ id 6 label "C" ]\n   ]\n   right [\n      edge [ source 1 target 2 label "-" ]\n      edge [ source 1 target 3 label "-" ]\n      edge [ source 2 target 4 label "=" ]\n      edge [ source 3 target 5 label "=" ]\n      edge [ source 4 target 6 label "-" ]\n      edge [ source 5 target 6 label "-" ]\n   ]\n]\n'
+RULE_1 = (
+    '\nrule [\n   ruleID "rule"\n   left [\n      edge [ source 1 target 3 label "=" ]\n      edge [ source 2 target 4'
+    ' label "=" ]\n      edge [ source 3 target 5 label "-" ]\n      edge [ source 5 target 6 label "=" ]\n   ]\n  '
+    ' context [\n      node [ id 1 label "C" ]\n      node [ id 2 label "C" ]\n      node [ id 3 label "C" ]\n     '
+    ' node [ id 4 label "C" ]\n      node [ id 5 label "C" ]\n      node [ id 6 label "C" ]\n   ]\n   right [\n     '
+    ' edge [ source 1 target 2 label "-" ]\n      edge [ source 1 target 3 label "-" ]\n      edge [ source 2 target 4'
+    ' label "-" ]\n      edge [ source 3 target 5 label "=" ]\n      edge [ source 4 target 6 label "-" ]\n      edge ['
+    ' source 5 target 6 label "-" ]\n   ]\n]\n'
+)
+RULE_2 = (
+    '\nrule [\n   ruleID "rule"\n   left [\n      edge [ source 1 target 2 label "=" ]\n      edge [ source 2 target 4'
+    ' label "-" ]\n      edge [ source 3 target 5 label "#" ]\n      edge [ source 4 target 6 label "=" ]\n   ]\n  '
+    ' context [\n      node [ id 1 label "C" ]\n      node [ id 2 label "C" ]\n      node [ id 3 label "C" ]\n     '
+    ' node [ id 4 label "C" ]\n      node [ id 5 label "C" ]\n      node [ id 6 label "C" ]\n   ]\n   right [\n     '
+    ' edge [ source 1 target 2 label "-" ]\n      edge [ source 1 target 3 label "-" ]\n      edge [ source 2 target 4'
+    ' label "=" ]\n      edge [ source 3 target 5 label "=" ]\n      edge [ source 4 target 6 label "-" ]\n      edge ['
+    ' source 5 target 6 label "-" ]\n   ]\n]\n'
+)
+
 
 @dataclass(frozen=True)
 class InferenceStats:
@@ -66,7 +86,8 @@ class InferenceStats:
     inferred_rows: int
     missing_inference: int
 
-def standardize_rsmi(rsmi: str, *, std: Standardize, remove_aam: bool=True, ignore_stereo: bool=True) -> str:
+
+def standardize_rsmi(rsmi: str, *, std: Standardize, remove_aam: bool = True, ignore_stereo: bool = True) -> str:
     """Standardize one reaction SMILES.
 
     :param rsmi: Input reaction SMILES.
@@ -83,7 +104,9 @@ def standardize_rsmi(rsmi: str, *, std: Standardize, remove_aam: bool=True, igno
     """
     return std.fit(rsmi, remove_aam=remove_aam, ignore_stereo=ignore_stereo)
 
-def group_rsmi(results: Iterable[str], *, std: Optional[Standardize]=None, remove_duplicates: bool=True, return_failed: bool=False, ignore_stereo: bool=True) -> GroupedRSMI | tuple[GroupedRSMI, FailedRSMI]:
+
+def group_rsmi(results: Iterable[str], *, std: Optional[Standardize] = None, remove_duplicates: bool = True,
+               return_failed: bool = False, ignore_stereo: bool = True) -> GroupedRSMI | tuple[GroupedRSMI, FailedRSMI]:
     """Group original atom-mapped reaction SMILES by standardized unmapped RSMI.
 
     :param results: Atom-mapped reaction SMILES candidates.
@@ -122,6 +145,7 @@ def group_rsmi(results: Iterable[str], *, std: Optional[Standardize]=None, remov
         return (grouped_dict, failed)
     return grouped_dict
 
+
 def get_reactants_from_rsmi(rsmi: str) -> str:
     """Extract the reactant side from a reaction SMILES.
 
@@ -140,15 +164,21 @@ def get_reactants_from_rsmi(rsmi: str) -> str:
         raise ValueError(f'Invalid reaction SMILES. Empty reactant side: {rsmi!r}')
     return reactants
 
-@overload
-def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize]=None, remove_duplicates: bool=True, return_all: Literal[True]=True, ignore_stereo: bool=True) -> list[str] | None:
-    ...
 
 @overload
-def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize]=None, remove_duplicates: bool=True, return_all: Literal[False], ignore_stereo: bool=True) -> str | None:
+def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize] = None, remove_duplicates: bool = True,
+          return_all: Literal[True] = True, ignore_stereo: bool = True) -> list[str] | None:
     ...
 
-def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize]=None, remove_duplicates: bool=True, return_all: bool=True, ignore_stereo: bool=True) -> list[str] | str | None:
+
+@overload
+def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize] = None, remove_duplicates: bool = True,
+          return_all: Literal[False], ignore_stereo: bool = True) -> str | None:
+    ...
+
+
+def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize] = None, remove_duplicates: bool = True,
+          return_all: bool = True, ignore_stereo: bool = True) -> list[str] | str | None:
     """Infer mapped reaction candidates from one reaction center.
 
     :param rsmi: Target reaction SMILES. Can be mapped or unmapped.
@@ -183,7 +213,9 @@ def infer(rsmi: str, rc: RuleLike, *, std: Optional[Standardize]=None, remove_du
         return None
     return matches if return_all else matches[0]
 
-def infer_with_rules(rsmi: str, rules: Sequence[RuleLike], *, std: Standardize, ignore_stereo: bool=True, remove_duplicates: bool=True) -> str | None:
+
+def infer_with_rules(rsmi: str, rules: Sequence[RuleLike], *, std: Standardize, ignore_stereo: bool = True,
+                     remove_duplicates: bool = True) -> str | None:
     """Try multiple reaction rules in order and return the first inferred candidate.
 
     :param rsmi: Standardized reaction SMILES.
@@ -201,10 +233,12 @@ def infer_with_rules(rsmi: str, rules: Sequence[RuleLike], *, std: Standardize, 
     :rtype: str | None
     """
     for rc in rules:
-        candidate = infer(rsmi, rc, std=std, remove_duplicates=remove_duplicates, return_all=False, ignore_stereo=ignore_stereo)
+        candidate = infer(rsmi, rc, std=std, remove_duplicates=remove_duplicates, return_all=False,
+                          ignore_stereo=ignore_stereo)
         if candidate is not None:
             return candidate
     return None
+
 
 def build_rules() -> list[RuleLike]:
     """Compile GML rules into ITS reaction-center objects.
@@ -213,6 +247,7 @@ def build_rules() -> list[RuleLike]:
     :rtype: list[Any]
     """
     return [gml_to_its(RULE_1), gml_to_its(RULE_2)]
+
 
 def load_dataset(path_or_url: str | Path) -> pd.DataFrame:
     """Load the Diels-Alder dataset.
@@ -226,7 +261,10 @@ def load_dataset(path_or_url: str | Path) -> pd.DataFrame:
     logging.info('Loading dataset from %s', path_or_url)
     return pd.read_csv(path_or_url)
 
-def standardize_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, std: Standardize, ignore_stereo: bool=True, keep_original: bool=True) -> tuple[pd.DataFrame, FailedRSMI]:
+
+def standardize_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, std: Standardize,
+                                  ignore_stereo: bool = True,
+                                  keep_original: bool = True) -> tuple[pd.DataFrame, FailedRSMI]:
     """Standardize the reaction column in a DataFrame.
 
     :param df: Input dataset.
@@ -266,7 +304,9 @@ def standardize_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, std
     df[reaction_column] = standardized
     return (df, failed)
 
-def infer_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, inferred_column: str, rules: Sequence[RuleLike], std: Standardize, ignore_stereo: bool=True) -> pd.DataFrame:
+
+def infer_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, inferred_column: str, rules: Sequence[RuleLike],
+                            std: Standardize, ignore_stereo: bool = True) -> pd.DataFrame:
     """Infer mapped RSMI candidates for each standardized reaction in a DataFrame.
 
     :param df: Input dataset.
@@ -300,7 +340,10 @@ def infer_dataset_reactions(df: pd.DataFrame, *, reaction_column: str, inferred_
     df[inferred_column] = inferred
     return df
 
-def prepare_dataset(df: pd.DataFrame, *, reaction_column: str=REACTION_COLUMN, inferred_column: str=INFERRED_COLUMN, rules: Optional[Sequence[RuleLike]]=None, std: Optional[Standardize]=None, ignore_stereo: bool=True, keep_original: bool=True) -> tuple[pd.DataFrame, InferenceStats]:
+
+def prepare_dataset(df: pd.DataFrame, *, reaction_column: str = REACTION_COLUMN, inferred_column: str = INFERRED_COLUMN,
+                    rules: Optional[Sequence[RuleLike]] = None, std: Optional[Standardize] = None,
+                    ignore_stereo: bool = True, keep_original: bool = True) -> tuple[pd.DataFrame, InferenceStats]:
     """Standardize reactions and infer mapped RSMI candidates.
 
     :param df: Input dataset.
@@ -324,12 +367,18 @@ def prepare_dataset(df: pd.DataFrame, *, reaction_column: str=REACTION_COLUMN, i
     standardizer = std or Standardize()
     compiled_rules = list(rules) if rules is not None else build_rules()
     total_rows = len(df)
-    df, failed_standardizations = standardize_dataset_reactions(df, reaction_column=reaction_column, std=standardizer, ignore_stereo=ignore_stereo, keep_original=keep_original)
-    df = infer_dataset_reactions(df, reaction_column=reaction_column, inferred_column=inferred_column, rules=compiled_rules, std=standardizer, ignore_stereo=ignore_stereo)
+    df, failed_standardizations = standardize_dataset_reactions(df, reaction_column=reaction_column, std=standardizer,
+                                                                ignore_stereo=ignore_stereo,
+                                                                keep_original=keep_original)
+    df = infer_dataset_reactions(df, reaction_column=reaction_column, inferred_column=inferred_column,
+                                 rules=compiled_rules, std=standardizer, ignore_stereo=ignore_stereo)
     standardized_rows = int(df[reaction_column].notna().sum())
     inferred_rows = int(df[inferred_column].notna().sum())
-    stats = InferenceStats(total_rows=total_rows, standardized_rows=standardized_rows, failed_standardizations=len(failed_standardizations), inferred_rows=inferred_rows, missing_inference=standardized_rows - inferred_rows)
+    stats = InferenceStats(total_rows=total_rows, standardized_rows=standardized_rows,
+                           failed_standardizations=len(failed_standardizations), inferred_rows=inferred_rows,
+                           missing_inference=standardized_rows - inferred_rows)
     return (df, stats)
+
 
 def save_dataframe(df: pd.DataFrame, output: str | Path) -> None:
     """Save a DataFrame as gzipped CSV.
@@ -351,6 +400,7 @@ def save_dataframe(df: pd.DataFrame, output: str | Path) -> None:
         logging.warning('Could not use `synrxn.io.io.save_df_gz`; falling back to pandas. Reason: %s', exc)
         df.to_csv(output, index=False, compression='gzip')
     logging.info('Saved output to %s', output)
+
 
 def try_import_process_aam() -> Optional[Callable[..., Any]]:
     """Optionally import `process_aam` from `process.aam`.
@@ -379,7 +429,8 @@ def try_import_process_aam() -> Optional[Callable[..., Any]]:
     except Exception:
         return None
 
-def optionally_apply_process_aam(df: pd.DataFrame, *, enabled: bool=False) -> pd.DataFrame:
+
+def optionally_apply_process_aam(df: pd.DataFrame, *, enabled: bool = False) -> pd.DataFrame:
     """Optionally apply a user-defined `process_aam` function.
 
     .. rubric:: Notes
@@ -410,21 +461,27 @@ def optionally_apply_process_aam(df: pd.DataFrame, *, enabled: bool=False) -> pd
         raise TypeError(f'`process_aam(df)` must return a pandas DataFrame or None. Got {type(result)!r}.')
     return result
 
-def parse_args(argv: Optional[Sequence[str]]=None) -> argparse.Namespace:
+
+def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Infer mapped RSMI candidates for the TwoBondChem DA dataset.')
     parser.add_argument('--input', default=DATA_URL, help='Input CSV path or URL.')
     parser.add_argument('--output', default=str(DEFAULT_OUTPUT), help='Output gzipped CSV path.')
     parser.add_argument('--reaction-column', default=REACTION_COLUMN, help='Column containing reaction SMILES.')
     parser.add_argument('--inferred-column', default=INFERRED_COLUMN, help='Output column for inferred mapped RSMI.')
-    parser.add_argument('--keep-original', action='store_true', default=True, help='Keep original reaction strings in `reaction_original`.')
+    parser.add_argument('--keep-original', action='store_true', default=True,
+                        help='Keep original reaction strings in `reaction_original`.')
     parser.add_argument('--drop-original', action='store_true', help='Do not keep original reaction strings.')
-    parser.add_argument('--ignore-stereo', action='store_true', default=True, help='Ignore stereochemistry during standardization and matching.')
+    parser.add_argument('--ignore-stereo', action='store_true', default=True,
+                        help='Ignore stereochemistry during standardization and matching.')
     parser.add_argument('--respect-stereo', action='store_true', help='Respect stereochemistry instead of ignoring it.')
-    parser.add_argument('--process-aam', action='store_true', help='Try to import and apply optional `process.aam.process_aam`.')
-    parser.add_argument('--log-level', default='INFO', choices=['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'], help='Logging level.')
+    parser.add_argument('--process-aam', action='store_true',
+                        help='Try to import and apply optional `process.aam.process_aam`.')
+    parser.add_argument('--log-level', default='INFO', choices=['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'],
+                        help='Logging level.')
     return parser.parse_args(argv)
 
-def main(argv: Optional[Sequence[str]]=None) -> pd.DataFrame:
+
+def main(argv: Optional[Sequence[str]] = None) -> pd.DataFrame:
     args = parse_args(argv)
     logging.basicConfig(level=getattr(logging, args.log_level), format='%(levelname)s: %(message)s')
     keep_original = args.keep_original and (not args.drop_original)
@@ -435,7 +492,9 @@ def main(argv: Optional[Sequence[str]]=None) -> pd.DataFrame:
     df['r_id'] = df['idx']
     df.drop('idx', axis=1, inplace=True)
     df = optionally_apply_process_aam(df, enabled=args.process_aam)
-    data, stats = prepare_dataset(df, reaction_column=args.reaction_column, inferred_column=args.inferred_column, rules=rules, std=standardizer, ignore_stereo=ignore_stereo, keep_original=keep_original)
+    data, stats = prepare_dataset(df, reaction_column=args.reaction_column, inferred_column=args.inferred_column,
+                                  rules=rules, std=standardizer, ignore_stereo=ignore_stereo,
+                                  keep_original=keep_original)
     logging.info('Total rows: %d', stats.total_rows)
     logging.info('Standardized rows: %d', stats.standardized_rows)
     logging.info('Failed standardizations: %d', stats.failed_standardizations)
@@ -443,6 +502,8 @@ def main(argv: Optional[Sequence[str]]=None) -> pd.DataFrame:
     logging.info('Missing inference: %d', stats.missing_inference)
     save_dataframe(data, args.output)
     return data
+
+
 __configure_runtime(globals(), 'script/buid_da.py')
 if __name__ == '__main__':
     main()

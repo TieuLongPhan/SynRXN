@@ -31,16 +31,28 @@ RETROFIT_TASKS = {'aam', 'classification', 'property', 'rbl', 'synthesis'}
 UPSTREAM_FIELDS = ('source_url', 'source_file', 'source_commit_or_version', 'source_sha256', 'retrieved_at')
 ARCHIVE_TYPES = {'misc', 'dataset'}
 
+
 def source_pin_gaps(record: dict) -> list[str]:
     """Recognize single files and explicitly fingerprinted multi-file products."""
     if record.get('alias_of'):
         return ['canonical_alias_source_not_independently_pinned']
     checksums = record.get('source_files') or {}
     components = record.get('files') or []
-    multi_hashes = isinstance(checksums, dict) and bool(checksums) and all((re.fullmatch('[a-f0-9]{64}', str(value)) for value in checksums.values()))
-    component_hashes = bool(components) and all((isinstance(value, dict) and value.get('dataset_id') and re.fullmatch('[a-f0-9]{64}', str(value.get('sha256', ''))) for value in components))
-    values = {'source_url': record.get('source_url') or record.get('source_repository'), 'source_file': record.get('source_file') or checksums or components, 'source_commit_or_version': record.get('source_commit_or_version') or record.get('source_commit') or record.get('source_version'), 'source_sha256': re.fullmatch('[a-f0-9]{64}', str(record.get('source_sha256', ''))) or multi_hashes or component_hashes, 'retrieved_at': record.get('retrieved_at')}
+    multi_hashes = isinstance(checksums, dict) and bool(checksums) and all(
+        (re.fullmatch('[a-f0-9]{64}', str(value)) for value in checksums.values()))
+    component_hashes = bool(components) and all((isinstance(value, dict) and value.get('dataset_id')
+                                                 and re.fullmatch('[a-f0-9]{64}', str(value.get('sha256', '')))
+                                                 for value in components))
+    values = {
+        'source_url': record.get('source_url') or record.get('source_repository'),
+        'source_file': record.get('source_file') or checksums or components,
+        'source_commit_or_version': record.get('source_commit_or_version') or record.get('source_commit')
+        or record.get('source_version'),
+        'source_sha256': re.fullmatch('[a-f0-9]{64}', str(record.get('source_sha256', ''))) or multi_hashes
+        or component_hashes, 'retrieved_at': record.get('retrieved_at')
+    }
     return [field for field, value in values.items() if not value]
+
 
 def parse_bibliography(path: Path) -> dict[str, dict[str, str]]:
     """Return ``{citation_key: {field: value}}`` including a ``_type`` field."""
@@ -53,6 +65,7 @@ def parse_bibliography(path: Path) -> dict[str, dict[str, str]]:
             fields[field.group(1).lower()] = ' '.join(field.group(2).split())
         entries[match.group(2).strip()] = fields
     return entries
+
 
 def index_existing_locks() -> dict[str, list[Path]]:
     """Keep every source-product lock, including declared train/test products."""
@@ -75,6 +88,7 @@ def index_existing_locks() -> dict[str, list[Path]]:
                 raise SystemExit(f'ambiguous source-product locks for {key}: {paths}')
     return index
 
+
 def build_retrofit_lock(item, bib: dict[str, dict[str, str]]) -> dict[str, object]:
     """Build a lock containing only verifiable evidence, nulls elsewhere."""
     attribution: list[str] = []
@@ -85,12 +99,22 @@ def build_retrofit_lock(item, bib: dict[str, dict[str, str]]) -> dict[str, objec
         if entry is None:
             raise SystemExit(f'{item.dataset_id.key}: citation {key!r} is not in refs.bib')
         reference = entry.get('doi') or entry.get('url') or ''
-        citations.append({'citation_key': key, 'entry_type': entry['_type'], 'doi': entry.get('doi', ''), 'url': entry.get('url', ''), 'title': entry.get('title', '')})
+        citations.append({
+            'citation_key': key, 'entry_type': entry['_type'], 'doi': entry.get('doi', ''), 'url': entry.get('url', ''),
+            'title': entry.get('title', '')
+        })
         if reference:
             attribution.append(reference)
         if entry['_type'] in ARCHIVE_TYPES and entry.get('doi'):
             archive_dois.append(entry['doi'])
-    lock: dict[str, object] = {'dataset_key': item.dataset_id.key, 'schema_version': '1.0', 'redistribution_partition': item.redistribution_partition, 'upstream_license': item.license, 'license_spdx': item.license_spdx, 'license_url': item.license_url or None, 'required_attribution': sorted(set(attribution)), 'citations': citations, 'source_doi': archive_dois[0] if len(archive_dois) == 1 else None, 'release_checksum_recorded_in': 'manifest.json'}
+    lock: dict[str, object] = {
+        'dataset_key': item.dataset_id.key, 'schema_version': '1.0',
+        'redistribution_partition': item.redistribution_partition, 'upstream_license': item.license,
+        'license_spdx': item.license_spdx, 'license_url': item.license_url or None,
+        'required_attribution': sorted(set(attribution)), 'citations': citations,
+        'source_doi': archive_dois[0] if len(archive_dois) == 1 else None,
+        'release_checksum_recorded_in': 'manifest.json'
+    }
     for field in UPSTREAM_FIELDS:
         lock[field] = None
     outstanding = [f for f in UPSTREAM_FIELDS if lock[f] is None]
@@ -98,8 +122,14 @@ def build_retrofit_lock(item, bib: dict[str, dict[str, str]]) -> dict[str, objec
         outstanding.append('source_doi')
     lock['lock_status'] = 'retrofit_pending_upstream_verification'
     lock['outstanding_fields'] = sorted(outstanding)
-    lock['retrofit_note'] = 'Retrofitted for a task family released before source locks were required. License, partition, and attribution are verified against the catalog and bibliography. The listed outstanding fields must be filled by a human upstream audit before this dataset is cited as reproducibly pinned. Release-side size, checksum, and row count are in manifest.json.'
+    lock['retrofit_note'] = (
+        'Retrofitted for a task family released before source locks were required. License, partition, and attribution'
+        ' are verified against the catalog and bibliography. The listed outstanding fields must be filled by a human'
+        ' upstream audit before this dataset is cited as reproducibly pinned. Release-side size, checksum, and row'
+        ' count are in manifest.json.'
+    )
     return lock
+
 
 def lock_partition_matches(record: dict, current_partition: str) -> bool:
     """Accept historical partitions when the current catalogue holds the data."""
@@ -144,12 +174,33 @@ def main() -> int:
             record = json.loads(path.read_text(encoding='utf8'))
             declared = record.get('redistribution_partition')
             if not lock_partition_matches(record, expected):
-                mismatched.append({'dataset_key': key, 'lock': str(path.relative_to(ROOT)), 'lock_partition': declared, 'catalog_partition': expected})
-    pending = sorted((key for key, paths in existing.items() if any((str(json.loads(path.read_text()).get('lock_status', '')).startswith('retrofit') for path in paths))))
+                mismatched.append({
+                    'dataset_key': key, 'lock': str(path.relative_to(ROOT)), 'lock_partition': declared,
+                    'catalog_partition': expected
+                })
+    pending = sorted(
+        (key for key, paths in existing.items()
+         if any((str(json.loads(path.read_text()).get('lock_status', '')).startswith('retrofit') for path in paths))))
     records = {key: [json.loads(path.read_text()) for path in paths] for key, paths in existing.items()}
-    pin_gaps = {key: sorted({gap for record in products for gap in source_pin_gaps(record)}) for key, products in records.items()}
+    pin_gaps = {
+        key: sorted({gap
+                     for record in products
+                     for gap in source_pin_gaps(record)})
+        for key, products in records.items()
+    }
     retrieval_pinned = sorted((key for key, gaps in pin_gaps.items() if not gaps))
-    report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'retrofit_pending_upstream_verification': pending, 'fully_pinned': sorted(set(retrieval_pinned) - set(pending)), 'retrieval_pinned': retrieval_pinned, 'retrieval_unpinned': sorted(set(existing) - set(retrieval_pinned)), 'retrieval_pin_gaps': {key: gaps for key, gaps in pin_gaps.items() if gaps}, 'pin_scope': 'Retrieval pins identify bytes. They do not independently certify ultimate source rights or reference validity.', 'catalog_datasets': len(catalog.list()), 'source_products': sum((len(paths) for paths in existing.values())), 'already_locked': sorted(already), 'retrofitted': sorted(created), 'still_unlocked': sorted(unlocked), 'partition_mismatches': mismatched, 'coverage': f'{len(already) + len(created)}/{len(catalog.list())}'}
+    report = {
+        'generated_at': datetime.now(timezone.utc).isoformat(), 'retrofit_pending_upstream_verification': pending,
+        'fully_pinned': sorted(set(retrieval_pinned) - set(pending)), 'retrieval_pinned': retrieval_pinned,
+        'retrieval_unpinned': sorted(set(existing) - set(retrieval_pinned)),
+        'retrieval_pin_gaps': {key: gaps
+                               for key, gaps in pin_gaps.items() if gaps},
+        'pin_scope': 'Retrieval pins identify bytes. They do not independently certify ultimate source rights or '
+        'reference validity.', 'catalog_datasets': len(catalog.list()), 'source_products': sum(
+            (len(paths) for paths in existing.values())), 'already_locked': sorted(already),
+        'retrofitted': sorted(created), 'still_unlocked': sorted(unlocked), 'partition_mismatches': mismatched,
+        'coverage': f'{len(already) + len(created)}/{len(catalog.list())}'
+    }
     if not args.check:
         args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n', encoding='utf8')
     print(json.dumps({k: v for k, v in report.items() if k != 'already_locked'}, indent=2, sort_keys=True))
@@ -157,6 +208,8 @@ def main() -> int:
         print('\nFAIL: incomplete lock coverage or partition disagreement.')
         return 1
     return 0
+
+
 __configure_runtime(globals(), 'script/build_source_locks.py')
 if __name__ == '__main__':
     raise SystemExit(main())

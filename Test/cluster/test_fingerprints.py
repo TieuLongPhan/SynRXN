@@ -34,19 +34,19 @@ def make_fingerprint(fingerprint_type, level=1, **options):
 
 @pytest.mark.parametrize("normalize,pairs", [
     pytest.param(ecfp_norm, [(None, None), ("abc", "abc"), (5, 5),
-                            (3.14, 3.14), (True, True)], id="ecfp-primitives"),
+                             (3.14, 3.14), (True, True)], id="ecfp-primitives"),
     pytest.param(ecfp_norm, [([1, 2, 3], (1, 2, 3)), ((1, 2), (1, 2)),
-                            ({3, 1, 2}, (1, 2, 3))], id="ecfp-sequences"),
+                             ({3, 1, 2}, (1, 2, 3))], id="ecfp-sequences"),
     pytest.param(ecfp_norm, [({"b": 2, "a": 1}, (("a", 1), ("b", 2)))],
                  id="ecfp-dictionary"),
     pytest.param(ecfp_norm, [(np.int32(7), 7), (np.float64(2.5), 2.5)],
                  id="ecfp-numpy-scalars"),
     pytest.param(wlfp_norm, [(None, None), ("abc", "abc"), (42, 42),
-                            (3.14, 3.14), (True, True)], id="wlfp-primitives"),
+                             (3.14, 3.14), (True, True)], id="wlfp-primitives"),
     pytest.param(wlfp_norm, [([1, 2, 3], (1, 2, 3)), ((1, 2), (1, 2)),
-                            ({3, 1, 2}, (1, 2, 3))], id="wlfp-sequences"),
+                             ({3, 1, 2}, (1, 2, 3))], id="wlfp-sequences"),
     pytest.param(wlfp_norm, [({"b": 2, "a": 1}, (("a", 1), ("b", 2))),
-                            (np.int32(7), 7), (np.float64(2.5), 2.5)],
+                             (np.int32(7), 7), (np.float64(2.5), 2.5)],
                  id="wlfp-dictionary-and-scalars"),
 ])
 def test_normalization(normalize, pairs):

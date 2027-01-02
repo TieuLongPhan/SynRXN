@@ -25,8 +25,9 @@ def quantumpioneer(ctx):
                         ("quantumpioneer_thermo_dataset_transition_states.csv", "ts_thermo")]:
         if not ctx.has(name):
             continue
-        fields = (["k_298", "A_low", "Ea_low", "A_high", "Ea_high", "barrier", "Hrxn", "deltaHrxn298", "deltaGrxn298", "P2M"]
-                  if table == "kinetics" else ["dlpno_sp_hartree", "dft_zpe_scaled_hartree"])
+        fields = ([
+            "k_298", "A_low", "Ea_low", "A_high", "Ea_high", "barrier", "Hrxn", "deltaHrxn298", "deltaGrxn298", "P2M"
+        ] if table == "kinetics" else ["dlpno_sp_hartree", "dft_zpe_scaled_hartree"])
 
         def rows(name=name, table=table, fields=fields):
             for i, row in csv_rows(ctx.path(name)):
@@ -35,8 +36,11 @@ def quantumpioneer(ctx):
                                   targets=selected(row, fields), native=row, evidence="quantum_calculation",
                                   context={"temperature_k": 298, "arrhenius_low_range_k": [300, 1000],
                                            "arrhenius_high_range_k": [1000, 2000]})
-        ctx.emit(table, rows(), unit="computed reaction endpoint", assets=[name], tasks={
-            "rate_constants": {"inputs": ["rxn_smi"], "targets": fields}} if table == "kinetics" else {},
-            units={k: "m^3/(mol s)" if k in {"k_298", "A_low", "A_high"} else "Hartree" if "hartree" in k else "kcal/mol" for k in fields},
-            qualification="Rate coefficients are calculated bimolecular quantities at the stated temperatures; they are not enzyme kcat or experimentally measured kinetic traces.")
-
+        ctx.emit(
+            table, rows(), unit="computed reaction endpoint", assets=[name],
+            tasks={"rate_constants": {"inputs": ["rxn_smi"], "targets": fields}} if table == "kinetics" else {}, units={
+                k: "m^3/(mol s)" if k in {"k_298", "A_low", "A_high"} else "Hartree" if "hartree" in k else "kcal/mol"
+                for k in fields
+            },
+            qualification="Rate coefficients are calculated bimolecular quantities at the stated temperatures; they "
+            "are not enzyme kcat or experimentally measured kinetic traces.")

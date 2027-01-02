@@ -52,8 +52,16 @@ class BioArtifacts(unittest.TestCase):
         cls.tables = {x["id"]: x for x in cls.catalog["tables"]}
 
     def test_assets_counts_provenance_and_contracts(self):
-        self.assertEqual(set(self.catalog["summary"]["task_ids"]),
-                         {"enzyme_retrieval", "mutation_effects", "active_sites", "enzyme_kinetic_parameters", "reaction_component_design"})
+        self.assertEqual(
+            set(self.catalog["summary"]["task_ids"]),
+            {
+                "enzyme_retrieval",
+                "mutation_effects",
+                "active_sites",
+                "enzyme_kinetic_parameters",
+                "reaction_component_design",
+            },
+        )
         bio.verify_assets(json.loads(bio.LOCK.read_text()))
         for table in self.tables.values():
             path = bio.ROOT / table["path"]
@@ -64,7 +72,9 @@ class BioArtifacts(unittest.TestCase):
             self.assertTrue(frame["source_sha256"].str.fullmatch("[a-f0-9]{64}").all())
             for contract in table["task_fields"].values():
                 self.assertFalse(set(contract["inputs"]) & set(contract["targets"]))
-                self.assertLessEqual(set(contract["inputs"] + contract["targets"] + contract["group_fields"]), set(frame))
+                self.assertLessEqual(
+                    set(contract["inputs"] + contract["targets"] + contract["group_fields"]), set(frame)
+                )
 
     def test_retrieval_positives_and_native_partitions(self):
         frame = pd.read_parquet(bio.ROOT / self.tables["reactzyme_retrieval"]["path"])
@@ -80,8 +90,12 @@ class BioArtifacts(unittest.TestCase):
             self.assertEqual(frame["parameter"].unique().tolist(), [parameter])
             self.assertTrue(frame["kinetic_source"].eq("BRENDA").all())
             self.assertTrue(np.isfinite(frame["target_log10_brenda_record"]).all())
-            self.assertTrue(np.allclose(frame["target_log10_brenda_record"], np.log10(frame["native_brenda_record_value"])))
-            self.assertFalse(any("aggregate" in c or c in {"log10kcat_max", "log10km_mean", "log10ki_mean"} for c in frame))
+            self.assertTrue(
+                np.allclose(frame["target_log10_brenda_record"], np.log10(frame["native_brenda_record_value"]))
+            )
+            self.assertFalse(
+                any("aggregate" in c or c in {"log10kcat_max", "log10km_mean", "log10ki_mean"} for c in frame)
+            )
             self.assertTrue(frame.groupby("native_cluster_40")["derived_split"].nunique().le(1).all())
             inputs = table["task_fields"]["enzyme_kinetic_parameters"]["inputs"]
             self.assertNotIn("native_measurement_value", inputs)
@@ -96,7 +110,9 @@ class BioArtifacts(unittest.TestCase):
         self.assertTrue(frame["native_split"].eq("not_provided").all())
         self.assertTrue(frame.groupby("mechanism_group")["derived_split"].nunique().le(1).all())
         self.assertTrue(frame.groupby("sequence_group")["derived_split"].nunique().le(1).all())
-        for seq, encoded, residues in zip(frame["enzyme_sequence"], frame["residue_labels_json"], frame["catalytic_residue_evidence_json"]):
+        for seq, encoded, residues in zip(
+            frame["enzyme_sequence"], frame["residue_labels_json"], frame["catalytic_residue_evidence_json"]
+        ):
             labels = json.loads(encoded)
             self.assertEqual(len(seq), len(labels))
             self.assertLessEqual(set(labels), {0, 1})
@@ -110,7 +126,9 @@ class BioArtifacts(unittest.TestCase):
             expected = not table["id"].startswith("brenda_record_")
             self.assertEqual(table["raw_assets_redistribution_allowed"], expected)
         quarantine = self.catalog["quarantined_tables"]
-        self.assertEqual({t["id"] for t in quarantine}, {"catpred_kcat", "catpred_km", "catpred_ki", "easifa_rhea_active_sites"})
+        self.assertEqual(
+            {t["id"] for t in quarantine}, {"catpred_kcat", "catpred_km", "catpred_ki", "easifa_rhea_active_sites"}
+        )
         self.assertTrue(all(not t["release_eligible"] and "/quarantine/" in t["path"] for t in quarantine))
         for table in quarantine:
             self.assertFalse((bio.OUT / (table["id"] + ".parquet")).exists())
@@ -128,7 +146,9 @@ class BioArtifacts(unittest.TestCase):
         table = self.tables["enzeng_inverse_biocatalyst_design"]
         frame = pd.read_parquet(bio.ROOT / table["path"])
         self.assertTrue(frame["source_collection"].eq("ARNLD").all())
-        self.assertLessEqual(set(frame["desired_endpoint_kind"]), {"total_turnover_number", "reaction_activity_percent_as_reported"})
+        self.assertLessEqual(
+            set(frame["desired_endpoint_kind"]), {"total_turnover_number", "reaction_activity_percent_as_reported"}
+        )
         self.assertTrue(np.allclose(frame["desired_native_response"], frame["measured_response_native"]))
         self.assertTrue(frame["desired_native_response"].ge(0).all())
         self.assertEqual(table["task_fields"]["reaction_component_design"]["targets"], ["variant_sequence"])
@@ -137,11 +157,17 @@ class BioArtifacts(unittest.TestCase):
             for record in frame.iloc[[0, len(frame) // 2, len(frame) - 1]].to_dict("records"):
                 native = pd.read_csv(archive.open(record["source_member"]), dtype=str, keep_default_na=False)
                 original = native.iloc[record["native_csv_row_index"]]
-                self.assertAlmostEqual(record["measured_response_native"], float(original[record["native_endpoint_column"]]))
+                self.assertAlmostEqual(
+                    record["measured_response_native"], float(original[record["native_endpoint_column"]])
+                )
 
     def test_mutation_delta_is_source_derived_and_references_do_not_cross_splits(self):
         frame = pd.read_parquet(bio.ROOT / self.tables["enzeng_mutation_effects"]["path"])
-        self.assertTrue(np.allclose(frame["fitness_delta_native"], frame["fitness_value_native"] - frame["parent_fitness_median_native"]))
+        self.assertTrue(
+            np.allclose(
+                frame["fitness_delta_native"], frame["fitness_value_native"] - frame["parent_fitness_median_native"]
+            )
+        )
         self.assertTrue(frame["parent_reference_count"].gt(0).all())
         self.assertTrue(frame["parent_sequence"].ne(frame["variant_sequence"]).all())
         self.assertTrue(frame.groupby("reference_doi")["derived_split"].nunique().le(1).all())

@@ -5,7 +5,7 @@ are one JSON file each in ``leaderboard/submissions``. The commands below use on
 the standard library, so the workflow in ``.github/workflows/leaderboard.yml`` can
 run them without installing SynRXN::
 
-    python synrxn/access/leaderboard.py baselines dashboard/s3/all-results.csv
+    python synrxn/access/leaderboard.py baselines baseline/result
     python synrxn/access/leaderboard.py validate
     python synrxn/access/leaderboard.py build
 """
@@ -64,11 +64,17 @@ def ranked(row):
 def baselines(path):
     """Convert the results table into reference leaderboards.
 
-    :param path: CSV file with one row per scored evaluation.
+    :param path: The result folder, or one CSV file with one row per scored evaluation. A folder can
+        also hold a ``leaderboard.json`` in a task folder, for results without a table row.
     :return: A dictionary with one record per evaluation.
     """
-    with open(path, newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+    path = Path(path)
+    files = sorted(path.glob("*/*/results.csv")) if path.is_dir() else [path]
+    rows = []
+    for name in files:
+        with open(name, newline="", encoding="utf-8") as handle:
+            rows += list(csv.DictReader(handle))
+    rows.sort(key=lambda row: (int(row["task"].split("-")[0]), row["task"]))
     evaluations = []
     for row in rows:
         evaluations.append({
@@ -82,10 +88,18 @@ def baselines(path):
             "gain": {"value": _number(row["gain_vs_control"]), "lower": _number(row["lower_vs_control"]),
                      "upper": _number(row["upper_vs_control"]), "draws": _number(row["draws"])},
         })
+    if path.is_dir():
+        for name in sorted(path.glob("*/*/leaderboard.json")):
+            evaluations += json.loads(name.read_text(encoding="utf-8"))
+        names = path / "shared" / "method-names.json"
+        short = json.loads(names.read_text(encoding="utf-8")) if names.exists() else {}
+        for item in evaluations:
+            for entry in item["entries"]:
+                entry["method"] = short.get(entry["method"], entry["method"])
     keys = [item["id"] for item in evaluations]
     if len(keys) != len(set(keys)):
         raise ValueError("Evaluation identifiers are not unique")
-    return {"source": Path(path).name, "evaluations": evaluations}
+    return {"source": "baseline/result", "evaluations": evaluations}
 
 
 def check(record, known):
@@ -166,7 +180,7 @@ def build(today=None):
 def main(argv):
     command = argv[1] if len(argv) > 1 else "build"
     if command == "baselines":
-        data = baselines(argv[2] if len(argv) > 2 else "dashboard/s3/all-results.csv")
+        data = baselines(argv[2] if len(argv) > 2 else "baseline/result")
         BASELINES.parent.mkdir(exist_ok=True)
         BASELINES.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{len(data['evaluations'])} reference evaluations written to {BASELINES}")

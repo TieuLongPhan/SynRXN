@@ -130,13 +130,19 @@ def native_command(entry: dict, output: Path, args) -> list[str]:
     python = args.processor_python
     name = entry["name"]
     if name == "sihumix":
-        command = [python, "-m", "synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix", "--output", str(output)]
+        command = [
+            python, "-m", "synrxn.reconstruction.families.representation.atom_mapping._sources.sihumix", "--output",
+            str(output)
+        ]
         if args.fetch:
             command.append("--fetch")
         return command
     if name == "flower":
-        command = [python, "-m", "synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives",
-                   "--output", str(output)]
+        command = [
+            python, "-m", "synrxn.reconstruction.families.representation.atom_mapping._sources.flower_representatives",
+            "--output",
+            str(output)
+        ]
         if getattr(args, "rebuild_sources", False):
             command.append("--rebuild")
         if args.flower_work_root:

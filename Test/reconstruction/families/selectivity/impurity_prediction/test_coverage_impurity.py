@@ -29,7 +29,9 @@ class ImpurityCoverageTest(unittest.TestCase):
         for row in rows:
             expected = float(original.loc[row["native_index"], "Yield_of_benzaldehyde (%)"])
             self.assertEqual(row["side_product_yield_percent"]["O=Cc1ccccc1"], expected)
-            self.assertEqual(row["source_product_codes"], {"reactant": "20a", "intended_product": "20c", "side_product": "20b"})
+            self.assertEqual(
+                row["source_product_codes"], {"reactant": "20a", "intended_product": "20c", "side_product": "20b"}
+            )
         inputs = table["task_fields"]["impurity_prediction"]["inputs"]
         self.assertNotIn("Yield_of_styrene_oxide (%)", inputs)
         self.assertNotIn("Selectivity_of_styrene_oxide (%)", inputs)
@@ -75,7 +77,9 @@ class ImpurityCoverageTest(unittest.TestCase):
         licences = {source["id"]: source["license"] for source in self.catalog["sources"]}
         self.assertEqual(licences, {"ROBOWSKI_IMPURITY2025": "MIT", "SOLIDSTATE_IMPURITY2025": "CC-BY-4.0"})
         for source in self.catalog["sources"]:
-            self.assertEqual(impurity.sha(impurity.ROOT / source["license_evidence"]), source["license_evidence_sha256"])
+            self.assertEqual(
+                impurity.sha(impurity.ROOT / source["license_evidence"]), source["license_evidence_sha256"]
+            )
         for table in self.tables.values():
             self.assertEqual(impurity.sha(impurity.ROOT / table["path"]), table["sha256"])
             for asset in table["source_assets"]:

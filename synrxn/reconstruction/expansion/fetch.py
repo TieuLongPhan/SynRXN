@@ -8,18 +8,42 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
-import os
 import re
 import time
 import urllib.parse
 import urllib.request
-import threading
 from synrxn.reconstruction.paths import HistoricalPath as Path
 ROOT = Path(__source_file__).resolve().parents[1]
 RAW = ROOT / 'Data/raw/synrxn2'
 REPORT = ROOT / 'kdd/integration/acquisition.json'
-SELECTED = {'C02': None, 'C07': ['Datasets.tar.bz2', 'Splits.tar.bz2', 'Molecules.tar.bz2', 'README.md'], 'C08': ['Transition1x.h5'], 'C09': ['ref_routes_n1.json', 'ref_routes_n5.json', 'targets_n1.txt', 'targets_n5.txt', 'stock_n1.txt', 'stock_n5.txt', 'ref_routes_reaction_hashes.txt'], 'C10': ['RxnSolvKSE_dataset_v1.1.zip', 'README.md'], 'C11': ['quantumpioneer_kinetics_dataset.csv', 'quantumpioneer_thermo_dataset_transition_states.csv', 'SCHEMA.md'], 'C12': None, 'C13': ['Data.zip', 'bib.zip'], 'C14': ['cleaned_uniprot_rhea.tsv', 'rhea_molecules.tsv', 'enzyme_smi_split.zip', 'reaction_smi_split.zip', 'time_split.zip'], 'C15': ['catpred-db.tar.gz'], 'C17': ['choriso_public.tar.gz', 'splits_choriso.tar.gz'], 'C21': None, 'C24': ['EnzChemRED.tar.gz', 'README.txt']}
-GIT_FILES = {'C06': ['data/full_data/catechol_full_data_yields.csv', 'data/single_solvent/catechol_single_solvent_yields.csv', 'data/full_data/claisen_data_clean.csv', 'data/featurization_look_ups/smiles_lookup.csv', 'kaggle_data/catechol-benchmark-metadata.json', 'LICENSE', 'README.md'], 'C16': ['data/aldol_reaction-dataset.xlsx', 'data/mannich_reaction_Denmark.xlsx', 'data/michael_addition-dataset.xlsx', 'data/validation_data/validation_in_house_acetone.xlsx', 'data/validation_data/validation_in_house_hydroxyacetone.xlsx', 'data/validation_data/validation_new_literature_aldol.xlsx', 'data/validation_data/validation_new_literature_michael.xlsx', 'data/validation_data/validation_virtual_chemist.xlsx', 'LICENSE', 'README.md', 'data/README.md']}
+SELECTED = {
+    'C02': None, 'C07': ['Datasets.tar.bz2', 'Splits.tar.bz2', 'Molecules.tar.bz2',
+                         'README.md'], 'C08': ['Transition1x.h5'], 'C09': [
+                             'ref_routes_n1.json', 'ref_routes_n5.json', 'targets_n1.txt', 'targets_n5.txt',
+                             'stock_n1.txt', 'stock_n5.txt', 'ref_routes_reaction_hashes.txt'
+                         ], 'C10': ['RxnSolvKSE_dataset_v1.1.zip', 'README.md'],
+    'C11': ['quantumpioneer_kinetics_dataset.csv', 'quantumpioneer_thermo_dataset_transition_states.csv',
+            'SCHEMA.md'], 'C12': None, 'C13': ['Data.zip', 'bib.zip'], 'C14': [
+                'cleaned_uniprot_rhea.tsv', 'rhea_molecules.tsv', 'enzyme_smi_split.zip', 'reaction_smi_split.zip',
+                'time_split.zip'
+            ], 'C15': ['catpred-db.tar.gz'], 'C17': ['choriso_public.tar.gz', 'splits_choriso.tar.gz'], 'C21': None,
+    'C24': ['EnzChemRED.tar.gz', 'README.txt']
+}
+GIT_FILES = {
+    'C06': [
+        'data/full_data/catechol_full_data_yields.csv', 'data/single_solvent/catechol_single_solvent_yields.csv',
+        'data/full_data/claisen_data_clean.csv', 'data/featurization_look_ups/smiles_lookup.csv',
+        'kaggle_data/catechol-benchmark-metadata.json', 'LICENSE', 'README.md'
+    ], 'C16': [
+        'data/aldol_reaction-dataset.xlsx', 'data/mannich_reaction_Denmark.xlsx', 'data/michael_addition-dataset.xlsx',
+        'data/validation_data/validation_in_house_acetone.xlsx',
+        'data/validation_data/validation_in_house_hydroxyacetone.xlsx',
+        'data/validation_data/validation_new_literature_aldol.xlsx',
+        'data/validation_data/validation_new_literature_michael.xlsx',
+        'data/validation_data/validation_virtual_chemist.xlsx', 'LICENSE', 'README.md', 'data/README.md'
+    ]
+}
+
 
 def ranged_download(asset, target, workers=6):
     """Resume independent HTTP ranges and verify their lengths before assembly.
@@ -49,9 +73,11 @@ def ranged_download(asset, target, workers=6):
                 request_url = url
                 if 'figshare.com' in url:
                     request_url += ('&' if '?' in url else '?') + f'synrxn={start}-{time.time_ns()}'
-                req = urllib.request.Request(request_url, headers={'User-Agent': 'SynRXN-data-integration/2.0', 'Range': f'bytes={start}-{end}'})
+                req = urllib.request.Request(
+                    request_url, headers={'User-Agent': 'SynRXN-data-integration/2.0', 'Range': f'bytes={start}-{end}'})
                 with urllib.request.urlopen(req, timeout=45) as response:
-                    if response.status != 206 or not response.headers.get('Content-Range', '').startswith(f'bytes {start}-'):
+                    if response.status != 206 or not response.headers.get('Content-Range',
+                                                                          '').startswith(f'bytes {start}-'):
                         raise ValueError('server did not honor the requested byte range')
                     data = response.read(end - start + 2)
                 if len(data) != end - start + 1:
@@ -72,6 +98,7 @@ def ranged_download(asset, target, workers=6):
                 while (block := source.read(chunk_size)):
                     output.write(block)
     temporary.replace(target)
+
 
 def download(source_id, asset):
     target = RAW / source_id / asset['name']
@@ -98,7 +125,8 @@ def download(source_id, asset):
             request = urllib.request.Request(url, headers=headers)
             print(f"START {source_id} {asset['name']} expected={expected_size}", flush=True)
             with urllib.request.urlopen(request, timeout=90) as response:
-                resumed = offset and response.status == 206 and response.headers.get('Content-Range', '').startswith(f'bytes {offset}-')
+                resumed = offset and response.status == 206 and response.headers.get('Content-Range',
+                                                                                     '').startswith(f'bytes {offset}-')
                 output = temporary.open('ab' if resumed else 'wb')
                 n = offset if resumed else 0
                 last = 0
@@ -138,6 +166,7 @@ def download(source_id, asset):
     (report_dir / report_name).write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
     return result
 
+
 def assets():
     sources = json.loads((ROOT / 'kdd/integration/source_audit.json').read_text())['sources']
     jobs = []
@@ -153,16 +182,29 @@ def assets():
             tree = {item['path']: item for item in git['tree']}
             for path in GIT_FILES[key]:
                 if path in tree:
-                    jobs.append((key, {'name': path, 'bytes': tree[path].get('size'), 'url': f"https://raw.githubusercontent.com/{git['repository']}/{git['commit']}/{path}"}))
+                    jobs.append((key, {
+                        'name': path, 'bytes': tree[path].get('size'),
+                        'url': f"https://raw.githubusercontent.com/{git['repository']}/{git['commit']}/{path}"
+                    }))
         if key == 'C03':
             git = source['github']
             path = 'data/80/ord_dataset-805ad863feef48579d95d86a728035f4.parquet'
             pointer = (RAW / 'notes/C03' / path).read_text()
             checksum = re.search('oid (sha256:\\w+)', pointer).group(1)
             size = int(re.search('size (\\d+)', pointer).group(1))
-            jobs.append((key, {'name': 'cernak_cn.parquet', 'bytes': size, 'checksum': checksum, 'url': f"https://media.githubusercontent.com/media/{git['repository']}/{git['commit']}/{path}"}))
+            jobs.append((key, {
+                'name': 'cernak_cn.parquet', 'bytes': size, 'checksum': checksum,
+                'url': f"https://media.githubusercontent.com/media/{git['repository']}/{git['commit']}/{path}"
+            }))
         if key == 'C20':
-            jobs.append((key, {'name': 'oc20neb_dft_trajectories_04_23_24.tar.gz', 'bytes': 1464594652, 'url': 'https://dl.fbaipublicfiles.com/opencatalystproject/data/oc20neb/oc20neb_dft_trajectories_04_23_24.tar.gz'}))
+            jobs.append((
+                key,
+                {
+                    'name': 'oc20neb_dft_trajectories_04_23_24.tar.gz',
+                    'bytes': 1464594652,
+                    'url': 'https://dl.fbaipublicfiles.com/opencatalystproject/data/oc20neb/oc20neb_dft_trajectories_04_23_24.tar.gz',  # noqa: E501
+                },
+            ))
     return jobs
 
 
@@ -180,7 +222,9 @@ def main(argv=None):
         results = list(pool.map(lambda job: download(*job), jobs))
     previous = json.loads(REPORT.read_text()).get('assets', []) if REPORT.exists() else []
     merged = {(r['source_id'], r['name']): r for r in previous + results}
-    REPORT.write_text(json.dumps({'schema': 'synrxn.acquisition.v1', 'assets': list(merged.values())}, indent=2, ensure_ascii=False) + '\n')
+    REPORT.write_text(
+        json.dumps({'schema': 'synrxn.acquisition.v1', 'assets': list(merged.values())}, indent=2, ensure_ascii=False) +
+        '\n')
     print('COMPLETE', sum((r['status'] == 'verified' for r in results)), '/', len(results), flush=True)
 
 

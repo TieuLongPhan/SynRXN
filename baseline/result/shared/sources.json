@@ -1,0 +1,3032 @@
+{
+  "release": "1.5.0",
+  "task_plan_sha256": "c36005bc4af3548816db27b8b037114d2d28a408bf0f4d90c7510e00dcb0d7da",
+  "protocol_sha256": "3218254a6bc41d8c9d9dccf346ba7391ea44bb8820609456cd080d369e95db4b",
+  "workbook_sha256": "18d8a217cf8ca2029e012f61697ef45072868e554d4977b17222f736cdc27aa6",
+  "registry_sha256": "3002335f7f059fbb9be4afcfc49cba50b9ae7e67f61c8dec6fb60fbd87dc4723",
+  "scope": "Separate fits unless specified. Validation tables 63–65 reuse table 61 training. Table 29 uses the campaign measurements on 53–56. Counts are not independent studies.",
+  "terms": "Recorded in the release registry. No additional redistribution rights are inferred.",
+  "shared_records": [
+    {
+      "tables": [
+        9,
+        58
+      ],
+      "workbook_label": "9 + 58",
+      "description": "ORD and Cernak",
+      "recorded_overlap": "All 50,688 Cernak wells join by ORD reaction ID to #9 training. All recorded assay yields match. This covers all 19,968 native test wells and all 19,956 cleaned test wells.",
+      "workbook_guidance": "Exclude those ORD rows from joint training or shared pretraining when testing #58. Independent runs on separate tables avoid this exposure."
+    },
+    {
+      "tables": [
+        29,
+        53,
+        54,
+        55,
+        56
+      ],
+      "workbook_label": "29 + 53–56",
+      "description": "Minot campaign reuse",
+      "recorded_overlap": "All 6,865 record IDs link one to one with identical hit labels. 1,936 have different split labels. Of 574 cleaned conversion test wells, 550 occur in #29 training and 24 in validation. All 5,968 cleaned conversions equal #29 values.",
+      "workbook_guidance": "Use one substrate assignment across related tasks, including selection and validation, whenever a model can use data from multiple views."
+    },
+    {
+      "tables": [
+        30
+      ],
+      "workbook_label": "21 + 30",
+      "description": "M-CSA curation",
+      "recorded_overlap": "220 of 239 mechanism entry IDs in #30 also occur in #21. Distinct tasks use related source annotations.",
+      "workbook_guidance": "Group by entry in shared training. Check protein similarity for claims of transfer to unseen enzymes."
+    },
+    {
+      "tables": [
+        32,
+        33
+      ],
+      "workbook_label": "32 + 33 + 34",
+      "description": "Transition-state data",
+      "recorded_overlap": "#33 and #34 share all 10,073 trajectory IDs and split assignments. The #32 source review cites 944 reactions overlapping Transition1x by canonical endpoints.",
+      "workbook_guidance": "Share trajectory and endpoint groups in joint experiments. Recompute the #32 crosswalk on the exact build before combining."
+    },
+    {
+      "tables": [
+        13,
+        14
+      ],
+      "workbook_label": "13 + 14",
+      "description": "Screening sources",
+      "recorded_overlap": "The project split audit identifies 24,806 of 27,438 BH rows after excluding known HiTEA sources and shared transformation or reactant keys. This is a conservative filter.",
+      "workbook_guidance": "Reapply the cross-source filter on the actual release before cross-training. Match cohorts, assay and units."
+    },
+    {
+      "tables": [
+        61,
+        63,
+        64,
+        65
+      ],
+      "workbook_label": "61 + 63–65",
+      "description": "OrgAIcat external tests",
+      "recorded_overlap": "The 24, 17 and 81 records are small validation panels. Observed product stereochemistry is present in the prepared input records.",
+      "workbook_guidance": "Remove observed product fields for prospective tests. Check overlap by publication and full chemical settings before claiming external validation."
+    },
+    {
+      "tables": [
+        73,
+        74,
+        76,
+        77,
+        78,
+        79
+      ],
+      "workbook_label": "73/74, 76/77, 78/79",
+      "description": "Legacy paired representations",
+      "recorded_overlap": "The three balanced and unbalanced pairs share 545,131 aligned IDs, labels and split tags in total.",
+      "workbook_guidance": "Retain all six versions. Compare variants on matching IDs and avoid counting paired observations twice in pooled statistics."
+    },
+    {
+      "tables": [
+        81,
+        82,
+        88
+      ],
+      "workbook_label": "81 + 82 + 88",
+      "description": "Legacy barrier subsets",
+      "recorded_overlap": "The 1,264 E2 and 2,361 SN2 records together cover the 3,625 reaction–target pairs in the combined table.",
+      "workbook_guidance": "Retain all three versions. Keep sibling records in one partition when training across datasets."
+    },
+    {
+      "tables": [
+        51,
+        52,
+        69
+      ],
+      "workbook_label": "51, 52, 69",
+      "description": "Legacy overlapping files",
+      "recorded_overlap": "The archived cycloaddition, SNAr and NatComm files remain available as overlapping views. #51 and #52 have richer context. NatComm is a subset of Golden.",
+      "workbook_guidance": "Count the original files once for version coverage. Use the 91 primary tables for the candidate count."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "table": "canonical:aam/brenda",
+      "name": "BRENDA balanced atom mappings",
+      "evaluations": [
+        "1-atom_mapping"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "current-upstream.json.gz",
+          "url": "https://sparql.dsmz.de/api/brenda",
+          "sha256": "fb32d29bb57e8f2cd18767ace0bf3c77b1158bf3b37036f9c12c937619750048"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/brenda/data.csv.gz",
+          "bytes": 385458,
+          "sha256": "dad050fba14ab6160480e6802cf81fc82ea3a70e1ccb1af9d251796cd7374580"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 2,
+      "table": "canonical:aam/ehreact",
+      "name": "EHreact atom mappings",
+      "evaluations": [
+        "2-atom_mapping"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "alcoholdehydrogenase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/alcoholdehydrogenase.csv",
+          "sha256": "510adddfb69d752a988ffe9046ceb475e770232ad3abb9b1e52cfcdcfc5d67a9"
+        },
+        {
+          "name": "amidinotransferase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/amidinotransferase.csv",
+          "sha256": "be7190f033a1d652bdd45b57cfb538e0eed1fe0d328b745e6f999b6d4f3641b2"
+        },
+        {
+          "name": "aminedehydrogenase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/aminedehydrogenase.csv",
+          "sha256": "5979837eca803e9f5e8f00ae42c220e7779a1039a9d967455aee07fb32cfa183"
+        },
+        {
+          "name": "carboxylmethyltransferase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/carboxylmethyltransferase.csv",
+          "sha256": "a1b5e0caa74b12c8da05747fc0ad228d39c9793d3ca63b5f36f3f8f51c9e8582"
+        },
+        {
+          "name": "csp2_csp3_coupling.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/csp2_csp3_coupling.csv",
+          "sha256": "791b4b475f13c497b37a3c0ce25e33f3b34f1d191750706ae7804fef12251e0b"
+        },
+        {
+          "name": "dehalogenase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/dehalogenase.csv",
+          "sha256": "b16c60487b8c531bbdc66cf092ec41ef8171cc310755ec1e6703cdf73432c78a"
+        },
+        {
+          "name": "nitrilase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/nitrilase.csv",
+          "sha256": "42a6dc38cc272d54d3d383a1397569c0f7e06f2936fc10fac85f21da352a0759"
+        },
+        {
+          "name": "transaminase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/transaminase.csv",
+          "sha256": "50721f7588c279e25fa824545636ef07584d9351d5e92a2440827c2e2d521e23"
+        },
+        {
+          "name": "tryptophan_synthase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/ehreact/e6d29c21bd24ee23302e5e441680af4f6ed1d458/data_manuscript/tryptophan_synthase.csv",
+          "sha256": "95faa3f46e70eaf1a45801370a30342aad210ea41e35b552ff67bc7305c6d0a1"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/ehreact/data.csv.gz",
+          "bytes": 73805,
+          "sha256": "e085217180f396ad519eeaadf7602d39c7c374e5591b95bde85c0d8b57402124"
+        }
+      ],
+      "license_expression": "BSD-3-Clause",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 3,
+      "table": "canonical:aam/enzyme_map",
+      "name": "EnzymeMap atom mapping",
+      "evaluations": [
+        "3-atom_mapping"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "verified-enzymemap_v2_brenda2023.csv.gz",
+          "url": "https://zenodo.org/records/8254726/files/enzymemap_v2_brenda2023.csv.gz?download=1",
+          "sha256": "0a70759a7cec5720b6aeb2d63c887a670b9ac2a6ada7c0a1ef3c1740ee3cc2cf"
+        },
+        {
+          "name": "verified-raw_unmapped_v2_brenda2023.csv.gz",
+          "url": "https://zenodo.org/records/8254726/files/raw_unmapped_v2_brenda2023.csv.gz?download=1",
+          "sha256": "4ecf687247b34a9050058f797fa805025fe0d51cac7f5c7b050ae9ae6ee907fd"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/enzyme_map/data.csv.gz",
+          "bytes": 3818594,
+          "sha256": "303e6638819a008f1442291443459795e9bb40b3cdea9e9da01732d05f20b807"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 4,
+      "table": "canonical:aam/flower_c",
+      "name": "FlowER composite atom mappings",
+      "evaluations": [
+        "4-atom_mapping"
+      ],
+      "source_review_group": "C",
+      "source_note": "",
+      "references": [
+        {
+          "name": "flowER-data-v1.zip",
+          "url": "https://ndownloader.figshare.com/files/65102568",
+          "sha256": "c9fabdcc582476bc004b2bb7c51b1a436f0f6f2e742af7578d674b3915ea170b"
+        },
+        {
+          "name": "flowER-paper-data-v3.zip",
+          "url": "https://ndownloader.figshare.com/files/55904909",
+          "sha256": "8e2333563bdf94051181898b4a77adf3e34bf696a6c33e03823f5ea77aa23ee5"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/flower_c/data.csv.gz",
+          "bytes": 6116189,
+          "sha256": "75f34235813ce9accff59134536f6e1f0f6af5c9a16a381e7a75e96b0f52d203"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 5,
+      "table": "canonical:aam/flower_e",
+      "name": "FlowER elementary atom mappings",
+      "evaluations": [
+        "5-atom_mapping"
+      ],
+      "source_review_group": "C",
+      "source_note": "",
+      "references": [
+        {
+          "name": "data.zip",
+          "url": "https://ndownloader.figshare.com/files/65102568",
+          "sha256": "c9fabdcc582476bc004b2bb7c51b1a436f0f6f2e742af7578d674b3915ea170b"
+        },
+        {
+          "name": "nature-v3-data.zip",
+          "url": "https://ndownloader.figshare.com/files/55904909",
+          "sha256": "8e2333563bdf94051181898b4a77adf3e34bf696a6c33e03823f5ea77aa23ee5"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/flower_e/data.csv.gz",
+          "bytes": 12842463,
+          "sha256": "696f0a08fa7872309918c0bc1de7cfe3a32ba862e4d732775e12844894159d8d"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 7,
+      "table": "canonical:condition/orderly_condition",
+      "name": "ORDerly condition-prediction benchmark",
+      "evaluations": [
+        "7-condition_recovery"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "orderly_condition_train.parquet",
+          "url": "https://ndownloader.figshare.com/files/44413052",
+          "sha256": "ac77033d91faa606d6cbe53d520d718b39d90ad4d708e7fab131bf656c520a25"
+        },
+        {
+          "name": "orderly_condition_test.parquet",
+          "url": "https://ndownloader.figshare.com/files/44413040",
+          "sha256": "d9b2b8a34960db23904c06965113969c051565eb7379973f40a544f592897c55"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables-zstd/orderly_condition-01.csv.zst",
+          "bytes": 91656861,
+          "sha256": "52fe456e86107b8d97471eee8a6690c191e07e22c4625dc88c5b568c0ef183e3"
+        },
+        {
+          "path": "tables-zstd/orderly_condition-02.csv.zst",
+          "bytes": 91634193,
+          "sha256": "a67e89389286fdbf579b2fcfc7ee66b018e0c8025417ab5fde3c1d10c82f7a75"
+        },
+        {
+          "path": "tables-zstd/orderly_condition-03.csv.zst",
+          "bytes": 90942145,
+          "sha256": "a97fb1b3f835aee433ec358bd570c071664212a2ccde4c8c8e03b18a235ed2e9"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 8,
+      "table": "canonical:condition_sharealike/openexp",
+      "name": "OpenExp experimental procedure benchmark",
+      "evaluations": [
+        "8-procedure_generation"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "OpenExp-verified.tar",
+          "url": "https://osf.io/download/3dv4k/",
+          "sha256": "00eee069440638130d8341175a2ce65e284b8d1cb43261e1e7e543ff94f3fe1c"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables-zstd/openexp.csv.zst",
+          "bytes": 101600102,
+          "sha256": "e95001e56bc60b4fa9d7747113b1ca88434eb1b1c46bd8db3370b54420a246d1"
+        }
+      ],
+      "license_expression": "CC-BY-SA-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Comply with the applicable ShareAlike requirements for adapted material."
+      ]
+    },
+    {
+      "number": 9,
+      "table": "canonical:condition_sharealike/ord_hte_condition",
+      "name": "ORD high-throughput condition benchmark",
+      "evaluations": [
+        "9-condition_recovery"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "ord_dataset-805ad863feef48579d95d86a728035f4.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/80/ord_dataset-805ad863feef48579d95d86a728035f4.parquet",
+          "sha256": "31b7c4762145e5dad973050373cd967bdd85caf3a9858767c83a17fed6c4af36"
+        },
+        {
+          "name": "ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/47/ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41.parquet",
+          "sha256": "7e09c98aa540e15d44959f03028590278bf508650950778568fd264d3a7535c4"
+        },
+        {
+          "name": "ord_dataset-5c9a10329a8a48968d18879a48bb8ab2.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/5c/ord_dataset-5c9a10329a8a48968d18879a48bb8ab2.parquet",
+          "sha256": "a2ea1363cb895b590ae765e918f98f90d243d6caba763ed74543ae62e503b0b0"
+        },
+        {
+          "name": "ord_dataset-1ec2807f02fa4beda27d2a81b86eb843.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/1e/ord_dataset-1ec2807f02fa4beda27d2a81b86eb843.parquet",
+          "sha256": "b1fd81bb3034644117b7d07e0471ede7370597bb4bd2433dd4b5c20bf02fad99"
+        },
+        {
+          "name": "ord_dataset-2be11f57f3304e678ea8469baf6dd1bc.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/2b/ord_dataset-2be11f57f3304e678ea8469baf6dd1bc.parquet",
+          "sha256": "c7d17ab4af3551a4b2883c6e18c1f3a49b6c19d30d37fad762802aeeb275d948"
+        },
+        {
+          "name": "ord_dataset-3b8a2ef300e145468579027f206a3ac8.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/3b/ord_dataset-3b8a2ef300e145468579027f206a3ac8.parquet",
+          "sha256": "f8438f4490541ecd38d92208decc48ff33424d52772cc42701b7eb886fc14b8a"
+        },
+        {
+          "name": "ord_dataset-c5b00523487a4211a194160edf45e9ab.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/c5/ord_dataset-c5b00523487a4211a194160edf45e9ab.parquet",
+          "sha256": "73c04ce2acaf6cf2b6b3ecda8c623d2a321435f1f5830aedb0a0f1afd562bdc4"
+        },
+        {
+          "name": "ord_dataset-ac78456835404910b3a4c840248b6ac9.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/ac/ord_dataset-ac78456835404910b3a4c840248b6ac9.parquet",
+          "sha256": "52a9d0084abc051a792bfb71501af03ec13bdabc24a7db4e33b7223ddf8c884c"
+        },
+        {
+          "name": "ord_dataset-b440f8c90b6343189093770060fc4098.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/b4/ord_dataset-b440f8c90b6343189093770060fc4098.parquet",
+          "sha256": "d289e2e9fbb77df61faadeb65cfadfbee0216b05a7d209b3ae3b3aca04a9993a"
+        },
+        {
+          "name": "ord_dataset-7acd6ad2bf4d4cff841cad008ab726d5.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/7a/ord_dataset-7acd6ad2bf4d4cff841cad008ab726d5.parquet",
+          "sha256": "b6dfe8e151a396c5332668c015bce764d23c667240e443495990205c66e4a1e5"
+        },
+        {
+          "name": "ord_dataset-675eddcaa6674ce3ae61e79bbc1e1c08.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/67/ord_dataset-675eddcaa6674ce3ae61e79bbc1e1c08.parquet",
+          "sha256": "1ecc5469785e55997f244eb5f8d6dbc78029cbb233bd6a140b5f02d5d01860a1"
+        },
+        {
+          "name": "ord_dataset-7d8f5fd922d4497d91cb81489b052746.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/7d/ord_dataset-7d8f5fd922d4497d91cb81489b052746.parquet",
+          "sha256": "3d657d1eda5703b58b627565894890269b50b18e987709e70fd7968d83e59101"
+        },
+        {
+          "name": "ord_dataset-9b8aa9a7835143ef8ce3f70abfab7545.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/9b/ord_dataset-9b8aa9a7835143ef8ce3f70abfab7545.parquet",
+          "sha256": "195765643b4aaad79d9ed82de6737a4855b9f2716e0bc0aa10cff950b7604d39"
+        },
+        {
+          "name": "ord_dataset-3b5db90e337942ea886b8f5bc5e3aa72.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/3b/ord_dataset-3b5db90e337942ea886b8f5bc5e3aa72.parquet",
+          "sha256": "fce2d70c28db7100b3ca5c3f298484daf4c4043c11a18da066db16ad2e36012c"
+        },
+        {
+          "name": "ord_dataset-eeba974d3c284aed86d1c1d442260a1e.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/ee/ord_dataset-eeba974d3c284aed86d1c1d442260a1e.parquet",
+          "sha256": "dbf6dae9521463c542fa8abccd2a078742c8052c0af11db842d200d94403fac6"
+        },
+        {
+          "name": "ord_dataset-d26118acda314269becc35db5c22dc59.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/05fe1a62cb36d6bc3c07592ac1bd4ff1a4d8e43c/data/d2/ord_dataset-d26118acda314269becc35db5c22dc59.parquet",
+          "sha256": "0a600968a24eff0a440e30685b2cb7b62030693605574105eb57b7f07329700b"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/sharealike/canonical/condition_sharealike/ord_hte_condition/data.csv.gz",
+          "bytes": 24004331,
+          "sha256": "9d77cb0ef9233dd7922e4a65ea89e046051581c9200dd3eb7c85d3ae06514c5c"
+        }
+      ],
+      "license_expression": "CC-BY-SA-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Comply with the applicable ShareAlike requirements for adapted material."
+      ]
+    },
+    {
+      "number": 10,
+      "table": "canonical:mechanism/synepd_polar",
+      "name": "SynEPD polar mechanism annotations",
+      "evaluations": [
+        "10-mechanistic_prediction"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "polar.json",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynEPD/879c590f0473c99120bdd75bbb5bbf58c17481eb/data/polar.json",
+          "sha256": "84b3d907cc1595269e34ba34be0163c4863f4314f646cd768b44967648210a29"
+        },
+        {
+          "name": "epdb.sqlite",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynEPD/879c590f0473c99120bdd75bbb5bbf58c17481eb/data/epdb.sqlite",
+          "sha256": "78c2b292a413fa3cf8090c3e986eb71868416203d81a9be29ae6994197565f1d"
+        },
+        {
+          "name": "release-manifest.json",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynEPD/879c590f0473c99120bdd75bbb5bbf58c17481eb/data/release-manifest.json",
+          "sha256": "5161fdcf96b2adc1cebdf51f8fdcc7691151a87f66226a43062a0fad0aebe5c2"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/mechanism/synepd_polar/data.csv.gz",
+          "bytes": 530952,
+          "sha256": "bc31c8764b13cde89540c763d94691f64c1b460458a759ea6a757a9d0967a7ba"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 12,
+      "table": "canonical:selectivity/regiosqm_eas",
+      "name": "RegioSQM experimental EAS sites",
+      "evaluations": [
+        "12-regioselectivity"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "compounds_smiles.csv",
+          "url": "https://raw.githubusercontent.com/jensengroup/db-regioselectivity/f734ce480c61608c636c5d4c0e9866f6bcbbb9a9/compounds_smiles.csv",
+          "sha256": "256b852c51685f6baa50288cf5acdcebdd67629640ea2c72087e0c50ed452585"
+        },
+        {
+          "name": "compounds_doi.csv",
+          "url": "https://raw.githubusercontent.com/jensengroup/db-regioselectivity/f734ce480c61608c636c5d4c0e9866f6bcbbb9a9/compounds_doi.csv",
+          "sha256": "48b170949032b5279a1ec3a57ab0d0bd5a970fe057c8ec4eb04b8366cefc0cd1"
+        },
+        {
+          "name": "compounds_yield.csv",
+          "url": "https://raw.githubusercontent.com/jensengroup/db-regioselectivity/f734ce480c61608c636c5d4c0e9866f6bcbbb9a9/compounds_yield.csv",
+          "sha256": "92d80f6813aeb8bde18685e019b0d63fd8addefc3c2589cfe813635d9ac5ad87"
+        },
+        {
+          "name": "library.bib",
+          "url": "https://raw.githubusercontent.com/jensengroup/db-regioselectivity/f734ce480c61608c636c5d4c0e9866f6bcbbb9a9/bib/library.bib",
+          "sha256": "a6fd1fa5b228f04c8b5b3dfc8fc7bfeeef1e88b59a1cd6fced43f1220eba4d9d"
+        },
+        {
+          "name": "paper-esi.pdf",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5869546.1/SC-009-C7SC04156J-s001.pdf",
+          "sha256": "a2a57cf6b4ef01c42f7109826fa9f5a5823e4faa3461706dd6cc6b010097c494"
+        },
+        {
+          "name": "paper.pdf",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5869546.1/PMC5869546.1.pdf",
+          "sha256": "12690f379dc917463bfc13f1b278784caed9787f96b7bb4957bc874150404cbc"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/selectivity/regiosqm_eas/data.csv.gz",
+          "bytes": 75109,
+          "sha256": "c156301e943612c5b04db9216e5fa0c173539c966933bcd489e87d7691acd9ae"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 13,
+      "table": "canonical:yield/buchwald_hartwig_ood",
+      "name": "NCS 2026 / BH-HTE-OOD yield collection",
+      "evaluations": [
+        "13-condition_ranking",
+        "13-reaction_success",
+        "13-yield_conversion"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "BH_HTE_Curated_Dataset_v20260219.csv",
+          "url": "https://raw.githubusercontent.com/schwallergroup/bh-hte-ood/a2770413fce269b49a35fb4b2e6471f25632d2ef/data/BH_HTE_Curated_Dataset_v20260219.csv",
+          "sha256": "247473787c33fb22ee48a4177593188f2a2c6ef140756566fe4610fee89ba333"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/yield/buchwald_hartwig_ood/data.csv.gz",
+          "bytes": 3109259,
+          "sha256": "1cae5ff9010813e242f6de2dc6bd3e33342f759be79c5d88ac4f3f46dc4ec409"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 14,
+      "table": "canonical:yield/hitea",
+      "name": "HiTEA assay responses",
+      "evaluations": [
+        "14-condition_ranking",
+        "14-yield_conversion"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "8_SEPT_APPROVED_full_dataset.csv",
+          "url": "https://raw.githubusercontent.com/emmaking-smith/HiTEA/ccc8cce274e70429498be829dd3bc57754f62265/data/8_SEPT_APPROVED_full_dataset.csv",
+          "sha256": "9d3b35b8606538df7fc8dd9104b6dd43188ddc8dc43e3d9d3972e10a621ef889"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/yield/hitea/data.csv.gz",
+          "bytes": 2929498,
+          "sha256": "f0e0d0db9f37643bcebb5c9b6a29a9a6a950f7e92c05fc4541a07d9ca3d1d0e9"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 15,
+      "table": "canonical:yield/uspto_yield",
+      "name": "USPTO patent yield benchmark",
+      "evaluations": [
+        "15-yield_conversion"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "minidis-cropped-v1.zip",
+          "url": "https://ndownloader.figshare.com/files/27613961",
+          "sha256": "e83c1a7b80e1855a45e30b834f02ab8540eadf66caa0b688609d2a9d00bb1783"
+        },
+        {
+          "name": "minidis-full-v1.zip",
+          "url": "https://ndownloader.figshare.com/files/27613964",
+          "sha256": "098054ca7327fea7d4ea09d876317dadc6f9227e83522e86ea562e9f829b9f3d"
+        },
+        {
+          "name": "schwaller-test.csv",
+          "url": "",
+          "sha256": "c5d8b460aee5d2fc298f352e7e6baff3a34b8c96bc1a97bf829992653afac5ef"
+        },
+        {
+          "name": "schwaller-train-complete.csv",
+          "url": "",
+          "sha256": "ae73caafd680506caff6153f02713d038370a9493ed0e6134c3e458c0e1b78cd"
+        },
+        {
+          "name": "schwaller-valid.csv",
+          "url": "",
+          "sha256": "eae93fa68f37dab81ba2b58de31f5c9ffa0f5eaf8c60219a2d2bfa3d565ee41d"
+        },
+        {
+          "name": "lowe-grants-smiles-v1.7z",
+          "url": "https://ndownloader.figshare.com/files/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables-zstd/uspto_yield.csv.zst",
+          "bytes": 98889937,
+          "sha256": "a6bf3adddd12752d3c5af3aa730a6a636ac6c68c6526a2bacbf3825591ef924f"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 16,
+      "table": "coverage:bio/brenda_record_kcat",
+      "name": "BRENDA kcat records",
+      "evaluations": [
+        "16-enzyme_kinetic_parameters"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "catpred-kcat-random.csv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/splits/kcat-random_trainvaltest.csv",
+          "sha256": "1b42e2523be7ae55959fc277d1873713812e8000090bf4512c100e66c827f949"
+        },
+        {
+          "name": "catpred-kcat-processed.csv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/processed/kcat_max_wt_singleSeqs_wpdbs.csv",
+          "sha256": "2ef3287a66b0c63b4632c19f99968d5bbcd39a1a73e8dadeefb73d3a9cddf831"
+        },
+        {
+          "name": "brenda-current.json.tar.gz",
+          "url": "https://www.brenda-enzymes.org/download.php",
+          "sha256": "f58eb18241837fda0c9f8c2009ae593b101fb81fbd8398858329a969f15f6cd3"
+        },
+        {
+          "name": "catpred-metabolites.tsv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/metabolite_inchi_smiles_brenda_pubchem.tsv",
+          "sha256": "2f97cc4b8b0a541a2d4e190f66e5bd1256c6ee1838506ffb1755d23c2bd52898"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/bio/brenda_record_kcat/data.parquet",
+          "bytes": 5575834,
+          "sha256": "83583d5eee84fc0c0469375743c2c6088c6f0e01ce8531e21c684a042be4d33f"
+        }
+      ],
+      "license_expression": "MIT AND CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 18,
+      "table": "coverage:bio/brenda_record_km",
+      "name": "BRENDA Km records",
+      "evaluations": [
+        "18-enzyme_kinetic_parameters"
+      ],
+      "source_review_group": "E",
+      "source_note": "CatPred values match. Some original assay identities and the origins of pH and temperature remain uncertain.",
+      "references": [
+        {
+          "name": "km-random_trainvaltest.csv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/splits/km-random_trainvaltest.csv",
+          "sha256": "a567c1f3e26e72cf5167cd5ed82df49e016181a8f7c4b886c6faaf7cef831e42"
+        },
+        {
+          "name": "km_mean_wt_singleSeqs_wpdbs.csv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/processed/km_mean_wt_singleSeqs_wpdbs.csv",
+          "sha256": "9e0a8407f77e350b5b69491bd035acf061f3c4205dd3c77359e2becbfd66c240"
+        },
+        {
+          "name": "brenda_2026_1.json.tar.gz",
+          "url": "https://www.enzyme-information.de/download.php",
+          "sha256": "f58eb18241837fda0c9f8c2009ae593b101fb81fbd8398858329a969f15f6cd3"
+        },
+        {
+          "name": "metabolites.tsv",
+          "url": "https://raw.githubusercontent.com/maranasgroup/CatPred-DB/931583821ff875e873002730fbbdf1047acfde77/datasets/metabolite_inchi_smiles_brenda_pubchem.tsv",
+          "sha256": "2f97cc4b8b0a541a2d4e190f66e5bd1256c6ee1838506ffb1755d23c2bd52898"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/bio/brenda_record_km/data.parquet",
+          "bytes": 9800390,
+          "sha256": "254de537b9178e0dde95a650bfe7775767a18c864fbd5973af938751ee8f8af5"
+        }
+      ],
+      "license_expression": "MIT AND CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 25,
+      "table": "coverage:knowledge/CatDRX_ORD2025/inverse_components",
+      "name": "CatDRX / ORD component design",
+      "evaluations": [
+        "25-reaction_component_design"
+      ],
+      "source_review_group": "F",
+      "source_note": "",
+      "references": [
+        {
+          "name": "catdrx-ord.csv",
+          "url": "https://raw.githubusercontent.com/ohuelab/CatDRX/f8952497761b0bf44cde4b48f8df3a8d40098f91/dataset/ord.csv",
+          "sha256": "26517fd0168fec04224249c6fb6acba5b4f99260a80b917b42a66dfa30e66994"
+        },
+        {
+          "name": "ord-current.tar",
+          "url": "https://huggingface.co/datasets/open-reaction-database/ord-data/tree/69a17d69acd264c1ccde52c1a86ef7689c43a7c2/data",
+          "sha256": "e6bca396af4e894ed08310436ff112b8c2944f02b44be6a093a6fae1d18c8fc0"
+        },
+        {
+          "name": "ord-historical.tar",
+          "url": "https://api.github.com/repos/open-reaction-database/ord-data/git/trees/ec11d49be8e2cb7e8f5e31e6524fa911d8f02fa9?recursive=1",
+          "sha256": "8261d8561f396e9418b3af26539566d90aa75eb425725b217629af35c32dedd1"
+        },
+        {
+          "name": "nano-original-supplement.pdf",
+          "url": "https://ndownloader.figshare.com/files/26840334",
+          "sha256": "70b12849ba3b4023a20e547256f5e226c93a62aab9088461bfc5948d231ca4cd"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/sharealike/coverage/knowledge/CatDRX_ORD2025/inverse_components/data.parquet",
+          "bytes": 5599673,
+          "sha256": "430f23c5527312d8cdf84a036f5d60d49f20010db9f96be658d12dbc2bd887a7"
+        }
+      ],
+      "license_expression": "CC-BY-SA-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Comply with the applicable ShareAlike requirements for adapted material."
+      ]
+    },
+    {
+      "number": 29,
+      "table": "coverage:knowledge/MinotScope2026/scope_campaigns",
+      "name": "Minot substrate-scope campaigns",
+      "evaluations": [
+        "29-new_reactivity_discovery"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Minot_AL1_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL1_Data.csv/content",
+          "sha256": "56b5e6a470bef65f5d2d392fc458df0d2fc9c33360f6cc34673986074ba8f023"
+        },
+        {
+          "name": "Minot_AL2_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL2_Data.csv/content",
+          "sha256": "99a74890359de43f2b1ae8800b4204b8531a5e7f05a2e2708ccc5a390e59736f"
+        },
+        {
+          "name": "Minot_AL3_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL3_Data.csv/content",
+          "sha256": "cc12b4dc38927c0840d6cb5a11d5f2bdd2f504163c0afcb7d32c212d74e90195"
+        },
+        {
+          "name": "Minot_preAL_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_preAL_Data.csv/content",
+          "sha256": "ee4c86f379ff01aedc973712cb9d47f66c996641611da7392d6c523bec84ebd4"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/knowledge/MinotScope2026/scope_campaigns/data.parquet",
+          "bytes": 381078,
+          "sha256": "a7b517e03bc29b8bc789d86d3d7ca72318014938ba9e3637d7de2b7b9e6486ac"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 30,
+      "table": "coverage:mechanisms/mcsa_observed_mechanisms",
+      "name": "M-CSA observed-start complete mechanisms",
+      "evaluations": [
+        "30-mechanistic_prediction"
+      ],
+      "source_review_group": "E",
+      "source_note": "Spatial markings are omitted in 230 rows and metal connections in 91, with 68 rows in both groups. All 278 records are traceable.",
+      "references": [
+        {
+          "name": "mcsa-current-api-pages.zip",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/api/entries/?format=json",
+          "sha256": "c868024c85d9574ff16313971ecbbe7d451d746d45bb2f0532f8d95ab0200cdd"
+        },
+        {
+          "name": "mcsa-original-mrv.zip",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/media/schemes/",
+          "sha256": "17e605fa8e00bad4755456dba866ec5ba5a5a05bdd2ac0d2e6479fc2a3a0f682"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/mechanisms/mcsa_observed_mechanisms/data.parquet",
+          "bytes": 1332781,
+          "sha256": "76b81eb7054d6df673178e9bc11779d609d52da66f0fefac85936998534cde9f"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 32,
+      "table": "coverage:physics/orgreact_ts_geometry",
+      "name": "OrgReact endpoint / TS triplets",
+      "evaluations": [
+        "32-ts_geometry"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "OrgReact_xyz.zip",
+          "url": "https://ndownloader.figshare.com/files/64758867",
+          "sha256": "e3751ac08df60bd803156b0396eebde46535d52c4fad122bf3672d3da564007b"
+        },
+        {
+          "name": "energy_and_bonds_changes_files.zip",
+          "url": "https://ndownloader.figshare.com/files/64783677",
+          "sha256": "2a460126c9669c657bfb5e2117cd95ca6419989bb15e87cbe1564716e69abf55"
+        },
+        {
+          "name": "figshare-v3.json",
+          "url": "https://api.figshare.com/v2/articles/31668682/versions/3",
+          "sha256": "801bcb35928433b57003bf13486d6f874382436cbdf3561c4c5884be83785fd4"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/physics/orgreact_ts_geometry/data.csv",
+          "bytes": 16026823,
+          "sha256": "154424ff6277b1e8f199022a67758ff438083cedd02974ab690b2f7b89938059"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 33,
+      "table": "coverage:physics/transition1x_final_ts_geometry",
+      "name": "Transition1x endpoint / TS triplets",
+      "evaluations": [
+        "33-ts_geometry"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Transition1x-v4.h5",
+          "url": "https://ndownloader.figshare.com/files/36035789",
+          "sha256": "6a20f8a3f49c50d462270d10d4c44ca102e788072e2096a91d70b5a0f598b629"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/physics/transition1x_final_ts_geometry/data.csv",
+          "bytes": 28191292,
+          "sha256": "6c7512bb38663731d30e49bb9037d5b73ded283c1ffa8301b3d21ab5d437db82"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 35,
+      "table": "coverage:physics_rates/quantumpioneer_hAT_kinetics",
+      "name": "QuantumPioneer HAT kinetics",
+      "evaluations": [
+        "35-activation_barrier",
+        "35-reaction_energetics",
+        "35-reaction_rates"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "quantumpioneer_kinetics_dataset.csv",
+          "url": "https://zenodo.org/records/20060606/files/quantumpioneer_kinetics_dataset.csv?download=1",
+          "sha256": "1c1a836d371248cc47689450476c8cccfabd50bf9058cedad430e2a9a9ede213"
+        },
+        {
+          "name": "SCHEMA.md",
+          "url": "https://zenodo.org/records/20060606/files/SCHEMA.md?download=1",
+          "sha256": "992eb13db2db0c6fb5add0b36cf0c2d0179a527999e22f2016611d8df297df54"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/physics_rates/quantumpioneer_hAT_kinetics/data.csv",
+          "bytes": 86670797,
+          "sha256": "e81aa5f9158564e64356a524c046469e2a13e471469ff641713ded3c37ff1520"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 51,
+      "table": "coverage:solution_context/cycloadd_solution_context",
+      "name": "Cycloaddition activation and reaction free energies in water",
+      "evaluations": [
+        "51-activation_barrier",
+        "51-reaction_energetics"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "full_dataset.csv",
+          "url": "https://ndownloader.figshare.com/files/38687469",
+          "sha256": "5f08c6b2dc04dd3ae11c74b2e0251a595b230915c7196d7a67e96bfac7f1e12d"
+        },
+        {
+          "name": "authors-reactions_combined_finalized.csv",
+          "url": "https://raw.githubusercontent.com/coleygroup/dipolar_cycloaddition_dataset/1608a64499779bf8f89a886308d97c6a830d084c/dataset_construction/final_datasets/reactions_combined_finalized.csv",
+          "sha256": "3154e92ff504dff7661c2aa6486960f9127306a8b6d3a775c546a21feb90462c"
+        },
+        {
+          "name": "chemprop-test.csv",
+          "url": "https://zenodo.org/api/records/10078142/files/data.tar.gz/content",
+          "sha256": "d3c43a758a17bea6b17129c110d31cc81bb3acc2cf558b38367176ad5269d25d"
+        },
+        {
+          "name": "chemprop-train.csv",
+          "url": "https://zenodo.org/api/records/10078142/files/data.tar.gz/content",
+          "sha256": "690bd5db3d6cda891bebfbbef200bbb39ba47fe1803220d3e4060b04648e7578"
+        },
+        {
+          "name": "chemprop-val.csv",
+          "url": "https://zenodo.org/api/records/10078142/files/data.tar.gz/content",
+          "sha256": "c329f6500ecf18e977dc7c6aa2ab3a93dc2dacfcf035507ff504ab7a8184071c"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/solution_context/cycloadd_solution_context/data.csv",
+          "bytes": 3337817,
+          "sha256": "7e140a55f4c94d0250a9b742b3dbaed1901d4d061b370f5cee145505cf1a4bba"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 52,
+      "table": "coverage:solution_context/snar_solution_context",
+      "name": "SNAr activation free energies with solvent and temperature",
+      "evaluations": [
+        "52-activation_barrier"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "native.csv",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9528810/supplementaryFiles",
+          "sha256": "590153f74fd27a1414cf6d1cdae3758e68cc9e137da81bd58fa84cc5c9750107"
+        },
+        {
+          "name": "parent.csv.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRXN/v1.2.1/Data/property/snar.csv.gz",
+          "sha256": "df8df5b8bc8b74910c7fe9960a8dd200182c5ef1bf91de906286cb71bfe60bcd"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/coverage/solution_context/snar_solution_context/data.csv",
+          "bytes": 228312,
+          "sha256": "00133eda15cf7f07ba3bd13f4b51c4fb95f2c44f915af104a21d9d608186777d"
+        }
+      ],
+      "license_expression": "CC-BY-3.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 53,
+      "table": "expansion:C02/minot_al1_data",
+      "name": "Minot borylation AL1",
+      "evaluations": [
+        "53-condition_ranking",
+        "53-reaction_success",
+        "53-sequential_optimization",
+        "53-yield_conversion"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Minot_AL1_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL1_Data.csv/content",
+          "sha256": "56b5e6a470bef65f5d2d392fc458df0d2fc9c33360f6cc34673986074ba8f023"
+        },
+        {
+          "name": "journal_AL1.csv",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43588-026-01063-0/MediaObjects/43588_2026_1063_MOESM2_ESM.csv",
+          "sha256": "56b5e6a470bef65f5d2d392fc458df0d2fc9c33360f6cc34673986074ba8f023"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C02/minot_al1_data/data.parquet",
+          "bytes": 105563,
+          "sha256": "1a4593001f6dbf52487f50ff6efcbfef6b52cd0488dc5f0b001de04117faf780"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 54,
+      "table": "expansion:C02/minot_al2_data",
+      "name": "Minot borylation AL2",
+      "evaluations": [
+        "53-yield_conversion",
+        "54-condition_ranking",
+        "54-reaction_success",
+        "54-sequential_optimization"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Minot_AL2_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL2_Data.csv/content",
+          "sha256": "99a74890359de43f2b1ae8800b4204b8531a5e7f05a2e2708ccc5a390e59736f"
+        },
+        {
+          "name": "publisher-AL2.csv",
+          "url": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs43588-026-01063-0/MediaObjects/43588_2026_1063_MOESM3_ESM.csv",
+          "sha256": "99a74890359de43f2b1ae8800b4204b8531a5e7f05a2e2708ccc5a390e59736f"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C02/minot_al2_data/data.parquet",
+          "bytes": 41317,
+          "sha256": "8b26a87c9577d85d2e913a1a9c0d5096777e41ad765b0fc4b7f9bb80c0db751c"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 55,
+      "table": "expansion:C02/minot_al3_data",
+      "name": "Minot borylation AL3",
+      "evaluations": [
+        "53-yield_conversion",
+        "55-condition_ranking",
+        "55-reaction_success",
+        "55-sequential_optimization"
+      ],
+      "source_review_group": "E",
+      "source_note": "The deposit gives 21 hours for 384 rows. The paper gives 18 hours.",
+      "references": [
+        {
+          "name": "Minot_AL3_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_AL3_Data.csv/content",
+          "sha256": "cc12b4dc38927c0840d6cb5a11d5f2bdd2f504163c0afcb7d32c212d74e90195"
+        },
+        {
+          "name": "supplement.pdf",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43588-026-01063-0/MediaObjects/43588_2026_1063_MOESM1_ESM.pdf",
+          "sha256": "8691f379142b43f30061cbf50d2a2a279fde7c1d6632500f9c81be5d1bd6b8ab"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C02/minot_al3_data/data.parquet",
+          "bytes": 42764,
+          "sha256": "08f73be1d8027531abfdda1f26007fee8f2411221de95fcf1093e957f7364715"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 56,
+      "table": "expansion:C02/minot_preal_data",
+      "name": "Minot borylation pre-AL",
+      "evaluations": [
+        "53-yield_conversion",
+        "56-condition_ranking",
+        "56-reaction_success",
+        "56-sequential_optimization"
+      ],
+      "source_review_group": "E",
+      "source_note": "Use Minot release 20773622. Its values differ from an earlier file in 39 rows.",
+      "references": [
+        {
+          "name": "Minot_preAL_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Minot_preAL_Data.csv/content",
+          "sha256": "ee4c86f379ff01aedc973712cb9d47f66c996641611da7392d6c523bec84ebd4"
+        },
+        {
+          "name": "experimental_rxndata.csv",
+          "url": "https://raw.githubusercontent.com/ETHmodlab/lsfml/d0178f1ebfedd73639cee2452fadacc500ca23e1/lsfml/data/experimental_rxndata.csv",
+          "sha256": "be76bee796d4ba3b06b5c1b71d904212e5f52e2a64491b0aeb5544b32435999c"
+        },
+        {
+          "name": "literature_rxndata.csv",
+          "url": "https://raw.githubusercontent.com/ETHmodlab/lsfml/d0178f1ebfedd73639cee2452fadacc500ca23e1/lsfml/data/literature_rxndata.csv",
+          "sha256": "95e8f6141b3ff0c3c43425701d1ef9e311e0f2c0109c6872e0cee2111b5bef74"
+        },
+        {
+          "name": "borylation_lit.txt",
+          "url": "https://raw.githubusercontent.com/alexarnimueller/surf/f96ca2ea664f0b369e161356f93eff58a226893e/data/borylation_lit.txt",
+          "sha256": "3fcb9bc6782c9c5ef4221646992a59c50048ffda97f2ef63e6f827bd5dd12879"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C02/minot_preal_data/data.parquet",
+          "bytes": 115911,
+          "sha256": "d46814951744663fc94cade06f30cd4e3f13e52bc5d13c5a0bcf43bf51793092"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 57,
+      "table": "expansion:C02/regio",
+      "name": "Minot borylation regioselectivity",
+      "evaluations": [
+        "57-regioselectivity"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Regio_Data.csv",
+          "url": "https://zenodo.org/api/records/20773622/files/Regio_Data.csv/content",
+          "sha256": "85fd2e33bcbc6fede5a12aa62b999227b1cbd2555fa9d3a92d23bbed5e1f11cf"
+        },
+        {
+          "name": "publisher-regio.csv",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43588-026-01063-0/MediaObjects/43588_2026_1063_MOESM6_ESM.csv",
+          "sha256": "85fd2e33bcbc6fede5a12aa62b999227b1cbd2555fa9d3a92d23bbed5e1f11cf"
+        },
+        {
+          "name": "github-regio.csv",
+          "url": "https://github.com/minotm/active-drug-discovery/blob/c687cb1c52704a249f929c81bff5ca0ba21020f6/data/training_data/regioselectivity.csv",
+          "sha256": "85fd2e33bcbc6fede5a12aa62b999227b1cbd2555fa9d3a92d23bbed5e1f11cf"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C02/regio/data.parquet",
+          "bytes": 62343,
+          "sha256": "2c672296e347ecef0af88921a10c8849e9fd8a2892538b79b82acf8ecb97e485"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 58,
+      "table": "expansion:C03/cn_screen",
+      "name": "Cernak C–N coupling screen",
+      "evaluations": [
+        "58-condition_ranking",
+        "58-sequential_optimization",
+        "58-yield_conversion"
+      ],
+      "source_review_group": "E",
+      "source_note": "The source gives two concentrations for the caffeine solution. The supplement supports 0.0667 M.",
+      "references": [
+        {
+          "name": "ord-source.parquet",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/704870642e5c93a141e6666436bc14a9b5f880ed/data/80/ord_dataset-805ad863feef48579d95d86a728035f4.parquet",
+          "sha256": "31b7c4762145e5dad973050373cd967bdd85caf3a9858767c83a17fed6c4af36"
+        },
+        {
+          "name": "submission.pb.gz",
+          "url": "https://media.githubusercontent.com/media/open-reaction-database/ord-data/bfea35af503e83ad3676faadb1f8846accb9c9fc/data/80/ord_dataset-805ad863feef48579d95d86a728035f4.pb.gz",
+          "sha256": "7be3c98ae348fce9798532d19adae92135edbbe095a6f78e839f4e278265f106"
+        },
+        {
+          "name": "supplement.pdf",
+          "url": "https://ndownloader.figshare.com/files/65650732",
+          "sha256": "07ebd48c5e6648562d0381eb2cb64f7596d29214fb50c6183bf2505b550f33b8"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/sharealike/expansion/C03/cn_screen/data.parquet",
+          "bytes": 7165935,
+          "sha256": "534d2d7bc8cbed7f694694c0db65e9b34fd4cfe471878e0a37395767415bc5a0"
+        }
+      ],
+      "license_expression": "CC-BY-SA-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Comply with the applicable ShareAlike requirements for adapted material."
+      ]
+    },
+    {
+      "number": 59,
+      "table": "expansion:C06/catechol",
+      "name": "Catechol flow conditions",
+      "evaluations": [
+        "59-product_distribution",
+        "59-sequential_optimization"
+      ],
+      "source_review_group": "E",
+      "source_note": "Some reported yield totals exceed the upper bound stated in the paper.",
+      "references": [
+        {
+          "name": "catechol_full_data_yields.csv",
+          "url": "https://raw.githubusercontent.com/jpfolch/catechol_solvent_selection/0d8e3f41f33eb9e23e35854c9dbf12b3e99bf727/data/full_data/catechol_full_data_yields.csv",
+          "sha256": "62d2e25e6ef3de018210c0a2115988ebbbd2969ab6e2072ad610706b29c8f392"
+        },
+        {
+          "name": "catechol_single_solvent_yields.csv",
+          "url": "https://raw.githubusercontent.com/jpfolch/catechol_solvent_selection/0d8e3f41f33eb9e23e35854c9dbf12b3e99bf727/data/single_solvent/catechol_single_solvent_yields.csv",
+          "sha256": "8e1831b469541c3bce59a19a0842e7861c35aab8f58f5e524b973372dcdcedf2"
+        },
+        {
+          "name": "kaggle-v4.zip",
+          "url": "https://www.kaggle.com/api/v1/datasets/download/aichemy/catechol-benchmark?datasetVersionNumber=4",
+          "sha256": "2724099c167d4856957f7029747ff3b79e325873b73342590ef38ff6ed2a4de5"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C06/catechol/data.parquet",
+          "bytes": 114709,
+          "sha256": "579b186784c74a5164718c79d8abbf7fa13e26015bece574ab99164e1b50cec6"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 60,
+      "table": "expansion:C06/claisen",
+      "name": "Claisen flow conditions",
+      "evaluations": [
+        "60-product_distribution",
+        "60-sequential_optimization"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "claisen_data_clean.csv",
+          "url": "https://raw.githubusercontent.com/jpfolch/catechol_solvent_selection/0d8e3f41f33eb9e23e35854c9dbf12b3e99bf727/data/full_data/claisen_data_clean.csv",
+          "sha256": "ffbb7c280f5a150331223587debe02aa26460047c28ec6c82d4711e318fe0660"
+        },
+        {
+          "name": "smiles_lookup.csv",
+          "url": "https://raw.githubusercontent.com/jpfolch/catechol_solvent_selection/0d8e3f41f33eb9e23e35854c9dbf12b3e99bf727/data/featurization_look_ups/smiles_lookup.csv",
+          "sha256": "7967ddf3fee5e560b162ef95719fe74c942ca692836d765a37a985efbc4c67ed"
+        },
+        {
+          "name": "kaggle-v4.zip",
+          "url": "https://www.kaggle.com/api/v1/datasets/download/aichemy/catechol-benchmark?datasetVersionNumber=4",
+          "sha256": "2724099c167d4856957f7029747ff3b79e325873b73342590ef38ff6ed2a4de5"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C06/claisen/data.parquet",
+          "bytes": 21249,
+          "sha256": "6890901862e080d0c2f59b0bc2127ddfc638babf3eb23f7c07ca86490593c4af"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 61,
+      "table": "expansion:C16/aldol_reaction_dataset",
+      "name": "OrgAIcat aldol reactions",
+      "evaluations": [
+        "61-enantioselectivity"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "aldol_reaction-dataset.xlsx",
+          "url": "https://raw.githubusercontent.com/DeepSynthesis/orgaicat/9ba285de6e2c5dfe0373e2815b90cd8b7a166632/data/aldol_reaction-dataset.xlsx",
+          "sha256": "e9d206bdf08baa3e42080860b1d4e753c9994da3651b6c3b4e637635ca8920e7"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C16/aldol_reaction_dataset/data.parquet",
+          "bytes": 615549,
+          "sha256": "727fecc820664a12bcf5656784e246872f9cae9eedc14129487032c05d167848"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 62,
+      "table": "expansion:C16/michael_addition_dataset",
+      "name": "OrgAIcat Michael additions",
+      "evaluations": [
+        "62-enantioselectivity"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "michael_addition-dataset.xlsx",
+          "url": "https://raw.githubusercontent.com/DeepSynthesis/orgaicat/9ba285de6e2c5dfe0373e2815b90cd8b7a166632/data/michael_addition-dataset.xlsx",
+          "sha256": "9c8e9b6132bb746ca37ea6a6f65e95831fc9816a8e4e2dfb4ed2b95a76109134"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C16/michael_addition_dataset/data.parquet",
+          "bytes": 448457,
+          "sha256": "3ebcd00fcf67e6fe004d94e1ea4e9a0c6a68e174001bbddfcfb99ef8a8ec035c"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 63,
+      "table": "expansion:C16/validation_in_house_acetone",
+      "name": "OrgAIcat in-house acetone validation",
+      "evaluations": [
+        "63-enantioselectivity"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "validation_in_house_acetone.xlsx",
+          "url": "https://raw.githubusercontent.com/DeepSynthesis/orgaicat/9ba285de6e2c5dfe0373e2815b90cd8b7a166632/data/validation_data/validation_in_house_acetone.xlsx",
+          "sha256": "5e0aae7fa21c66bda00bb4170bec4413bb72a6ddf572fd4c2f4d04cf67341a7b"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C16/validation_in_house_acetone/data.parquet",
+          "bytes": 9572,
+          "sha256": "a78c786545763bc1a4af9b67258c85c99a249c13022fa4e88c6aa9f360139e44"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 64,
+      "table": "expansion:C16/validation_in_house_hydroxyacetone",
+      "name": "OrgAIcat in-house hydroxyacetone validation",
+      "evaluations": [
+        "64-enantioselectivity"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "validation_in_house_hydroxyacetone.xlsx",
+          "url": "https://raw.githubusercontent.com/DeepSynthesis/orgaicat/9ba285de6e2c5dfe0373e2815b90cd8b7a166632/data/validation_data/validation_in_house_hydroxyacetone.xlsx",
+          "sha256": "0c083a804fe9c6e35663093bc977d3379b4f7d2e7648753055cbf15686520114"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C16/validation_in_house_hydroxyacetone/data.parquet",
+          "bytes": 9693,
+          "sha256": "c5902553914c1d3718ccb551fba622475381e36ec6282c53e1e70b57dfb9cc4d"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 65,
+      "table": "expansion:C16/validation_new_literature_aldol",
+      "name": "OrgAIcat literature aldol validation",
+      "evaluations": [
+        "65-enantioselectivity"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "validation_new_literature_aldol.xlsx",
+          "url": "https://raw.githubusercontent.com/DeepSynthesis/orgaicat/9ba285de6e2c5dfe0373e2815b90cd8b7a166632/data/validation_data/validation_new_literature_aldol.xlsx",
+          "sha256": "e831a61c37e2cc5a33dac16487bac47ad6dcfe20d266b2a123b8a4c75c41e62d"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/expansion/C16/validation_new_literature_aldol/data.parquet",
+          "bytes": 11926,
+          "sha256": "538b7824377d0a526ea8a6ff7d3837d26fbb22cda611bfa9f8fefb9ec8d2e87d"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 68,
+      "table": "canonical:aam/ecoli",
+      "name": "E. coli atom mapping",
+      "evaluations": [
+        "68-atom_mapping"
+      ],
+      "source_review_group": "E",
+      "source_note": "Retain the sulfur discrepancy in ecoli_29 and the nine partial mappings.",
+      "references": [
+        {
+          "name": "ecoli_aam_reactions.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/ecoli/ecoli_aam_reactions.json.gz",
+          "sha256": "d161377ecc7822ef20b0a044b07f9d3bbc0297e5b56d946d87ac64b183ffb827"
+        },
+        {
+          "name": "ecoli_reactions.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/ecoli/ecoli_reactions.json.gz",
+          "sha256": "ea2b54adfdfc5ec9344be171d9af381141223ee73567341451baeef9f98f5363"
+        },
+        {
+          "name": "first-ecoli-input.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/c9d9a13d0c6745086718a2e6773b02fd08b5642a/Data/AAM/ecoli/ecoli_reactions.json.gz",
+          "sha256": "ea2b54adfdfc5ec9344be171d9af381141223ee73567341451baeef9f98f5363"
+        },
+        {
+          "name": "earliest-ecoli-aam.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/e4bd13f715ca0348f012208e05fe9b35e5d2395c/Data/ecoli/ecoli_aam_reactions.csv",
+          "sha256": "06ec054c08ef2cfed7c561ec3f08393308404d5ed8596f68d5140e687e82cbe2"
+        },
+        {
+          "name": "earliest-original-ecoli.smiles",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/e4bd13f715ca0348f012208e05fe9b35e5d2395c/Data/ecoli/ecoli.smiles",
+          "sha256": "1488e8369ca5086ba2118460d89bb91a78449aa06d262f5d4d4a0cce6cbce620"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/aam/ecoli/data.csv.gz",
+          "bytes": 95991,
+          "sha256": "d38436457c5f5d82149981005a2c39d289d56467fb45ffdeb294f0c62b631866"
+        }
+      ],
+      "license_expression": "MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 69,
+      "table": "canonical:aam/golden",
+      "name": "Golden atom-mapping set",
+      "evaluations": [
+        "69-atom_mapping"
+      ],
+      "source_review_group": "E",
+      "source_note": "The released mapping file differs from older records in 120 rows.",
+      "references": [
+        {
+          "name": "syntemp-golden.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/golden/golden_aam_reactions.json.gz",
+          "sha256": "867bb053fdd20419080200c658cb4640d80e43d69c23cfe170589d6af29d8390"
+        },
+        {
+          "name": "syntemp-reactions.json",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/golden/golden_reactions.json.gz",
+          "sha256": "0a21c481897425fbb2db942598bc23bc29fa37752c442aa8d9fbc4d9233a4689"
+        },
+        {
+          "name": "localmapper-comparison.csv",
+          "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/4cea90d9e03d7b03c01fe8804d7859ec9ffa0495/comparison/Golden_mappings.csv",
+          "sha256": "ecc94eb427cbfd934743e180ed160e175d9c3ffa01ed5ffc60f2aecacc8f5065"
+        },
+        {
+          "name": "syntemp-input.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/aam_benchmark/Golden_mappings.csv",
+          "sha256": "ecc94eb427cbfd934743e180ed160e175d9c3ffa01ed5ffc60f2aecacc8f5065"
+        },
+        {
+          "name": "localmapper-test.csv",
+          "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/4cea90d9e03d7b03c01fe8804d7859ec9ffa0495/data/Golden/test_data.csv",
+          "sha256": "5bfb9d1878cf49ba332f19fceb4db5d4667409d7ad5594437030735f0d3d08db"
+        },
+        {
+          "name": "localmapper-raw.csv",
+          "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/4cea90d9e03d7b03c01fe8804d7859ec9ffa0495/data/Golden/raw_data.csv",
+          "sha256": "956e3a6e4a975bf47b12553d043c2dfe4e014c06a07e962a2cf0bb7ea62981ff"
+        },
+        {
+          "name": "lin-golden.zip",
+          "url": "https://raw.githubusercontent.com/Laboratoire-de-Chemoinformatique/Reaction_Data_Cleaning/793475e54d8b2c7f714165a61e4eb439435d7d92/data/golden_dataset.zip",
+          "sha256": "baf10464a6cd92dc4719f8becd5f001ab4b6bdafd363d74c5ae9dee77755f3d6"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/copyleft/canonical/aam/golden/data.csv.gz",
+          "bytes": 528456,
+          "sha256": "ccce1ab8a18a45559cdbf87bcd3ecd838fc6e1cd1e3ad8d5815e39af5ddd49d9"
+        }
+      ],
+      "license_expression": "GPL-3.0-only AND LGPL-2.1-only AND MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Retain the applicable GNU license and provide corresponding source/preferred editable material where its terms require it."
+      ]
+    },
+    {
+      "number": 70,
+      "table": "canonical:aam/recon3d",
+      "name": "Recon3D atom mapping",
+      "evaluations": [
+        "70-atom_mapping"
+      ],
+      "source_review_group": "E",
+      "source_note": "The source mapping for THRS leaves a carbon without a positive map number on each side.",
+      "references": [
+        {
+          "name": "syntemp-recon3d.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/recon3d/recon3d_aam_reactions.json.gz",
+          "sha256": "0e61b350157eb074a9cfc4f1586e07af6f8a625e625b3846697a6f3d29ad70b7"
+        },
+        {
+          "name": "author-recon3d.zip",
+          "url": "https://ndownloader.figshare.com/files/13834547",
+          "sha256": "6d1929dfca8b31269cf187974a94a22903907e87977a4a9d5687da62e43c2565"
+        },
+        {
+          "name": "syntemp-recon3d-input.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/recon3d/recon3d_reactions.json.gz",
+          "sha256": "8a035b6310ab590cede00a9b65b5f4831a85b19c27fed7c64da11be6005f44fa"
+        },
+        {
+          "name": "ci8b00434_si_003.xlsx",
+          "url": "https://ndownloader.figshare.com/files/13834541",
+          "sha256": "142db62246bacc55e9ab8d4480ab7493b43905f6780194af0d9f5537ee769e6d"
+        },
+        {
+          "name": "gonzalez-2_ESM.csv",
+          "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs13321-017-0223-1/MediaObjects/13321_2017_223_MOESM2_ESM.csv",
+          "sha256": "c25c56207b0609c01e1a6d88e40d12f4f4d515fad1ca6f13bb8dcc0e1d554ee5"
+        },
+        {
+          "name": "gonzalez-3_ESM.zip",
+          "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs13321-017-0223-1/MediaObjects/13321_2017_223_MOESM3_ESM.zip",
+          "sha256": "8acf91706f8f77da8d471f162f7e7afe0c48973168e2b98c1000c52d7d0e80e7"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/aam/recon3d/data.csv.gz",
+          "bytes": 230314,
+          "sha256": "a5dc370de65eb8efde9ecd703ef1f2a021d5713b850944530092798628dea45e"
+        }
+      ],
+      "license_expression": "CC-BY-NC-4.0 AND MIT",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 71,
+      "table": "canonical:aam/uspto_3k",
+      "name": "USPTO 3K atom mapping",
+      "evaluations": [
+        "71-atom_mapping"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "syntemp-uspto-3k.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/uspto_3k/uspto_3k_aam_reactions.json.gz",
+          "sha256": "4f5a9ee92ee38caac0014056db2fed74e77bf5fa844deaa26bb37cc3caec5fb0"
+        },
+        {
+          "name": "syntemp-uspto_3k_reactions.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/AAM/results_benchmark/uspto_3k/uspto_3k_reactions.json.gz",
+          "sha256": "f2807ad30573038426cc9eaf5e4765851c03452fe28c68f2861cfec14adc160a"
+        },
+        {
+          "name": "localmapper-uspto-sampled.csv",
+          "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/4cea90d9e03d7b03c01fe8804d7859ec9ffa0495/comparison/USPTO_sampled.csv",
+          "sha256": "bfb0d856a2f6ce3630bed40c1e92a58ec062b1a1bc414864d82787cc42da734c"
+        },
+        {
+          "name": "localmapper-uspto50k-raw.csv",
+          "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/4cea90d9e03d7b03c01fe8804d7859ec9ffa0495/data/USPTO_50K/raw_data.csv",
+          "sha256": "6ebd4803884f0c0c1cff2e956372e97d1cb906c37338dfa9de0a1a68b3f16fed"
+        },
+        {
+          "name": "schneider-reactions.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/copyleft/canonical/aam/uspto_3k/data.csv.gz",
+          "bytes": 1039902,
+          "sha256": "7d46de323ec918550fd742ea5e839fc976cd451058eca061b1e2023354698145"
+        }
+      ],
+      "license_expression": "GPL-3.0-only AND CC-BY-SA-4.0 AND MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Comply with the applicable ShareAlike requirements for adapted material.",
+        "Retain the applicable GNU license and provide corresponding source/preferred editable material where its terms require it."
+      ]
+    },
+    {
+      "number": 72,
+      "table": "canonical:classification/ecreact",
+      "name": "ECReact classification",
+      "evaluations": [
+        "72-reaction_classification",
+        "72-reaction_clustering"
+      ],
+      "source_review_group": "E",
+      "source_note": "Multiple source records fit 29,442 rows. They agree on the first three enzyme classification levels.",
+      "references": [
+        {
+          "name": "syncat-claire_full.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/claire_full.csv.gz",
+          "sha256": "cc3731eb2cacd598e2f096fd329460295408f65d0e818cd0a747c9fc6d9088c8"
+        },
+        {
+          "name": "train_augmented.csv",
+          "url": "https://zenodo.org/api/records/14635841/files/data.zip/content",
+          "sha256": "eb0bd5ba43b241aa7af475509d2c5553c78429cb4f8228dd75385efc24a28bb7"
+        },
+        {
+          "name": "test_augmented.csv",
+          "url": "https://zenodo.org/api/records/14635841/files/data.zip/content",
+          "sha256": "e0b1a4901d31b8fe7a68314804429a785c3b87ddcc2b28c321f0a3c885b224cb"
+        },
+        {
+          "name": "ecreact-1.0.csv",
+          "url": "https://raw.githubusercontent.com/rxn4chemistry/biocatalysis-model/7a5add1c0bbafcf658a296d835f357f19936a1b5/data/ecreact-1.0.csv",
+          "sha256": "8cd53c30373feb7aa2f4336a0a15fd056503e59ffa21fddbbbb1c1369e09ccdd"
+        },
+        {
+          "name": "claire-historical-filtered.csv",
+          "url": "https://raw.githubusercontent.com/zishuozeng/CLAIRE/3ca6ed4e6f8c556626c23b96b15cb227948ffa3b/dev/ecreact_filtered.csv",
+          "sha256": "11ab6e799777f2b11013e7d43dbfa0fd27cd503f55d91c6f5f469bb6df447983"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/database_sharealike/canonical/classification/ecreact/data.csv.gz",
+          "bytes": 2874798,
+          "sha256": "c730e5bd196dc69b5ebc421cce37010162f7e129f149b28196f0069ee242bdcd"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND ODbL-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Retain the Open Database License notices and comply with database ShareAlike/source-access conditions where applicable; do not treat database rights as unrestricted CC BY rights."
+      ]
+    },
+    {
+      "number": 73,
+      "table": "canonical:classification/schneider_b",
+      "name": "Schneider balanced classification",
+      "evaluations": [
+        "73-reaction_classification",
+        "73-reaction_clustering"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "syncat-balanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/schneider50k_balanced.csv.gz",
+          "sha256": "30cdc91c278ef0cbb6bf5ebd2931a37fa80710b59347d152efc71e909a153cc2"
+        },
+        {
+          "name": "syncat-unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/schneider50k_unbalanced.csv.gz",
+          "sha256": "7f1ef7e2890bddf1458ccd954aa7a4a82c991ade906d10f7b704d7a4496d9aed"
+        },
+        {
+          "name": "rxnfp-schneider50k.tsv",
+          "url": "https://raw.githubusercontent.com/rxn4chemistry/rxnfp/6fd48f4927c2178555cc5d71dbfb225fb178f43c/data/schneider50k.tsv",
+          "sha256": "d85dc26729fdda73ca4b9ed5573a9a6be5ecff578317a47011e999bcec70156e"
+        },
+        {
+          "name": "ci5006614_si_002.zip",
+          "url": "https://ndownloader.figshare.com/files/3848755",
+          "sha256": "92ef6bc5f6e8ff278a1ca6b26e651d00c67fa51cab051e3d762a99d72e3fa98d"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/classification/schneider_b/data.csv.gz",
+          "bytes": 1737472,
+          "sha256": "72c6560f458c3777f1e0f1e73c3a35ac7974cc4a49e3ae6441421d4e91bf86b2"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 74,
+      "table": "canonical:classification/schneider_u",
+      "name": "Schneider unbalanced classification",
+      "evaluations": [
+        "74-reaction_classification",
+        "74-reaction_clustering"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "schneider-2015-si.zip",
+          "url": "https://ndownloader.figshare.com/files/3848755",
+          "sha256": "92ef6bc5f6e8ff278a1ca6b26e651d00c67fa51cab051e3d762a99d72e3fa98d"
+        },
+        {
+          "name": "schneider50k.tsv",
+          "url": "https://raw.githubusercontent.com/rxn4chemistry/rxnfp/6fd48f4927c2178555cc5d71dbfb225fb178f43c/data/schneider50k.tsv",
+          "sha256": "d85dc26729fdda73ca4b9ed5573a9a6be5ecff578317a47011e999bcec70156e"
+        },
+        {
+          "name": "syncat-schneider50k-unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/schneider50k_unbalanced.csv.gz",
+          "sha256": "7f1ef7e2890bddf1458ccd954aa7a4a82c991ade906d10f7b704d7a4496d9aed"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/classification/schneider_u/data.csv.gz",
+          "bytes": 1517500,
+          "sha256": "fbd6e409459354ade4a6d15aeaf2206694f7df335a315384ca7dbcf06d2ee5b4"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 75,
+      "table": "canonical:classification/syntemp",
+      "name": "SynTemp hierarchical classification",
+      "evaluations": [
+        "75-reaction_classification",
+        "75-reaction_clustering"
+      ],
+      "source_review_group": "F",
+      "source_note": "",
+      "references": [
+        {
+          "name": "Syntemp_cluster.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/e0c42120385e9086858996e493e4d254133d7b26/Data/raw/Syntemp_cluster.csv.gz",
+          "sha256": "586562fdb3f0a744260262e2775d1c9917646b58f25b0d51abd0f6ea4fca8306"
+        },
+        {
+          "name": "data_balanced.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/Temp/data_balanced.json.gz",
+          "sha256": "37c825f8f335462b75c7995cf8c821e17404b1daa4fd2e4c71fb06a28275bb27"
+        },
+        {
+          "name": "USPTO_50K.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/USPTO_50K.csv",
+          "sha256": "c571cb49c338d498b204a3b51796304a1b09836c1b4794186ddf4f54449c5cdd"
+        },
+        {
+          "name": "USPTO_50K_original.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fb9f7948abb0090f8d530287517591f8407f2c89/Data/USPTO_50K_original.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        },
+        {
+          "name": "ci6b00564_si_002.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        },
+        {
+          "name": "USPTO_50k_unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/e0c42120385e9086858996e493e4d254133d7b26/Data/raw/USPTO_50k_unbalanced.csv.gz",
+          "sha256": "45aaae51f2be2f4e299ffc157cf36e5cb72c536ec441cc9079ffc8dbfdfa8d6f"
+        },
+        {
+          "name": "USPTO_50k_balanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/e0c42120385e9086858996e493e4d254133d7b26/Data/raw/USPTO_50k_balanced.csv.gz",
+          "sha256": "c3f203c2340bdf242b66390bdaeb1db4e974860a20d23800984db1d51a5883cb"
+        },
+        {
+          "name": "GLN-USPTO-50K.zip",
+          "url": "https://ndownloader.figshare.com/files/45206101",
+          "sha256": "0f3871191a47f234ba5f5f48fca7fea08169718fe6d057c998a7588d8372f5c8"
+        },
+        {
+          "name": "SynRBL-USPTO-50K.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/fad0e1a07346497b056dd0f42b13b35682750fc1/Data/Raw_data/USPTO/USPTO_50K.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        },
+        {
+          "name": "clean_cluster_uspto.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/fc74472933fba376ec90e32b0ae1bbc712c1cac9/Data/USPTO_50K/clean_cluster_uspto.json.gz",
+          "sha256": "08f2355dc5c684505becf466f2e42a2368ad28a01301af52926a2edc99672755"
+        },
+        {
+          "name": "data_cluster.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/ad9123ae42d849316f2a44f121065333cbb66dcb/Data/DPO/USPTO_50K/Hydrogen/data_cluster.csv",
+          "sha256": "f1ec114eaf7f46ab0f7397b28fb72ba52f4671953dcf75d2eb0f548ea6697ebc"
+        },
+        {
+          "name": "historical-USPTO_50K_balanced.json.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynTemp/23a3e801445156846ac42fdabea3d1839fbd5476/Data/USPTO_50K/USPTO_50K_balanced.json.gz",
+          "sha256": "2a89c4b6787200a834a884cd0bd877103bea9bfb2887a40a3b5fe9b7281cb217"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/classification/syntemp/data.csv.gz",
+          "bytes": 1478384,
+          "sha256": "5ace42ff5d956a4c5180ca854bbbd441bdbac5b71903a6bcd4684bb77320c1ed"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 76,
+      "table": "canonical:classification/tpl_b",
+      "name": "Balanced template classification",
+      "evaluations": [
+        "76-reaction_classification",
+        "76-reaction_clustering"
+      ],
+      "source_review_group": "E",
+      "source_note": "Some original product descriptions differ from the exported structures.",
+      "references": [
+        {
+          "name": "SynCat-USPTO_TPL_balanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_TPL_balanced.csv.gz",
+          "sha256": "8240ec326fa20550ca5c8e8ec620ac1dbb887c73fabc7560152c09b4e9b48831"
+        },
+        {
+          "name": "SynCat-USPTO_TPL_unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_TPL_unbalanced.csv.gz",
+          "sha256": "692f1cdf324d2607daf0194f3f225296766996f9d2508d8d1987bd23c7903fd1"
+        },
+        {
+          "name": "RXNFP-USPTO-TPL-test.tsv.gz",
+          "url": "",
+          "sha256": "850128919f127f12d8a5c5c7c25fc79f8147981cc711779b1f9544464c23b410"
+        },
+        {
+          "name": "RXNFP-USPTO-TPL-train_valid.tsv.gz",
+          "url": "",
+          "sha256": "dde64a639087ef5223107e434d63c0d928169764107d86e5d71c315274d1904f"
+        },
+        {
+          "name": "Lowe-USPTO-grants-smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        },
+        {
+          "name": "Lowe-USPTO-applications-smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/8664370",
+          "sha256": "cbf77ad7a64573c5861141459c8c97dd5434993c336fb41e7062bc3f5d66b07a"
+        },
+        {
+          "name": "rxnfp-label_template.json",
+          "url": "https://raw.githubusercontent.com/rxn4chemistry/rxnfp/6fd48f4927c2178555cc5d71dbfb225fb178f43c/data/uspto_1k_TPL/individual_files/label_template.json",
+          "sha256": "301747f12982ade9702126e4e5d894e96f6a08719aa8436fa2f29e20284b406a"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/classification/tpl_b/data.csv.gz",
+          "bytes": 17266004,
+          "sha256": "106cec5db1b37757483d7d99f2d9dde34e89315af54fdb9aa2e3cf0770fb4dbc"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 77,
+      "table": "canonical:classification/tpl_u",
+      "name": "Unbalanced template classification",
+      "evaluations": [
+        "77-reaction_classification",
+        "77-reaction_clustering"
+      ],
+      "source_review_group": "B",
+      "source_note": "",
+      "references": [
+        {
+          "name": "syncat-usp-to-tpl.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_TPL_unbalanced.csv.gz",
+          "sha256": "692f1cdf324d2607daf0194f3f225296766996f9d2508d8d1987bd23c7903fd1"
+        },
+        {
+          "name": "rxnfp-test.tsv.gz",
+          "url": "https://ibm.ent.box.com/v/MappingChemicalReactions/file/729072763385",
+          "sha256": "850128919f127f12d8a5c5c7c25fc79f8147981cc711779b1f9544464c23b410"
+        },
+        {
+          "name": "rxnfp-train-valid.tsv.gz",
+          "url": "https://ibm.ent.box.com/v/MappingChemicalReactions/file/729072961566",
+          "sha256": "dde64a639087ef5223107e434d63c0d928169764107d86e5d71c315274d1904f"
+        },
+        {
+          "name": "lowe-applications.7z",
+          "url": "https://api.figshare.com/v2/file/download/8664370",
+          "sha256": "cbf77ad7a64573c5861141459c8c97dd5434993c336fb41e7062bc3f5d66b07a"
+        },
+        {
+          "name": "lowe-grants.7z",
+          "url": "https://api.figshare.com/v2/file/download/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/classification/tpl_u/data.csv.gz",
+          "bytes": 15207379,
+          "sha256": "6b6a649e1cc13f17418a4ce3a8b63663a7f66c1777abfc66c16bce8e0efa2912"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 78,
+      "table": "canonical:classification/uspto_50k_b",
+      "name": "USPTO-50K balanced classification",
+      "evaluations": [
+        "78-reaction_classification",
+        "78-reaction_clustering"
+      ],
+      "source_review_group": "E",
+      "source_note": "For 100 ambiguous source links, the candidate records agree on the classification label.",
+      "references": [
+        {
+          "name": "syncat-uspto50k-balanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_50k_balanced.csv.gz",
+          "sha256": "c3f203c2340bdf242b66390bdaeb1db4e974860a20d23800984db1d51a5883cb"
+        },
+        {
+          "name": "syncat-uspto50k-unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_50k_unbalanced.csv.gz",
+          "sha256": "45aaae51f2be2f4e299ffc157cf36e5cb72c536ec441cc9079ffc8dbfdfa8d6f"
+        },
+        {
+          "name": "retrosim-data-processed.csv",
+          "url": "https://raw.githubusercontent.com/connorcoley/retrosim/0a272f0b5de833c448f41491e81e4dc00b4d85b0/retrosim/data/data_processed.csv",
+          "sha256": "7c24efb48d83469fde75ac2495d9d2b3e51017855d88df445bbc23aa135cb845"
+        },
+        {
+          "name": "gln-uspto50k.zip",
+          "url": "https://ndownloader.figshare.com/files/45206101",
+          "sha256": "0f3871191a47f234ba5f5f48fca7fea08169718fe6d057c998a7588d8372f5c8"
+        },
+        {
+          "name": "schneider-50k.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        },
+        {
+          "name": "synrbl-uspto50k-raw.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/fad0e1a07346497b056dd0f42b13b35682750fc1/Data/Raw_data/USPTO/USPTO_50K.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/classification/uspto_50k_b/data.csv.gz",
+          "bytes": 1474615,
+          "sha256": "098f85a386e25742791e5b87b8be8a7a090e920b6eca5f2b85452aa913ddba51"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 79,
+      "table": "canonical:classification/uspto_50k_u",
+      "name": "USPTO-50K unbalanced classification",
+      "evaluations": [
+        "79-reaction_classification",
+        "79-reaction_clustering"
+      ],
+      "source_review_group": "D",
+      "source_note": "",
+      "references": [
+        {
+          "name": "USPTO_50k_unbalanced.csv.gz",
+          "url": "https://raw.githubusercontent.com/phuocchung123/SynCat/5f34a26cb90c95831268c635de3dea1be3b7552b/Data/raw/USPTO_50k_unbalanced.csv.gz",
+          "sha256": "45aaae51f2be2f4e299ffc157cf36e5cb72c536ec441cc9079ffc8dbfdfa8d6f"
+        },
+        {
+          "name": "uspto50k-raw.zip",
+          "url": "https://ndownloader.figshare.com/files/45206101",
+          "sha256": "0f3871191a47f234ba5f5f48fca7fea08169718fe6d057c998a7588d8372f5c8"
+        },
+        {
+          "name": "coley-data-processed.csv",
+          "url": "https://raw.githubusercontent.com/connorcoley/retrosim/0a272f0b5de833c448f41491e81e4dc00b4d85b0/retrosim/data/data_processed.csv",
+          "sha256": "7c24efb48d83469fde75ac2495d9d2b3e51017855d88df445bbc23aa135cb845"
+        },
+        {
+          "name": "schneider-original.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/classification/uspto_50k_u/data.csv.gz",
+          "bytes": 1398804,
+          "sha256": "355d38f0ef86b6546bfd24bbee97ebfe09d16c9ffed8b13282dc336734421fdb"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 80,
+      "table": "canonical:property/b97xd3",
+      "name": "B97-D3 activation and reaction energies (legacy b97xd3 key)",
+      "evaluations": [
+        "80-activation_barrier",
+        "80-reaction_energetics"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "zenodo-3715478-b97d3.csv",
+          "url": "https://zenodo.org/records/3715478/files/b97d3.csv?download=1",
+          "sha256": "c1686ad7f0d32ad7ab6ba5c9d8f4e3b07800f25b02cb9a0e0c8ce06126a3b204"
+        },
+        {
+          "name": "zenodo-3581267-b97d3.csv",
+          "url": "https://zenodo.org/records/3581267/files/b97d3.csv?download=1",
+          "sha256": "be7065cdb5d1948bd3e1d03cdf8c8b863de609243df61919f874d8c6ad556976"
+        },
+        {
+          "name": "zenodo-6618262-b97d3.csv",
+          "url": "https://zenodo.org/records/6618262/files/b97d3.csv?download=1",
+          "sha256": "6cea85cc70795ad7545df9c68844d794d55ff758f5d8347098200808a40852b2"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/b97xd3/data.csv.gz",
+          "bytes": 641403,
+          "sha256": "33f881612842378a6cff97b2db0c99b1c4877a7e81a318129a26dd58e9702d73"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 81,
+      "table": "canonical:property/e2",
+      "name": "E2 activation energies",
+      "evaluations": [
+        "81-activation_barrier"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "test.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "712eaa100307f767e490cf581f67ae344ec5152600b7612da866c66aa6eb3a56"
+        },
+        {
+          "name": "train.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "682445b9c8411947b831ffa2bd80c605492988096f9a07757cccb647c200b1fc"
+        },
+        {
+          "name": "val.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "6a6de9403ba1e10dfcfbee2ef18d5f0fea4b8b282efb42981cce6e819802d59e"
+        },
+        {
+          "name": "reactiondatabase-e2sn2.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/e2sn2.csv",
+          "sha256": "32181d591ccf6f917ebad068a63cbda66e9bd4634c83d64362cf2660223185a5"
+        },
+        {
+          "name": "heid-lab-e2.csv",
+          "url": "https://raw.githubusercontent.com/heid-lab/reaction_database/fd7383bb934b0e955836416eab0a9ce7a0f3f000/data/e2/barriers/forward/data.csv",
+          "sha256": "4428f02687f6f599635cc71bd469a00a5f76e9b4819837a4c3cbaff35dc31c50"
+        },
+        {
+          "name": "qmrxn20-barriers.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/barriers.txt.gz?download=1",
+          "sha256": "7534e6acfb37d2ebab832a0b6e6ba985b798dbff8cb0e43772bac533e8d67ac0"
+        },
+        {
+          "name": "qmrxn20-energies-complete.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/energies.txt.gz?download=1",
+          "sha256": "a948f31d5bb605e105806684ce3404260cee6e7370df8a4fbf95e3346ed5918a"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/e2/data.csv.gz",
+          "bytes": 31804,
+          "sha256": "2b2177235aeddf06b9fa29abe9836e6a3c520ccdbd1530b9757f8e8c4c23d99e"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 82,
+      "table": "canonical:property/e2sn2",
+      "name": "E2/SN2 activation energies",
+      "evaluations": [
+        "82-activation_barrier"
+      ],
+      "source_review_group": "E",
+      "source_note": "The published values match. The calculation of nine estimates could not be independently reproduced.",
+      "references": [
+        {
+          "name": "heid-e2sn2.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/e2sn2.csv",
+          "sha256": "32181d591ccf6f917ebad068a63cbda66e9bd4634c83d64362cf2660223185a5"
+        },
+        {
+          "name": "barriers.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/barriers.txt.gz?download=1",
+          "sha256": "7534e6acfb37d2ebab832a0b6e6ba985b798dbff8cb0e43772bac533e8d67ac0"
+        },
+        {
+          "name": "energies.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/energies.txt.gz?download=1",
+          "sha256": "a948f31d5bb605e105806684ce3404260cee6e7370df8a4fbf95e3346ed5918a"
+        },
+        {
+          "name": "original-geometries.tgz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/geometries.tgz?download=1",
+          "sha256": "7329066590fad51cd75fac21d8604c757434c83e12ef76f670d92abd3c7e0127"
+        },
+        {
+          "name": "README.txt",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/README.txt?download=1",
+          "sha256": "22bf314bdb4daab2e741b8fe2431b8756a0d8855d9049b6275c7929e07bdd207"
+        },
+        {
+          "name": "heid-splits.tar.gz",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data_splits/e2sn2.tar.gz",
+          "sha256": "a9089f57258c896f478cdd398521d111044b9e5f499d4ab581c3b262757d125a"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/e2sn2/data.csv.gz",
+          "bytes": 79331,
+          "sha256": "d3b27039841da7ea9bb18e511271fbaddfcb61d826ec1c5e31b50f71c1d3e044"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 83,
+      "table": "canonical:property/lograte",
+      "name": "Reaction log rates",
+      "evaluations": [
+        "83-reaction_rates"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "heid-lograte-pinned.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/lograte.csv",
+          "sha256": "8b33afd838a4b235e21aff74d7af9202b2d3afa7737b97099b69d5583fa26541"
+        },
+        {
+          "name": "autotst.zip",
+          "url": "https://ndownloader.figshare.com/files/9294673",
+          "sha256": "2abfd6b14e2ce629648b925a9263d11e18897755f53a627fb32e23a08a16820d"
+        },
+        {
+          "name": "CanThermInputOutput.tgz",
+          "url": "https://ndownloader.figshare.com/files/6944342",
+          "sha256": "c9857026f6420ea2a45c75e038ee1901da2c793d30cfaf8230b0df6da85057a6"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/property/lograte/data.csv.gz",
+          "bytes": 20166,
+          "sha256": "ca79d7de36fde44961dd093a53c999356ac9aacf3aee524eb18bf90219f120f0"
+        }
+      ],
+      "license_expression": "CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 84,
+      "table": "canonical:property/phosphatase",
+      "name": "Phosphatase assay responses",
+      "evaluations": [
+        "84-yield_conversion"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "heid-phosphatase.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/phosphatase.csv",
+          "sha256": "4570e3f4f313ffefb522dc78c69ddb007a6bf03723a085aa54ec9c60be3a4d12"
+        },
+        {
+          "name": "heid-onehot.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/phosphatase_onehotenzyme.csv",
+          "sha256": "eb698fac59f59e0f59556f70967d26e2e97d8ba57792821d6f769153b1286ce1"
+        },
+        {
+          "name": "pnas.1423570112.sd02.xlsx",
+          "url": "https://raw.githubusercontent.com/samgoldman97/enzyme-datasets/627556e265e2a52d39753e684c05b550d53a9be4/data/raw/phosphatase/pnas.1423570112.sd02.xlsx",
+          "sha256": "9ea3391616d35476c20da631ce19f2e17bed3bb164917baeb399e204e5047de1"
+        },
+        {
+          "name": "goldman-sequences.tsv",
+          "url": "https://raw.githubusercontent.com/samgoldman97/enzyme-datasets/627556e265e2a52d39753e684c05b550d53a9be4/data/raw/phosphatase/phosphatase_sequence_file.txt",
+          "sha256": "e4d93b3c67ba3f58604ffc4448adbe07ec9b51049e12a4ccfc47899cd86ad182"
+        },
+        {
+          "name": "pnas.1423570112.sd01.xlsx",
+          "url": "https://raw.githubusercontent.com/samgoldman97/enzyme-datasets/627556e265e2a52d39753e684c05b550d53a9be4/data/raw/phosphatase/pnas.1423570112.sd01.xlsx",
+          "sha256": "359e78d0661e41e73fac0fdbcf21e393255667478180620c2217f0d209f090cc"
+        },
+        {
+          "name": "goldman-smiles.dat",
+          "url": "https://raw.githubusercontent.com/samgoldman97/enzyme-datasets/627556e265e2a52d39753e684c05b550d53a9be4/data/raw/phosphatase/smiles.dat",
+          "sha256": "095e713c3602c3d6e2daf1726e8b50dc74bd1b7c44c0b712301ffe6b91f95ac5"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial_educational/canonical/property/phosphatase/data.csv.gz",
+          "bytes": 1137562,
+          "sha256": "aca656158cb5b96cfa3378234641796e5becdf6647d7af0ae9f91b9e53639917"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND LicenseRef-PNAS-NC-Educational",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted.",
+        "The PNAS permission covers original figures/tables for noncommercial and educational use with the full journal reference. This compilation applies it only to the cited factual table extraction; it does not assert a Creative Commons grant for PNAS material or permission to redistribute the article or entire supplement."
+      ]
+    },
+    {
+      "number": 85,
+      "table": "canonical:property/rad6re",
+      "name": "RAD-6 reaction enthalpies",
+      "evaluations": [
+        "85-reaction_energetics"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "heid-source-lock.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/74094e26f42538ea7b7139e4db20abf80e5f0b38/data/rad6re.csv",
+          "sha256": "b750d4e8d389b6afba4b2427047c3489cd64a6b3625b985a63aa51239e76317b"
+        },
+        {
+          "name": "Rad-6-RE_network.txt",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-020-19267-x/MediaObjects/41467_2020_19267_MOESM3_ESM.zip",
+          "sha256": "699a13638e0a6010caaa8a8dd0941d6bb73b4cde6a717245ca67e42475b19323"
+        },
+        {
+          "name": "Rad-6_databases.xyz",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-020-19267-x/MediaObjects/41467_2020_19267_MOESM3_ESM.zip",
+          "sha256": "1877cb42cd925e301c21ff8fff9f3b16d33c6bc666980129892319ae8091413d"
+        },
+        {
+          "name": "stocker-native.zip",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-020-19267-x/MediaObjects/41467_2020_19267_MOESM3_ESM.zip",
+          "sha256": "c7b2c8bcc55c2f1b42cb14e8d76f20fc18afe1a126d0f178ec209c91376ecade"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/rad6re/data.csv.gz",
+          "bytes": 866920,
+          "sha256": "fd78145b61bf50e0267f61ae5e45681020a7de7d3fe552da26feabc3096db1d5"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 86,
+      "table": "canonical:property/rdb7",
+      "name": "RDB7 activation energies",
+      "evaluations": [
+        "86-activation_barrier"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "test.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "c14e7c4384be44a5fc482a08e524926af42046251c21f31d11e0004d97121864"
+        },
+        {
+          "name": "train.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "a2fc01ff3d890b968d0f97a487f798bf604842236cff0ecc05908dd490d97006"
+        },
+        {
+          "name": "val.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "4b9aadeecde2e8140af4a7c21b05fc40fb8a2051117c669f1a7566587e821f7d"
+        },
+        {
+          "name": "ccsdtf12_dz.csv",
+          "url": "https://zenodo.org/records/6618262/files/ccsdtf12_dz.csv?download=1",
+          "sha256": "d5db1487a1cb9324f5a2b4a0044a3130194be02525059cb6a029b5fa69ec3141"
+        },
+        {
+          "name": "grambow-wb97xd3.csv",
+          "url": "https://zenodo.org/records/3715478/files/wb97xd3.csv?download=1",
+          "sha256": "43d8b2952988a323e62c07bc0c554ec694e329f17d35901e58aecdd659005dd4"
+        },
+        {
+          "name": "spiekermann-wb97xd3.csv",
+          "url": "https://zenodo.org/records/6618262/files/wb97xd3.csv?download=1",
+          "sha256": "ac1d7d06437f79593a224f9b7b1b2af4d5c1f4335f729dbdab2f0a6b86f36f8e"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/rdb7/data.csv.gz",
+          "bytes": 640317,
+          "sha256": "5980529ee8cf8ab0922df24048c69ba131d2f7ad623f5cdf9d7fb67b6466849e"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 88,
+      "table": "canonical:property/sn2",
+      "name": "SN2 activation energies",
+      "evaluations": [
+        "88-activation_barrier"
+      ],
+      "source_review_group": "A",
+      "source_note": "",
+      "references": [
+        {
+          "name": "test.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "4195701cf79d3c66bfa0f939feec26be50d10ecbec630d75977f7a26788039f3"
+        },
+        {
+          "name": "train.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "6cc14465e556eac037a0bddb3e5d71372b601428e9e02eabf28fb3e68358e281"
+        },
+        {
+          "name": "val.csv",
+          "url": "https://zenodo.org/records/10078142/files/data.tar.gz?download=1",
+          "sha256": "993d039fce13b094e43db7c790021a2d81a3ffb68d10785df1df4aef249af219"
+        },
+        {
+          "name": "heid-green-e2sn2.csv",
+          "url": "https://raw.githubusercontent.com/hesther/reactiondatabase/00b39972933bf40d472c736451a03b1873024416/data/e2sn2.csv",
+          "sha256": "32181d591ccf6f917ebad068a63cbda66e9bd4634c83d64362cf2660223185a5"
+        },
+        {
+          "name": "barriers.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/barriers.txt.gz?download=1",
+          "sha256": "7534e6acfb37d2ebab832a0b6e6ba985b798dbff8cb0e43772bac533e8d67ac0"
+        },
+        {
+          "name": "energies.txt.gz",
+          "url": "https://archive.materialscloud.org/records/gkqvy-3vp74/files/energies.txt.gz?download=1",
+          "sha256": "a948f31d5bb605e105806684ce3404260cee6e7370df8a4fbf95e3346ed5918a"
+        },
+        {
+          "name": "r2b-sn2-lccsd-data.txt",
+          "url": "https://zenodo.org/api/records/4925938/files/ferchault/competing-reactions-v1.zip/content",
+          "sha256": "3597c8ed1243fdc755862d5f64603a27f75a59ce01ed6c3c8b28b3351f13a412"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/property/sn2/data.csv.gz",
+          "bytes": 58133,
+          "sha256": "2e3c58220e44dbf7597088861d642378abead0048f1a6c12f99771a0719db2ac"
+        }
+      ],
+      "license_expression": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 90,
+      "table": "canonical:rbl/mbs",
+      "name": "Missing both sides rebalancing",
+      "evaluations": [
+        "90-reaction_balancing"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "SynRBL-USPTO_50K.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/45aac65478848bffcf8c310fe27887eae9998868/Data/Raw_data/USPTO/USPTO_50K.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        },
+        {
+          "name": "USPTO_50K_data.zip",
+          "url": "",
+          "sha256": "f15b9365bf3bd37d683fbcf0cfc2cc01dc2b11752699593c369e53849a74a17a"
+        },
+        {
+          "name": "SynRBL-validation_set.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/2f65719e41994161cf031ec6cf53bf120928a2b3/Data/Validation_set/validation_set.csv",
+          "sha256": "d424b015075770bbad5ba28322438a203e304bd53d1f1c96eef8533fab5493b2"
+        },
+        {
+          "name": "Lowe-applications.7z",
+          "url": "https://api.figshare.com/v2/file/download/8664370",
+          "sha256": "cbf77ad7a64573c5861141459c8c97dd5434993c336fb41e7062bc3f5d66b07a"
+        },
+        {
+          "name": "Lowe-grants.7z",
+          "url": "https://api.figshare.com/v2/file/download/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        },
+        {
+          "name": "first-mbs.csv.gz",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRXN/01f10054a9813ca3e5b8e3aab256568b20760c2d/Data/rbl/mbs.csv.gz",
+          "sha256": "3235fcab73ca8324138e357245dee2f572101d6d5dc86587b696ae974fb4f984"
+        },
+        {
+          "name": "Lowe-1976-2013.7z",
+          "url": "https://ndownloader.figshare.com/files/22217826",
+          "sha256": "d87822fa74f1a3de347f1623f34cc8104c04be18d121066a95d9d330d48f3335"
+        },
+        {
+          "name": "Lowe-grants-1976-2013.7z",
+          "url": "https://api.figshare.com/v2/file/download/22217829",
+          "sha256": "129ad76f4a19d017a2ff320e896ca0be39e38dda6311c50f65682bad0bd7e7ea"
+        },
+        {
+          "name": "Schneider-dataset.zip",
+          "url": "https://api.figshare.com/v2/file/download/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        },
+        {
+          "name": "US20140107109A1.html",
+          "url": "https://patents.google.com/patent/US20140107109A1/en",
+          "sha256": "903fe342fbfb84452c3f9f70a26a8a5c5c6f292c33539a2d68d641c5202973ca"
+        },
+        {
+          "name": "US6541263B2.html",
+          "url": "https://patents.google.com/patent/US6541263B2/en",
+          "sha256": "ad2d73317bc9f04ffb006799bf36cbb94695e95bee5699c0217c9e178c24604c"
+        },
+        {
+          "name": "US7799785B2.html",
+          "url": "https://patents.google.com/patent/US7799785B2/en",
+          "sha256": "db5e73532d8edd81d25352a41d5ff844e50f55cc0064f8f5c4a22ebfa521ce5b"
+        },
+        {
+          "name": "flumethasone.json",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/flumethasone/property/SMILES,ConnectivitySMILES/JSON",
+          "sha256": "30468b632e51e0ca05440ce01acb088e85c13ee41db74e9364e8eaf0cbf639e0"
+        },
+        {
+          "name": "dexamethasone.json",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dexamethasone/property/SMILES,ConnectivitySMILES/JSON",
+          "sha256": "d181c7e09fc55c69b02b1556f772b83b5c3ca1b50014d7b64fc9041f0fa3dc61"
+        },
+        {
+          "name": "Lowe-legacy-docs.zip",
+          "url": "https://ndownloader.figshare.com/files/22217841",
+          "sha256": "76907b8e42817b0efc1c71d0f778bd55ed29b279281e46e54efc962130217c27"
+        },
+        {
+          "name": "Lowe-thesis-rsmi.zip",
+          "url": "https://ndownloader.figshare.com/files/22217832",
+          "sha256": "678dceeea8ef2c953492dd3fb70532c9b580ee3e095441ad35da879ec923b850"
+        },
+        {
+          "name": "Lowe-legacy-grants-cml.7z",
+          "url": "https://ndownloader.figshare.com/files/22217844",
+          "sha256": "ebec25cccfac11c4090bfd01ce2c826ee42a6bad05106cb011fddd00c656423a"
+        },
+        {
+          "name": "Lowe-legacy-applications-cml.7z",
+          "url": "https://ndownloader.figshare.com/files/22217838",
+          "sha256": "0ad91efcfddcdb93622da661578d9f329a3d7a27e90de28e6a09c7f098e3cbfa"
+        },
+        {
+          "name": "US20020168775A1.html",
+          "url": "https://patents.google.com/patent/US20020168775A1/en",
+          "sha256": "354a5128899edbfa661668d5da146731f33f54f026308940d9830098b548c39b"
+        },
+        {
+          "name": "US20080287450A1.html",
+          "url": "https://patents.google.com/patent/US20080287450A1/en",
+          "sha256": "1046da140cc68d8b6d1ef30b9e1be8988a84856fdf30ba15b60fbfe7e558340e"
+        },
+        {
+          "name": "US20150259308A1.html",
+          "url": "https://patents.google.com/patent/US20150259308A1/en",
+          "sha256": "42a1727ad479ef13de3e1cd9bc7a2decef32494e4518e9685151dd46fb0b7d05"
+        },
+        {
+          "name": "US7799785B2-C00128.png",
+          "url": "https://patentimages.storage.googleapis.com/e5/ee/ac/24e4cf3891e939/US07799785-20100921-C00128.png",
+          "sha256": "dfaea0f42eb401638336e13acdf3c8f433bcb0d601ab257f9fff44133c7bbf66"
+        },
+        {
+          "name": "US7799785B2-C00190.png",
+          "url": "https://patentimages.storage.googleapis.com/81/8e/59/10d931e7fa8aa7/US07799785-20100921-C00190.png",
+          "sha256": "feb385ff3a1fe161601107901089bf8cb23279bde4e5070abcba6db7ca7ccf38"
+        },
+        {
+          "name": "US7799785B2-C00171.png",
+          "url": "https://patentimages.storage.googleapis.com/44/68/4d/5112f081775896/US07799785-20100921-C00171.png",
+          "sha256": "0548bff329b667412a627b09c979a64d022a62c2eb34d7faa3c8eaf073882478"
+        },
+        {
+          "name": "US7799785B2-C00172.png",
+          "url": "https://patentimages.storage.googleapis.com/fb/c5/ce/f359b55b09d22a/US07799785-20100921-C00172.png",
+          "sha256": "574a55bfa7540d6ed6fce5fd5b219c3b57bb197dca7d60da60d48c7f394e734a"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/rbl/mbs/data.csv.gz",
+          "bytes": 14727,
+          "sha256": "d7cb14f9604328dcc86bd0ab10503d7649ff50a3d823a45cb02fb874bca1bd1d"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 91,
+      "table": "canonical:rbl/mnc",
+      "name": "Missing non-carbon rebalancing",
+      "evaluations": [
+        "91-reaction_balancing"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "synrbl-uspto50k-pinned.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/45aac65478848bffcf8c310fe27887eae9998868/Data/Raw_data/USPTO/USPTO_50K.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        },
+        {
+          "name": "coley-uspto50k-pinned.csv",
+          "url": "https://raw.githubusercontent.com/connorcoley/retrosim/0a272f0b5de833c448f41491e81e4dc00b4d85b0/retrosim/data/data_processed.csv",
+          "sha256": "7c24efb48d83469fde75ac2495d9d2b3e51017855d88df445bbc23aa135cb845"
+        },
+        {
+          "name": "schneider-dataset-B.csv",
+          "url": "https://raw.githubusercontent.com/connorcoley/retrosim/0a272f0b5de833c448f41491e81e4dc00b4d85b0/retrosim/data/from_schneider/dataSetB.csv",
+          "sha256": "d5fb34435e405b761c88fe3c6d9c27cad9dad220a52f545abef74224ddad4653"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/rbl/mnc/data.csv.gz",
+          "bytes": 1090524,
+          "sha256": "ed66cd15303b63fd9e0e6ea0f0ad396bada423a36d5f290dec5ee7cdf447c6cf"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 92,
+      "table": "canonical:rbl/mos",
+      "name": "Missing one side rebalancing",
+      "evaluations": [
+        "92-reaction_balancing"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "USPTO_50K-pinned.csv",
+          "url": "https://raw.githubusercontent.com/TieuLongPhan/SynRBL/45aac65478848bffcf8c310fe27887eae9998868/Data/Raw_data/USPTO/USPTO_50K.csv",
+          "sha256": "1d69b90a299bd255b00342ccd15c3bc11d6c3047a3fecefaec539c3d04168dc9"
+        },
+        {
+          "name": "schneider-2016.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        },
+        {
+          "name": "liu-train_sources",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/train_sources",
+          "sha256": "a09a5700f1fe3f91aea33d122eda870bd1d99ad2ec0fd81fa37f43b0e2871747"
+        },
+        {
+          "name": "liu-train_targets",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/train_targets",
+          "sha256": "af8fb61d23357618d45a2009020e5354d0325e96d6d3f5b1d9ffd781b6a147ca"
+        },
+        {
+          "name": "liu-valid_sources",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/valid_sources",
+          "sha256": "40459c9e5c0f63c1ca08a8ebda2cc80bde42f5dbf0d520cd6c9f9069ae694f48"
+        },
+        {
+          "name": "liu-valid_targets",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/valid_targets",
+          "sha256": "b856e45c5b762e416fbe93e75432c5cc4d3ee0dd90582d8b4c0d9cacaf3a6dee"
+        },
+        {
+          "name": "liu-test_sources",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/test_sources",
+          "sha256": "dd10431c929eb9f7fe8952d263c1fed118b8fb4c6e8f8004b73c528adf1989c9"
+        },
+        {
+          "name": "liu-test_targets",
+          "url": "https://raw.githubusercontent.com/pandegroup/reaction_prediction_seq2seq/9a6f040198ce990cbdeea812e7e99df7becd142c/processed_data/test_targets",
+          "sha256": "408504846efaafcfc2c0559a507a40232dcf3393fb7263aa83f583ececbd8179"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/rbl/mos/data.csv.gz",
+          "bytes": 452394,
+          "sha256": "d8c6d663ad21cafba9dc64259ba435924926305af2b87a785795c289da39fc31"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 93,
+      "table": "canonical:synthesis/uspto_500",
+      "name": "USPTO-500 reagent prediction",
+      "evaluations": [
+        "93-condition_recovery"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "USPTO_500_MT.tar.bz2",
+          "url": "https://zenodo.org/records/14280768/files/USPTO_500_MT.tar.bz2?download=1",
+          "sha256": "b67f5c7a7655ef94ab10d93942021c46f18a64c243c080f0d4783b5747559824"
+        },
+        {
+          "name": "1976_Sep2016_USPTOgrants_smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        },
+        {
+          "name": "2001_Sep2016_USPTOapplications_smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/8664370",
+          "sha256": "cbf77ad7a64573c5861141459c8c97dd5434993c336fb41e7062bc3f5d66b07a"
+        },
+        {
+          "name": "tpl-original-train-valid.tsv.gz",
+          "url": "https://ibm.box.com/v/MappingChemicalReactions/file/729072961566",
+          "sha256": "dde64a639087ef5223107e434d63c0d928169764107d86e5d71c315274d1904f"
+        },
+        {
+          "name": "tpl-original-test.tsv.gz",
+          "url": "https://ibm.box.com/v/MappingChemicalReactions/file/729072763385",
+          "sha256": "850128919f127f12d8a5c5c7c25fc79f8147981cc711779b1f9544464c23b410"
+        },
+        {
+          "name": "author-2021-USPTO_500_MT.tar.bz2",
+          "url": "https://api.github.com/repos/HelloJocelynLu/t5chem/git/blobs/c067666e51b74512178858471b9aba92faa9aba3",
+          "sha256": "8d4673257bb86bf7d51a7f1ddedeba94c357b5bd750e3407bf3850158ecc2bcd"
+        },
+        {
+          "name": "Schwaller-yield-all.zip",
+          "url": "https://ndownloader.figshare.com/files/27613964",
+          "sha256": "098054ca7327fea7d4ea09d876317dadc6f9227e83522e86ea562e9f829b9f3d"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/synthesis/uspto_500/data.csv.gz",
+          "bytes": 4485501,
+          "sha256": "fad362c125f8fc6195d49748bbd9f381ca4c9d3f03935d82f457b350ab46bef1"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    },
+    {
+      "number": 94,
+      "table": "canonical:synthesis/uspto_50k",
+      "name": "USPTO-50K synthesis",
+      "evaluations": [
+        "94-forward_prediction",
+        "94-retrosynthesis"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "USPTO_50K_data.zip",
+          "url": "",
+          "sha256": "f15b9365bf3bd37d683fbcf0cfc2cc01dc2b11752699593c369e53849a74a17a"
+        },
+        {
+          "name": "chen-gln.zip",
+          "url": "https://ndownloader.figshare.com/files/45206101",
+          "sha256": "0f3871191a47f234ba5f5f48fca7fea08169718fe6d057c998a7588d8372f5c8"
+        },
+        {
+          "name": "schneider.zip",
+          "url": "https://ndownloader.figshare.com/files/7005749",
+          "sha256": "ce95f5ac1ad7e37e06c537c4c78a6e6e0b792c5d3713ff3b9c032b8bf7f22fea"
+        },
+        {
+          "name": "lowe-grants.7z",
+          "url": "https://ndownloader.figshare.com/files/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        },
+        {
+          "name": "lowe-applications.7z",
+          "url": "https://ndownloader.figshare.com/files/8664370",
+          "sha256": "cbf77ad7a64573c5861141459c8c97dd5434993c336fb41e7062bc3f5d66b07a"
+        },
+        {
+          "name": "lowe-legacy-grants.7z",
+          "url": "https://ndownloader.figshare.com/files/22217829",
+          "sha256": "129ad76f4a19d017a2ff320e896ca0be39e38dda6311c50f65682bad0bd7e7ea"
+        },
+        {
+          "name": "lowe-legacy-applications.7z",
+          "url": "https://ndownloader.figshare.com/files/22217826",
+          "sha256": "d87822fa74f1a3de347f1623f34cc8104c04be18d121066a95d9d330d48f3335"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/noncommercial/canonical/synthesis/uspto_50k/data.csv.gz",
+          "bytes": 4411638,
+          "sha256": "a23d355405f037cc4ecc751cf094003f3b64c115dd212f20d99015bc9ba05ac4"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND MIT AND CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes.",
+        "Use and redistribution are limited by the applicable NonCommercial terms; no commercial-use grant is asserted."
+      ]
+    },
+    {
+      "number": 95,
+      "table": "canonical:synthesis/uspto_mit",
+      "name": "USPTO-MIT synthesis",
+      "evaluations": [
+        "95-forward_prediction",
+        "95-reaction_center",
+        "95-retrosynthesis"
+      ],
+      "source_review_group": "E",
+      "source_note": "",
+      "references": [
+        {
+          "name": "jin2017-uspto.zip",
+          "url": "https://raw.githubusercontent.com/wengong-jin/nips17-rexgen/fb7dea369b0721b88cd0133a7d66348d244f65d3/USPTO/data.zip",
+          "sha256": "6d94a136e11f76fe464430cb95d1ae6db37b6ca352161ca4edddd9e6fe76a88a"
+        },
+        {
+          "name": "lowe-2017-grants-smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/8664379",
+          "sha256": "d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e"
+        },
+        {
+          "name": "lowe-legacy-grants-smiles.7z",
+          "url": "https://ndownloader.figshare.com/files/22217829",
+          "sha256": "129ad76f4a19d017a2ff320e896ca0be39e38dda6311c50f65682bad0bd7e7ea"
+        }
+      ],
+      "files": [
+        {
+          "path": "tables/main/canonical/synthesis/uspto_mit/data.csv.gz",
+          "bytes": 57264696,
+          "sha256": "74dffc5bb8e5fdfb41c11676deb5fedb9bb63d28325bdfc719ea68d8b8d9f33b"
+        }
+      ],
+      "license_expression": "CC-BY-4.0 AND CC0-1.0",
+      "commercial_use_allowed": true,
+      "license_obligations": [
+        "Retain source attribution, applicable license notices and descriptions of changes."
+      ]
+    }
+  ]
+}

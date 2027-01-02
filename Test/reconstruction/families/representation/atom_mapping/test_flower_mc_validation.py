@@ -8,7 +8,10 @@ import pytest
 
 from synrxn.reconstruction.families.representation.atom_mapping._sources import flower_mc_export as export
 from synrxn.reconstruction.families.representation.atom_mapping._sources import flower_mc_store as store
-from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import mechanistic_center, pathway_mtg
+from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+    mechanistic_center,
+    pathway_mtg,
+)
 
 INITIAL = "[CH3:1][C:2](=[O:3])[Cl:4].[NH3:5]"
 MIDDLE = "[CH3:1][C:2]([O-:3])([Cl:4])[NH3+:5]"
@@ -116,7 +119,9 @@ def test_uncapped_prefixes_keep_shared_states_separate_and_stop_cycles():
 
 def test_single_mtg_prefix_projection_matches_independent_prefix_construction():
     import networkx as nx
-    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import growing_centers
+    from synrxn.reconstruction.families.representation.atom_mapping._sources.flower_mechanistic_center import (
+        growing_centers)
+
     reactions = REACTIONS + [FINAL + '>>' + MIDDLE, MIDDLE + '>>' + INITIAL]
     for length, graph, statistics in growing_centers(reactions):
         expected, details = mechanistic_center(pathway_mtg(reactions[:length]))

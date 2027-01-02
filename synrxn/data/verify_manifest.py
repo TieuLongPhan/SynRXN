@@ -9,7 +9,14 @@ import sys
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterable, List, Optional
 
-from synrxn.data.release import DATA_TASKS, PARTITIONS, artifact_keys, artifact_path, release_artifact_keys, release_keys
+from synrxn.data.release import (
+    DATA_TASKS,
+    PARTITIONS,
+    artifact_keys,
+    artifact_path,
+    release_artifact_keys,
+    release_keys,
+)
 import yaml
 
 CHUNK = 1024 * 1024

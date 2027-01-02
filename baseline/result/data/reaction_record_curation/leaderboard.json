@@ -1,0 +1,49 @@
+[
+ {
+  "id": "reaction_record_curation/Relation restoration micro F1",
+  "task": "reaction_record_curation",
+  "family": "data",
+  "dataset": "EnzChemRED",
+  "endpoint": "Relation restoration micro F1",
+  "metric": "Relation restoration micro F1",
+  "unit": "%",
+  "better": "Higher",
+  "stage": "Reference",
+  "items": 211.0,
+  "groups": 211.0,
+  "group_unit": "record",
+  "population": "211",
+  "split": "Curation split, 109 clean records and 102 records with one deleted relation.",
+  "evidence": "Saved responses, rescored locally without model calls",
+  "notes": "One prompted language model on each case, with no training. The response must list every entity or relation. Invalid responses count as missing, so the score keeps all eligible cases in its denominator. The reference edit is the one deleted relation. Valid responses: Claude Haiku 5.5 209 of 211; Gemini 4 Hydrogen (low effort) 211 of 211; GPT-5.6 Luna (low effort) 211 of 211.",
+  "entries": [
+   {
+    "method": "Gemini 4 Hydrogen (low effort)",
+    "role": "Proposed method",
+    "score": 67.56756756756756,
+    "status": "reference",
+    "rank": 1
+   },
+   {
+    "method": "GPT-5.6 Luna (low effort)",
+    "role": "Proposed method",
+    "score": 33.6996336996337,
+    "status": "reference",
+    "rank": 2
+   },
+   {
+    "method": "Claude Haiku 5.5",
+    "role": "Proposed method",
+    "score": 30.53435114503817,
+    "status": "reference",
+    "rank": 3
+   }
+  ],
+  "gain": {
+   "value": null,
+   "lower": null,
+   "upper": null,
+   "draws": null
+  }
+ }
+]

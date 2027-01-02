@@ -20,6 +20,7 @@ from synrxn.data.release import selected_datasets
 from synrxn.benchmarks.readiness import matches_selector
 from synrxn.benchmarks.task_views import definitions, export_task_view
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=Path('Data'))
@@ -33,14 +34,19 @@ def main() -> None:
         for partition in ('main', 'sharealike'):
             for dataset in selected_datasets(catalog, partition):
                 key = dataset.dataset_id.key
-                if not any((matches_selector({'key': key, 'targets': list(dataset.targets)}, selector) for selector in task['selectors'])):
+                if not any((matches_selector({'key': key, 'targets': list(dataset.targets)}, selector)
+                            for selector in task['selectors'])):
                     continue
                 target = args.output / task['id'] / (dataset.task.value + '--' + dataset.name)
                 print('Exporting ' + task['id'] + ': ' + key, flush=True)
                 report = export_task_view(task['id'], key, args.data_dir, target)
-                summaries.append({'partition': partition, 'path': target.relative_to(args.output).as_posix(), 'report': report})
+                summaries.append(
+                    {'partition': partition, 'path': target.relative_to(args.output).as_posix(), 'report': report})
     (args.output / 'protocols.json').write_text(json.dumps(protocols, indent=2, ensure_ascii=False) + '\n')
-    summary = {'schema': 'synrxn.full-task-views.v1', 'cpu_limit': 2, 'benchmark_execution': False, 'protocols': protocols, 'exports': summaries}
+    summary = {
+        'schema': 'synrxn.full-task-views.v1', 'cpu_limit': 2, 'benchmark_execution': False, 'protocols': protocols,
+        'exports': summaries
+    }
     (args.output / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n')
     files = {}
     for path in sorted(args.output.rglob('*')):
@@ -49,6 +55,8 @@ def main() -> None:
                 files[path.relative_to(args.output).as_posix()] = hashlib.file_digest(handle, 'sha256').hexdigest()
     (args.output / 'artifact-manifest.json').write_text(json.dumps({'files': files}, indent=2) + '\n')
     print(f'Frozen {len(summaries)} task/dataset views', flush=True)
+
+
 __configure_runtime(globals(), 'script/build_task_views.py')
 if __name__ == '__main__':
     main()

@@ -11,6 +11,7 @@ from synrxn.reconstruction.paths import HistoricalPath as Path
 sys.path.insert(0, str(Path(__source_file__).resolve().parents[1]))
 from synrxn.reconstruction.families.selectivity.impurity_prediction._normalize import build_seismiq_simulated_impurities
 
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--seismiq', type=Path, required=True)
@@ -19,6 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--skip-checksum', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
     return parser.parse_args()
+
 
 def main() -> int:
     args = parse_args()
@@ -31,6 +33,8 @@ def main() -> int:
     args.report.write_text(json.dumps({'datasets': [report]}, indent=2, sort_keys=True) + '\n', encoding='utf8')
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
+
+
 __configure_runtime(globals(), 'script/build_impurity_dataset.py')
 if __name__ == '__main__':
     raise SystemExit(main())
