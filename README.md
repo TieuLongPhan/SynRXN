@@ -1,175 +1,118 @@
-# SynRXN
-
 <p align="center">
-  <img src="doc/_static/synrxn-logo.svg" alt="SynRXN — Reaction informatics database" width="320">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/figure/explorer-dark.png">
+    <img src="doc/figure/explorer.png" alt="SynRXN: open benchmark and curated data for computational reaction modeling">
+  </picture>
 </p>
 
-[![PyPI version](https://img.shields.io/pypi/v/synrxn.svg)](https://pypi.org/project/synrxn/)
-[![CI on main](https://github.com/tieulongphan/synrxn/actions/workflows/test-and-lint.yml/badge.svg?branch=main)](https://github.com/tieulongphan/synrxn/actions/workflows/test-and-lint.yml)
-[![Software archive](https://img.shields.io/badge/Zenodo-software%20archive-blue)](https://doi.org/10.5281/zenodo.17297258)
+<p align="center">
+  <a href="https://pypi.org/project/synrxn/"><img src="https://img.shields.io/pypi/v/synrxn.svg" alt="PyPI version"></a>
+  <a href="https://github.com/TieuLongPhan/SynRXN/actions/workflows/test-and-lint.yml"><img src="https://github.com/TieuLongPhan/SynRXN/actions/workflows/test-and-lint.yml/badge.svg?branch=main" alt="CI on main"></a>
+  <a href="https://synrxn.readthedocs.io/en/latest/"><img src="https://img.shields.io/badge/docs-Read%20the%20Docs-blue" alt="Documentation"></a>
+  <a href="https://doi.org/10.1038/s41597-026-07260-w"><img src="https://img.shields.io/badge/paper-Scientific%20Data-blue" alt="Paper in Scientific Data"></a>
+</p>
 
-SynRXN links reaction datasets to evaluation tasks and records the sources,
-targets, metrics, and splits. Model comparisons for the expanded catalog
-are pending.
+SynRXN collects 102 published reaction datasets in one database. They cover 40 tasks,
+from atom mapping to reactor control, each with defined metrics, splits and controls.
 
-[![SynRXN 1.5.0 workflow from sources through preparation to evaluation across 12 families](doc/figure/synrxn-workflow-1.5.0.png)](doc/figure/synrxn-workflow-1.5.0.png)
+## Install
 
-[LaTeX source](doc/figure/synrxn-workflow-1.5.0.tex) ·
-[Task-by-task atlas](doc/figure/evaluation-atlas-1.5.0.png) ·
-[Download the 102 tables](Data/releases/1.5.0/)
-
-## Installation
-
-Use Python 3.11 or later. From this checkout:
+SynRXN needs Python 3.11 or later. This branch is the 1.6.0 release candidate, so
+install it from a checkout. `pip install synrxn` gives the published version.
 
 ```bash
-pip install -e ".[query]"  # includes DuckDB and PyArrow
+git clone https://github.com/TieuLongPhan/SynRXN.git
+cd SynRXN
+pip install -e ".[query]"
 ```
 
-This branch contains the 1.6.0 release candidate. `pip install synrxn`
-installs the published PyPI version. Optional extras include `dev`, `docs`,
-`expansion`, and `service`. The author checkout stores the chemistry backend
-under `archive/releases/candidate/software/`.
+## Get the data
 
-For published CSV/Parquet releases, see [Installation and first analysis](doc/getting_started.rst).
+- **Single tables.** All 102 prepared tables are in [Data/releases/1.5.0](Data/releases/1.5.0/).
+- **Database.** `synrxn.duckdb` holds every table, its source files and its terms of use
+  (11.44 GB, or 7.63 GB compressed). Its public deposit is pending. Until then, build it with the
+  [reconstruction guide](doc/data_concept.rst).
 
-## Database
+## Use it
 
-The main database holds **95 primary tables** and **seven companion views**
-for earlier source formats, named subsets, and mechanism checks. The
-Diels–Alder entry contains metadata. The full DuckDB deposit on Zenodo
-is pending.
-
-The evaluation views pair the same observations across input variants and named
-subsets. Use the enriched SNAr and cycloaddition tables for the primary energy
-records, the full Catechol panel for product distributions and sequential
-selection, and the separate NatComm and Golden-only panels for atom mapping.
-[Scoring records and splits](doc/query_and_service.rst#scoring-records-and-splits)
-
-The two FREA tables are available separately from the upstream
-[expert benchmark](https://huggingface.co/datasets/FREA-benchmark/FREA-benchmark)
-and [training corpus](https://huggingface.co/datasets/FREA-benchmark/FREA-corpus).
-The original table files total **1.01 GiB**. The DuckDB database also embeds
-native source files. It occupies **11.44 GB** as a database and **7.63 GB**
-as a Zstandard archive.
+Load a dataset with its split, then score a prediction:
 
 ```python
 from synrxn import open_database
+from synrxn.metrics import evaluate_task
 
 with open_database("synrxn.duckdb") as db:
-    families = db.families()
-    tasks = db.tasks(family="outcomes")
-    tables = db.tables(task="yield_conversion", admitted=True)
+    panel = dict(task="activation_barrier", panel="rdb7", split_scheme="source")
+    train = db.examples(**panel, split="train").to_pandas()
+    test = db.examples(**panel, split="test").to_pandas()
 
-    hitea = db.table("canonical", "yield/hitea")
-    print(hitea.to_pandas(columns=["sample_id", "reaction_smiles", "yield_pct"],
-                         order_by="sample_id", limit=5))
+# Predict the training median for every reaction. Put your model here.
+predictions = [train["ea"].astype(float).median()] * len(test)
+result = evaluate_task("activation_barrier", test["ea"].astype(float).tolist(),
+                       predictions, unit="kcal/mol")
+print(result["reported_metrics"]["mae"])  # 24.489
 ```
 
-`catalog.*` describes sources and task membership, `data.*` stores source rows,
-and `assets.chunks` stores compressed native files and notices. Several tasks can
-share one table. Row counts retain their source units and can overlap.
+`db.tasks()`, `db.tables()` and `db.panels()` list what is available. The
+[database guide](doc/query_and_service.rst) covers filters, SQL and source files.
 
-Follow [Database access](doc/query_and_service.rst) for file locations, checksum
-verification, task queries, types, terms and native-file extraction.
-[Data model and reconstruction](doc/data_concept.rst) explains the source folders
-and `storage build --materialize`. Use `--scope catalogue` to build the full local
-catalog with FREA. Building requires the matching source files. Open an existing database with `synrxn.open_database` for Python access to source
-tables and named evaluation panels, or use DuckDB SQL directly.
+## Explorer and API
 
-To launch the unified Web Explorer, DuckDB REST API (`/api/v1`) and Sphinx documentation (`/docs/`) on one server:
+Browse the data, the leaderboards and the documentation in your browser:
 
 ```bash
 pip install -e ".[service,docs]"
-./run_server.sh
+./run_server.sh --db synrxn.duckdb
 ```
 
-Then open <http://127.0.0.1:8000/> (explorer), <http://127.0.0.1:8000/docs/> (documentation) or <http://127.0.0.1:8000/api/docs> (OpenAPI). `DataLoader` and the legacy Parquet HTTP mode remain available for earlier CSV and Parquet releases.
+Open <http://127.0.0.1:8000>. The documentation is at `/docs/` and the REST API at `/api/docs`.
 
-## Repository
+## Leaderboards
 
-| Location | Contents |
+There are 114 leaderboards on 24 of the tasks. Each one ranks a method, an alternative
+and a control on the same test examples. To add your method, put one JSON file in
+[leaderboard/submissions](leaderboard/) and open a pull request.
+
+## Tasks
+
+| Family | Tasks |
 |---|---|
-| [synrxn/reconstruction/](synrxn/reconstruction/) | Source acquisition, table preparation, task hierarchy, and storage |
-| [synrxn/metrics/](synrxn/metrics/) | Metric profiles and chemistry evaluators |
-| [synrxn/split/](synrxn/split/) | Split protocols, grouping constraints and repeated folds |
-| [synrxn/benchmarks/](synrxn/benchmarks/) | Tasks, reference data, eligibility, and evaluation views |
-| [synrxn/data/](synrxn/data/) | Loading, catalog metadata, manifests, and release checks |
-| [synrxn/access/](synrxn/access/) | Queries, access measurements and the optional service |
-| [Data/families/](Data/families/) | Prepared tables organized by family and task. Tasks that share a table link to one file. |
-| [Data/metadata/](Data/metadata/) | Source URLs, checksums, licenses, task definitions and split assignments |
-| [doc/](doc/) | Data access, evaluation methods, source records, and API documentation |
-| `archive/` (local, ignored) | Native downloads in `datasets/raw/`, held data, and historical sources |
+| Mechanisms & networks | Electron-pushing mechanisms, Transition-state geometry, Elementary networks |
+| Physics & kinetics | Activation barriers, Reaction thermochemistry, Reaction rates, Reactive energies & forces, Kinetic parameter inference |
+| Single-step transformations | Forward products, Single-step precursors, Reaction centers |
+| Representation & search | Atom mapping, Completion & balancing, Reaction classification, Reaction clustering, Similarity & retrieval |
+| Selectivity & mixtures | Regioselectivity, Enantioselectivity, Product distributions, Side products & impurities |
+| Outcomes & feasibility | Yield, response & conversion, Experimental success |
+| Conditions & procedures | Condition recovery, Measured-condition ranking, Experiment selection, Procedure generation |
+| Analysis & monitoring | Mixture interpretation, Progress & endpoint monitoring |
+| Data acquisition & curation | Literature extraction, Record validation & correction |
+| Components & new reactivity | Conditioned component design, New reactivity & scope |
+| Process engineering | Reactor & scale effects, Dynamic process control, Resource & impact assessment |
+| Biocatalysis & enzyme function | Enzyme/assay activity, Enzyme-reaction retrieval, Mutation effects, Conditioned active sites, Enzyme kinetic parameters |
 
-The preparation scripts read the pinned inputs in `archive/datasets/raw/`
-and write verified tables to `Data/families/`. The NMR preparation, for
-example, produces 3,022 spectrum records in three tables. It computes
-integral targets from the spectra.
+[Task evaluation](doc/task_evaluation.rst) defines the metrics, splits and controls.
 
-## Development checks
+## Contributing
 
-Install the development dependencies with `pip install -e ".[all,dev]"`, then run:
+Report a problem or suggest a dataset in the [issues](https://github.com/TieuLongPhan/SynRXN/issues).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the repository layout, the checks and how to rebuild the data.
 
-```bash
-scripts/pytest.sh
-scripts/lint.sh
-# Select a subset when working on one component:
-scripts/pytest.sh -q Test/io Test/reconstruction/expansion
-scripts/lint.sh scripts Test/io Test/reconstruction/expansion
-```
+## Citation
 
-Run `python scripts/check_release.py` to check candidate version consistency,
-and pass `--dist-dir PATH` to inspect built wheels and source distributions.
-See the [1.6.0 release notes](doc/whats_new.rst) for the data scope and deposit status. The database guide also covers
-the [compact build and scoring views](doc/query_and_service.rst).
+> Phan, T.-L., Nguyen Song, N.-N., and Stadler, P. F. SynRXN: An Open Benchmark and Curated
+> Dataset for Computational Reaction Modeling. *Scientific Data* **13**, 625 (2026).
+> <https://doi.org/10.1038/s41597-026-07260-w>
 
-Both launchers accept `PYTHON=/path/to/python` and work from any directory.
-`Test/` follows the Python package directories. Pytest uses importlib mode
-to allow repeated test filenames.
-Lint checks the layout, Python file sizes, Sphinx docstring fields and flake8.
-Use Sphinx fields (`:param name:`, `:type name:`, `:return:`, `:rtype:` and
-`:raises Exception:`) in docstrings. Keep examples in reStructuredText code
-blocks.
-Its conventions follow [SynKit's scripts](https://github.com/TieuLongPhan/SynKit/tree/4830aa2d1609b4c6522c0e6f3eaa0918c28d9c2f/scripts).
-The full suite requires local source files and the chemistry backend. Two
-modules have existing limits in `pyproject.toml`. Other files are limited
-to 1,000 lines excluding docstrings.
+Please also cite the [software version](https://doi.org/10.5281/zenodo.17297258) and the data
+version you used. BibTeX entries are on the [reference page](doc/reference.rst).
 
-## Reproduction and evaluation
+## License
 
-```bash
-python -m synrxn.reconstruction families list
-python -m synrxn.reconstruction families plan --family outcomes
-python -m synrxn.reconstruction families build --family outcomes --check-rows --output .cache/synrxn/runs/outcomes-001
-python -m synrxn.reconstruction families verify --all --check-rows --output .cache/synrxn/runs/verify-001
-python -m synrxn.reconstruction families organize
-python -m synrxn.benchmarks.protocols --output .cache/synrxn/task-protocols.json
-```
-
-Construction regenerates supported native views and verifies pinned canonical
-inputs. All 40 release tasks have metric profiles and split protocols.
-Check each source's targets, units, and split groups before evaluation.
-See [task evaluation](doc/task_evaluation.rst) and
-[reconstruction and storage](doc/data_concept.rst).
-
-## Documentation and citation
-
-[Online documentation](https://synrxn.readthedocs.io/en/latest/) ·
-[References and citation](doc/reference.rst) ·
-[Issues](https://github.com/tieulongphan/synrxn/issues)
-
-Phan, T.-L., Nguyen Song, N.-N., and Stadler, P. F. *SynRXN: An Open Benchmark and
-Curated Dataset for Computational Reaction Modeling.* Scientific Data **13**, 625
-(2026). [Article](https://doi.org/10.1038/s41597-026-07260-w).
-Cite the archived software version and the exact data version used in your
-analysis. The [SynRXN software archive](https://doi.org/10.5281/zenodo.17297258)
-lists the existing GitHub releases. The 1.5.0 dataset deposit is pending.
-BibTeX is available in [the reference page](doc/reference.rst).
-
-The source code uses [Apache 2.0](LICENSE). Dataset terms differ by source and
-redistribution partition. See the [data license notice](Data/metadata/LICENSE) and the
+The code is under [Apache 2.0](LICENSE). Each dataset keeps the terms of its source, listed in the
+[data license notice](Data/metadata/LICENSE) and the
 [release manifest](Data/metadata/reconstruction/coverage/release_manifest.json).
 
-This project received funding from the European Union’s Horizon Europe Doctoral
-Network programme under Marie Skłodowska-Curie grant No. 101072930
-([TACsy](https://tacsy.eu/)).
+## Funding
+
+This project has received funding from the European Union's Horizon Europe Doctoral Network programme
+under the Marie Skłodowska-Curie grant agreement No 101072930 ([TACsy](https://tacsy.eu/)).
