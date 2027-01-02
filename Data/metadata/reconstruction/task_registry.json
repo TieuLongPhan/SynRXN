@@ -5,8 +5,8 @@
   "status": "proposed taxonomy with source-backed bindings; not a declaration of completed benchmarks",
   "counting_policy": "Count scientific input/output decisions. Role heads, context views, sources, seeds, folds and metric granularities are not automatically independent tasks. Generic and role-aware condition recovery retain separate legacy variants under one parent task.",
   "source_sha256": {
-    "doc/_static/catalog-data.json": "1ce686f57fe1fa6f8f98725dc894ec9748ef10dd53e7ba7b015936699a531a6f",
-    "doc/_static/catalog-sharealike-data.json": "d0e0a03a439f96e0d5dd310f0b92d4a159a940ba05fb7ace0d7059cfbf0583ba",
+    "doc/_static/catalog-data.json": "dc526a7419c25335b6d10fb92186f3497fbdfe91244f7080731b8835a62228e5",
+    "doc/_static/catalog-sharealike-data.json": "9e93ea2c075252a89a1e37e96a606ddea9ec1fce2763f60f11467bb74d308ee6",
     "Data/expansion/catalog.json": "db2968791c6a0fc0ad70a6b17ce2d0e9f3c60a90b1859243cc7214031de2d262",
     "synrxn/data/task_protocols.json": "ff261786b53fe2b62baf93d59b54d7a0e3d025cafb42b413a3b4d0e4f2247d78",
     "synrxn/data/expansion_tasks.json": "7a36196e2c9b2e6bdfc124dcddfd60fdcfd3ef2303bb16d741ab1f87a5640044",

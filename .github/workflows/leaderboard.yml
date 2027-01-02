@@ -1,0 +1,74 @@
+name: Leaderboard
+
+# Checks result files that contributors add under leaderboard/submissions and,
+# after a merge, rebuilds the file that the explorer reads. The scripts use only
+# the Python standard library.
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["leaderboard/**", "synrxn/access/leaderboard.py"]
+  push:
+    branches: [main]
+    paths: ["leaderboard/**", "synrxn/access/leaderboard.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check the result files
+        run: python synrxn/access/leaderboard.py validate --github
+
+      - name: Build the leaderboards
+        run: python synrxn/access/leaderboard.py build
+
+      - name: Summarize the leaderboards
+        if: always()
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          data = json.load(open("synrxn/access/static/leaderboard.json"))
+          rows = [(e["id"], x) for e in data["evaluations"] for x in e["entries"] if x["status"] == "submitted"]
+          print(f"{len(data['evaluations'])} leaderboards, {len(rows)} submitted result(s)\n")
+          for evaluation, x in rows:
+              print(f"- `{evaluation}`: {x['method']} scored {x['score']:g} (rank {x['rank']}), by {x['submitter']}")
+          PY
+
+  publish:
+    # Commit the rebuilt file after a merge. Protected branches need an app token here.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild the leaderboards
+        run: python synrxn/access/leaderboard.py build
+
+      - name: Commit the new file
+        run: |
+          if git diff --quiet -- synrxn/access/static/leaderboard.json; then
+            echo "The leaderboards are up to date."
+          else
+            git config user.name "synrxn-leaderboard[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add synrxn/access/static/leaderboard.json
+            git commit -m "Update the leaderboards"
+            git push
+          fi

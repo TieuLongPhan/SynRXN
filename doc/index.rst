@@ -1,13 +1,11 @@
 .. _home:
 
-SynRXN
-======
+SynRXN documentation
+====================
 
 .. container:: synrxn-home-hero
 
    .. container:: synrxn-home-intro
-
-      .. rubric:: Reaction informatics database
 
       Explore reaction datasets by task, from atom mapping and reaction yield
       to kinetics, mechanisms, and enzyme function.
@@ -15,7 +13,7 @@ SynRXN
       .. raw:: html
 
          <nav class="synrxn-home-actions" aria-label="Data access">
-           <a href="families.html">Browse the catalogue</a>
+           <a href="families.html">Browse the catalog</a>
            <a href="query_and_service.html">Use DuckDB</a>
          </nav>
 

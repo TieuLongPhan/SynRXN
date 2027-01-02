@@ -26,7 +26,7 @@ Use Python 3.11 or later. From this checkout:
 pip install -e ".[query]"  # includes DuckDB and PyArrow
 ```
 
-This branch contains the 1.5.0 release candidate. `pip install synrxn`
+This branch contains the 1.6.0 release candidate. `pip install synrxn`
 installs the published PyPI version. Optional extras include `dev`, `docs`,
 `expansion`, and `service`. The author checkout stores the chemistry backend
 under `archive/releases/candidate/software/`.
@@ -74,10 +74,17 @@ Follow [Database access](doc/query_and_service.rst) for file locations, checksum
 verification, task queries, types, terms and native-file extraction.
 [Data model and reconstruction](doc/data_concept.rst) explains the source folders
 and `storage build --materialize`. Use `--scope catalogue` to build the full local
-catalog with FREA. Building requires the matching source files. Open an
-existing database with `synrxn.open_database` for Python access to source
-tables and named evaluation panels, or use DuckDB SQL directly. DataLoader
-and the current HTTP service use the earlier CSV and Parquet catalog.
+catalog with FREA. Building requires the matching source files. Open an existing database with `synrxn.open_database` for Python access to source
+tables and named evaluation panels, or use DuckDB SQL directly.
+
+To launch the unified Web Explorer, DuckDB REST API (`/api/v1`) and Sphinx documentation (`/docs/`) on one server:
+
+```bash
+pip install -e ".[service,docs]"
+./run_server.sh
+```
+
+Then open <http://127.0.0.1:8000/> (explorer), <http://127.0.0.1:8000/docs/> (documentation) or <http://127.0.0.1:8000/api/docs> (OpenAPI). `DataLoader` and the legacy Parquet HTTP mode remain available for earlier CSV and Parquet releases.
 
 ## Repository
 
@@ -113,7 +120,7 @@ scripts/lint.sh scripts Test/io Test/reconstruction/expansion
 
 Run `python scripts/check_release.py` to check candidate version consistency,
 and pass `--dist-dir PATH` to inspect built wheels and source distributions.
-See the [1.5.0 release notes](doc/whats_new.rst) for the data scope and deposit status. The database guide also covers
+See the [1.6.0 release notes](doc/whats_new.rst) for the data scope and deposit status. The database guide also covers
 the [compact build and scoring views](doc/query_and_service.rst).
 
 Both launchers accept `PYTHON=/path/to/python` and work from any directory.

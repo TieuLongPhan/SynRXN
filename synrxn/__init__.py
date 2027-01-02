@@ -10,7 +10,7 @@ from ._compat import MODULE_ALIASES, install as _install_module_aliases
 
 _install_module_aliases()
 
-__version__ = "1.5.0"
+__version__ = "1.6.0"
 
 __all__ = ["DataLoader", "DatasetCatalog", "DatasetMetadata", "Task", "open_database", "__version__"]
 

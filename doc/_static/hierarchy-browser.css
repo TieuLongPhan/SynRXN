@@ -50,7 +50,7 @@
 .synrxn-family-browser .catalogue-controls{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;border-bottom:1px solid var(--catalogue-rule);padding:0 0 1rem;margin:1.05rem 0 1rem}
 .synrxn-family-browser .catalogue-controls label{display:block;font-size:.82em;font-weight:600;margin-bottom:.3rem}
 .synrxn-family-browser .catalogue-search-field{flex:1;min-width:min(100%,13rem)}
-.synrxn-family-browser input,.synrxn-family-browser select,.synrxn-family-browser button{font:inherit;font-size:.87em;line-height:1.4;border:1px solid #9aaab1;border-radius:2px;background:var(--pst-color-background,#fff);color:var(--catalogue-ink);padding:.48rem .65rem;min-height:2.35rem}
+.synrxn-family-browser input,.synrxn-family-browser select,.synrxn-family-browser button{font:inherit;font-size:.87em;line-height:1.4;border:1px solid var(--catalogue-rule);border-radius:.5rem;background:var(--pst-color-background,#fff);color:var(--catalogue-ink);padding:.48rem .65rem;min-height:2.35rem}
 .synrxn-family-browser input{width:100%}
 .synrxn-family-browser button{cursor:pointer}
 .synrxn-family-browser button:hover{background:var(--synrxn-surface,#edf2f3)}
@@ -63,18 +63,18 @@
 .synrxn-family-browser .catalogue-family-index ol{list-style:none;margin:0;padding:0}
 .synrxn-family-browser .catalogue-family-index li{margin:0}
 .synrxn-family-browser .catalogue-family-index a{
-  align-items:baseline;border-inline-start:2px solid transparent;color:var(--catalogue-ink);
+  align-items:baseline;border-radius:.4rem;color:var(--catalogue-ink);
   display:flex;font-size:.85em;gap:.5rem;justify-content:space-between;line-height:1.4;
   padding:.48rem .5rem;text-decoration:none
 }
 .synrxn-family-browser .catalogue-family-index a:hover{text-decoration:underline}
 .synrxn-family-browser .catalogue-family-index a[aria-current]{
-  background:var(--synrxn-sky,#edf3f6);border-color:var(--catalogue-accent);font-weight:600
+  background:var(--synrxn-sky,#edf3f6);color:var(--catalogue-accent);font-weight:600
 }
 .synrxn-family-browser .family-number{display:none}
 .synrxn-family-browser .family-size{color:var(--catalogue-muted);font-size:.87em;font-variant-numeric:tabular-nums;font-weight:400}
 .synrxn-family-browser .catalogue-family{margin:0 0 2rem;scroll-margin-top:calc(var(--pst-header-height,4rem) + 1rem)}
-.synrxn-family-browser .catalogue-family h2{font:600 1.35em/1.4 system-ui,sans-serif;margin:0 0 .6rem;border-bottom:1px solid var(--catalogue-rule);padding-bottom:.45rem;color:var(--catalogue-ink)}
+.synrxn-family-browser .catalogue-family h2{font-size:1.35em;font-weight:600;line-height:1.4;margin:0 0 .6rem;border-bottom:1px solid var(--catalogue-rule);padding-bottom:.45rem;color:var(--catalogue-ink)}
 .synrxn-family-browser .family-scope{font-size:.9em;line-height:1.6;margin:.6rem 0 1rem;color:var(--catalogue-muted)}
 .synrxn-family-browser .catalogue-task{border-bottom:1px solid var(--catalogue-rule);scroll-margin-top:calc(var(--pst-header-height,4rem) + 1rem)}
 .synrxn-family-browser .catalogue-task>summary{cursor:pointer;padding:.8rem .2rem;font-size:.93em;color:var(--catalogue-ink)}
@@ -91,7 +91,7 @@
 .synrxn-family-browser .catalogue-table-wrap{width:100%;overflow:auto}
 .synrxn-family-browser table.family-datasets{border-collapse:collapse;width:100%;margin:0;table-layout:fixed;font-size:.84em}
 .synrxn-family-browser table.family-datasets caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.synrxn-family-browser table.family-datasets thead th{text-align:left;border-block:1px solid #9aaab1;padding:.55rem .6rem;font-size:.9em;font-weight:600;vertical-align:bottom;background:var(--synrxn-surface,#f5f7f7)}
+.synrxn-family-browser table.family-datasets thead th{text-align:left;border-block:1px solid var(--catalogue-rule);padding:.55rem .6rem;font-size:.9em;font-weight:600;vertical-align:bottom}
 .synrxn-family-browser table.family-datasets thead th:first-child{width:47%}
 .synrxn-family-browser table.family-datasets thead th:nth-child(2){width:27%}
 .synrxn-family-browser table.family-datasets tbody th,.synrxn-family-browser table.family-datasets td{padding:.8rem .6rem;border-bottom:1px solid var(--catalogue-rule);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}

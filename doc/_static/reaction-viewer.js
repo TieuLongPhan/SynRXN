@@ -11,7 +11,7 @@
       <button type="button" data-action="in" aria-label="Zoom in">+</button></div>
       <button type="button" data-action="expand">Expand</button>
       <a target="_blank" rel="noopener" class="reaction-svg-link">Open SVG</a>
-    </div><div class="reaction-viewport" tabindex="0" role="region" aria-label="Reaction diagram; scroll to inspect when zoomed">
+    </div><div class="reaction-viewport" tabindex="0" role="region" aria-label="Reaction diagram. Scroll to inspect when zoomed.">
       <div class="reaction-stage"></div></div><p class="reaction-status" role="status"></p>`;
     host.appendChild(shell);
     const select = shell.querySelector("select");
@@ -67,7 +67,7 @@
         layout(true);
         openLink.href = src;
         openLink.hidden = false;
-        status.textContent = fallback ? "CDK diagram unavailable; showing the local RDKit drawing."
+        status.textContent = fallback ? "CDK diagram unavailable. Showing the local RDKit drawing."
           : `Drawn with ${engine === "cdk" ? "CDK" : "RDKit"}.`;
       };
       next.onerror = () => {

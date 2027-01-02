@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tomllib
 from importlib.metadata import PackageNotFoundError, version as get_version
@@ -26,7 +27,7 @@ except (FileNotFoundError, KeyError):
     try:
         release = get_version("synrxn")
     except PackageNotFoundError:
-        release = "1.5.0"
+        release = "1.6.0"
 release = os.environ.get("SYNRXN_DOC_VERSION", release)
 
 version = ".".join(release.split(".")[:2])
@@ -77,10 +78,10 @@ html_theme = "pydata_sphinx_theme"
 html_title = "SynRXN — reaction informatics data"
 html_short_title = "SynRXN"
 html_logo = "_static/synrxn-logo.svg"
-html_favicon = "_static/synrxn-icon.svg"
+html_favicon = "_static/synrxn-mark.svg"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
-html_js_files = ["reaction-viewer.js", "catalog.js"]
+html_js_files = ["site-theme.js", "reaction-viewer.js", "catalog.js"]
 
 html_theme_options = {
     "show_toc_level": 2,
@@ -88,14 +89,13 @@ html_theme_options = {
     "navigation_depth": 3,
     "collapse_navigation": False,
     "navbar_align": "left",
-    "navbar_start": ["navbar-logo"],
+    "navbar_start": ["synrxn-brand"],
     "navbar_center": ["synrxn-navbar"],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
     "secondary_sidebar_items": ["page-toc"],
     # Keep the left navigation dedicated to the Sphinx toctree.
     # Without this, some PyData versions append extra items below the nav.
     "primary_sidebar_end": [],
-    "github_url": "https://github.com/TieuLongPhan/SynRXN",
     "icon_links": [
         {
             "name": "GitHub",
@@ -137,21 +137,73 @@ pygments_style = "sphinx"
 pygments_dark_style = "monokai"
 
 
+# Display wording for the pinned source notes. The records and exports keep the original text.
+_NOTE_WORDING = (
+    (">Methods and provenance<", ">Methods and sources<"),
+    (">Dataset and provenance<", ">Table<"),
+    ("repair reaction records with provenance", "repair reaction records and retain source references"),
+    ("Reaxys provenance alone", "a Reaxys source alone"),
+    ("retained only in native provenance", "retained only in the original source files"),
+    ("Frozen M-CSA", "Pinned M-CSA"),
+    ("references retained for diagnostics", "references retained for consistency checks"),
+    ("The61937 no-impurity-report cohort is never", "The 61937 records without an impurity report are never"),
+    ("no independent evaluation cohort claimed", "no independent evaluation set claimed"),
+    ("novel catalyst, ligand", "new catalyst, ligand"),
+    ("novel experimentally verified", "new experimentally verified"),
+    ("behaviour", "behavior"),
+    ("organisation", "organization"),
+    ("analogues", "analogs"), (" licence", " license"), ("relabelled", "relabeled"),
+    ("frozen UniProt", "pinned UniProt"),
+    ("unit audit", "unit check"),
+    # Spaces lost in the source notes.
+    ("Separate0Kreactionenthalpy,298Kenthalpy,298KGibbsreactionenergy",
+     "Separate 0 K reaction enthalpy, 298 K enthalpy and 298 K Gibbs reaction energy"),
+    ("scalarphysicalquantity", "scalar physical quantity"),
+    ("NativeCSVdeltaHrxn", "Native CSV deltaHrxn"), ("SCHEMAHrxn", "SCHEMA Hrxn"),
+    ("DLPNO+scaledDFTZPE forward", "DLPNO + scaled DFT ZPE forward"),
+    ("notEa_low/Ea_high and notGibbsactivationfreeenergy", "not Ea_low/Ea_high and not Gibbs activation free energy"),
+    ("energy at298.15K", "energy at 298.15 K"),
+    ("bimoleculark298", "bimolecular k298"), ("transformedscale", "transformed scale"),
+    ("ArrheniusA/Ea", "Arrhenius A/Ea"), ("k298prediction", "k298 prediction"),
+    ("SourcePMG284 contains999", "Source PMG284 contains 999"),
+    ("versus1000 nativeMnova", "versus 1000 native Mnova"), ("noMnova", "no Mnova"),
+    ("has10000", "has 10000"), ("has15", "has 15"), ("have48/12", "have 48/12"),
+    ("have1016/982", "have 1016/982"), ("versus10 bulk", "versus 10 bulk"),
+    ("simulation:12 seeded excitation episodes,50 transitions each,not600",
+     "simulation: 12 seeded excitation episodes, 50 transitions each, not 600"),
+    ("usesA→B→C plus competing2A→D", "uses A→B→C plus competing 2A→D"),
+    ("bounds,0.005h sampling andC_b=0.6", "bounds, 0.005 h sampling and C_b=0.6"),
+    ("deterministicSciPyDOP853", "deterministic SciPy DOP853"), ("robustMPC", "robust MPC"),
+)
+
+
+def _plain_note(text):
+    """Write catalog in American spelling and split semicolon chains, leaving HTML entities alone."""
+    text = re.sub(r"\b([Cc])atalogue", r"\1atalog", text)
+
+    def sentence(match):
+        if match[1]:
+            return match[1]
+        word = match[2]
+        return ". " + (word[0].upper() + word[1:] if re.fullmatch(r"[a-z][a-z/-]*[,.:]?", word) else word)
+
+    return re.sub(r"(&#?\w+;)|; (\S+)", sentence, text)
+
+
 def _catalogue_labels(app, docname, source):
-    """Use plain wording in the generated family catalogue."""
-    if docname == "families":
-        for before, after in (
-            (">Methods and provenance<", ">Methods and sources<"),
-            (">Dataset and provenance<", ">Table<"),
-            ("repair reaction records with provenance", "repair reaction records and retain source references"),
-            ("Reaxys provenance alone", "a Reaxys source alone"),
-            ("retained only in native provenance", "retained only in the original source files"),
-        ):
+    """Use plain wording in the generated family catalog and task guide."""
+    if docname in {"index", "families", "task_definitions"}:
+        app.env.note_dependency(str(Path(__file__)))
+        for before, after in _NOTE_WORDING:
             source[0] = source[0].replace(before, after)
+    if docname == "families":
+        # Only text between tags is reworded, never class names, links or code.
+        parts = re.split(r"(<code\b.*?</code>|<script\b.*?</script>|<[^>]+>)", source[0], flags=re.S)
+        source[0] = "".join(part if part.startswith("<") else _plain_note(part) for part in parts)
 
 
 def _task_definitions(app, docname, source):
-    """Generate the task guide from the main release catalogue."""
+    """Generate the task guide from the main release catalog."""
     if docname != "task_definitions":
         return
     from synrxn.reconstruction.presentation.documentation import HIERARCHY, REGISTRY, RELEASE, release_report

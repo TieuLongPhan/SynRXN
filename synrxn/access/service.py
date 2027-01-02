@@ -380,12 +380,18 @@ def main() -> None:
         raise RuntimeError(
             "HTTP service requires: pip install synrxn[service]"
         ) from exc
+    host = os.environ.get("SYNRXN_HOST", "127.0.0.1")
+    port = int(os.environ.get("SYNRXN_PORT", "8000"))
+    if os.environ.get("SYNRXN_DATABASE") or not os.environ.get("SYNRXN_PARQUET_DIR"):
+        from synrxn.access.web import create_web_app, resolve_default_database
+
+        if os.environ.get("SYNRXN_DATABASE") or resolve_default_database() is not None:
+            uvicorn.run(create_web_app(), host=host, port=port)
+            return
     app = create_app()
     if app.state.readiness_errors:
         joined = "; ".join(app.state.readiness_errors)
         raise RuntimeError(f"service release validation failed: {joined}")
-    host = os.environ.get("SYNRXN_HOST", "127.0.0.1")
-    port = int(os.environ.get("SYNRXN_PORT", "8000"))
     uvicorn.run(app, host=host, port=port)
 
 

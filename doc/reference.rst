@@ -1,8 +1,7 @@
 Reference
 =========
 
-Use this page when citing SynRXN or tracing the upstream datasets and methods
-used throughout the benchmark inventory.
+Use this page to cite SynRXN and to find the datasets and methods behind it.
 
 Primary SynRXN citations
 ------------------------
@@ -78,7 +77,7 @@ metadata.
    * - Zenodo citation
      - Version-specific DOI exported by Zenodo, for example ``10.5281/zenodo.17672847``
    * - Package version
-     - ``synrxn==1.5.0``
+     - ``synrxn==1.6.0``
    * - Data source
      - Local DuckDB database or a named source release
    * - Data version

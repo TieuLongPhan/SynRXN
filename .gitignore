@@ -232,7 +232,7 @@ doc/_static/catalog-reactions/synthesis-da.svg
 
 
 # Local historical sources and artifacts
-archive/*
+/archive/
 
 # Rebuildable case-study joins and reference exports
 Data/metadata/reconstruction/case_studies/ncs_yield/native_splits.csv
@@ -242,8 +242,9 @@ Data/metadata/reconstruction/case_studies/classic_yield/bh_outer_assignments.csv
 Data/metadata/reconstruction/case_studies/classic_yield/suzuki_native_reference.csv.gz
 Data/metadata/reconstruction/case_studies/classic_yield/suzuki_outer_assignments.csv.gz
 
-# Local manuscript sources and build products
-paper/*
+# Local manuscript sources, benchmark dashboards and build products
+/paper/
+/dashboard/
 
 # Original curated FlowER text inputs; assumed local data for the one-command builder.
 Data/raw/flower/curated-2026-10-26/train.txt
@@ -253,19 +254,3 @@ Data/raw/flower/curated-2026-10-26/test.txt
 # macOS Finder metadata
 .DS_Store
 ._*
-
-# Dashboard source lives in dist; retain only the hand-maintained assets.
-!/dashboard/dist/
-/dashboard/dist/*
-!/dashboard/dist/index.html
-!/dashboard/dist/app.js
-!/dashboard/dist/style.css
-
-# Dashboard inventory, deployment state and manual-review exports stay local.
-/dashboard/.openai/
-/dashboard/.sites-checkout/
-/dashboard/.sites-runtime/
-/dashboard/synrxn-review-*.json
-/dashboard/synrxn-baseline-queue.json
-/dashboard/dist/synrxn-review-*.json
-/dashboard/dist/synrxn-baseline-queue.json

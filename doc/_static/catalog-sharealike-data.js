@@ -1,7 +1,7 @@
 window.SYNRXN_CATALOG = {
   "schema_version": "1.0",
   "release": {
-    "version": "1.5.0",
+    "version": "1.6.0",
     "doi": null,
     "partition": "sharealike",
     "release_status": "candidate",

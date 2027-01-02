@@ -5,7 +5,7 @@ Database access
 ===============
 
 Use ``synrxn.duckdb`` to find datasets, read source records and select
-evaluation splits. The database includes the task catalogue, source terms
+evaluation splits. The database includes the task catalog, source terms
 and native files. Queries run locally with DuckDB.
 
 The current ``1.5.0`` database has been built and verified locally. Its public
@@ -180,7 +180,7 @@ from creating a new, empty database.
 
 This reads five HiTEA source records from the database file. For a pandas
 result, use ``df()`` in place of ``fetchall()``. Resolve the SQL relation name
-through the catalogue using the namespace and table key.
+through the catalog using the namespace and table key.
 
 What is inside the file
 -----------------------
@@ -213,7 +213,7 @@ metadata only. The 144 task–table bindings include references to shared tables
 In a compact build, verified internal views reuse columns or observations across
 source relations. The registered names, source row counts, and fields stay available.
 
-Read the storage mode from the catalogue.
+Read the storage mode from the catalog.
 
 .. code-block:: sql
 
@@ -222,8 +222,8 @@ Read the storage mode from the catalogue.
    WHERE key = 'storage_mode';
 
 The result is ``"materialized"`` for a database with stored source rows. A
-``"file_views"`` catalogue reads its original source files. A
-``"metadata_only"`` catalogue contains no source-row relations. Builders and
+``"file_views"`` catalog reads its original source files. A
+``"metadata_only"`` catalog contains no source-row relations. Builders and
 these development modes are documented in :doc:`data_concept`.
 
 Use the compact builder to reuse columns across matched source tables.
@@ -266,7 +266,7 @@ earlier workflows.
 * Score NatComm on the 491 published rows in
   ``evaluation.atom_mapping_natcomm``. Score the rest of Golden on the
   1,267 rows in ``evaluation.atom_mapping_golden_only``. These panels have
-  no shared reaction identities under the catalogue's normalization checks.
+  no shared reaction identities under the catalog's normalization checks.
   The full Golden table has 1,758 rows for reproducing the original evaluation.
   The NatComm view keeps its published mapper outputs and links to full Golden
   by ``golden_record_id``.
@@ -361,7 +361,7 @@ Recover a native file
 Some rows identify a native spectrum matrix or HDF5 trajectory by its source
 path. Extract an embedded file to open it with the source-specific reader.
 
-Find the PMG 284 NMR matrix in the assets catalogue.
+Find the PMG 284 NMR matrix in the assets catalog.
 
 .. code-block:: sql
 
@@ -396,6 +396,38 @@ Use ``SHA256SUMS`` to verify the bytes of the complete release file.
 The current build also passed a relocation check in an independent process
 with no access to the reconstruction source folders. For scientific checks,
 see :doc:`task_evaluation`.
+
+.. _unified-web-explorer:
+
+Unified web explorer and documentation server
+---------------------------------------------
+
+Start the unified FastAPI server to browse ``synrxn.duckdb``, query ``/api/v1``
+endpoints and serve the built Sphinx documentation from one port::
+
+    python -m pip install -e ".[service,docs]"
+    ./run_server.sh --db synrxn.duckdb
+
+Open ``http://127.0.0.1:8000/`` for the interactive database explorer (table
+and panel filtering, live row search, 2D RDKit reaction depictions, CSV/JSON
+export and Python/SQL code generation), ``http://127.0.0.1:8000/docs/`` for
+this documentation manual, and ``http://127.0.0.1:8000/api/docs`` for the
+API reference, where each endpoint can be tried. Swagger is at ``/api/swagger``. ``/api`` remains available as an alias for ``/api/v1``.
+
+The explorer also has leaderboards. Each one ranks a method, an alternative method and
+a control that does no learning, scored on the same test examples of one dataset. To
+add a result, put one JSON file in ``leaderboard/submissions`` and open a pull request.
+The workflow ``.github/workflows/leaderboard.yml`` checks the fields, the evaluation
+name, the score and the links. After a merge it rebuilds ``leaderboard.json``. The
+workflow does not recompute scores, so a submitted result stays marked as submitted
+until a maintainer reruns it. The explorer page *Leaderboard guidelines* lists the
+fields and a template.
+
+An opened record and the example on the opening page are drawn by the public `CDK Depict
+<https://www.simolecule.com/cdkdepict/depict.html>`_ service, which receives the
+displayed SMILES. Tick *Use local RDKit* in the record pane to keep drawing on
+your own server. Thumbnails always use local RDKit, which also takes over when
+CDK Depict is unavailable.
 
 .. _compatibility-file-access:
 

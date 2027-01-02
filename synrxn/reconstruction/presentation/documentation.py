@@ -11,8 +11,10 @@ import hashlib
 import json
 from pathlib import Path
 
+from synrxn import metrics
 from synrxn.reconstruction.catalogue import hierarchy
 from synrxn.reconstruction.catalogue.release_scope import MAIN, select_scope
+from synrxn.reconstruction.presentation import evaluation_metrics
 
 HIERARCHY = "Data/metadata/reconstruction/hierarchy/hierarchy.json"
 REGISTRY = "Data/metadata/reconstruction/task_registry.json"
@@ -108,6 +110,10 @@ def family_summary(report):
 def _source_read(app, docname, source):
     if docname in {"catalog", "catalog_sharealike"}:
         app.env.note_dependency(str(Path(app.srcdir) / "refs.bib"))
+    if docname == "task_evaluation":
+        for path in [Path(evaluation_metrics.__file__), *Path(metrics.__file__).parent.rglob("*.py")]:
+            app.env.note_dependency(str(path))
+        source[0] = evaluation_metrics.expand(source[0])
     if docname not in {"index", "families"}:
         return
     repo = Path(app.srcdir).parent

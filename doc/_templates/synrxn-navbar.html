@@ -1,20 +1,27 @@
+{%- macro icon(paths) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true">{{ paths }}</svg>
+{%- endmacro -%}
+{%- set sections = [
+  ('query_and_service', 'Database', ['query_and_service'],
+   '<ellipse cx="12" cy="6" rx="7.500" ry="2.800"/><path d="M4.500 6v12c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800V6M4.500 12c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/>'),
+  ('families', 'Data', ['families', 'task_definitions', 'data_records'],
+   '<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 9.500h17M3.500 14.500h17M9.500 9.500v10"/>'),
+  ('task_evaluation', 'Methods', ['task_evaluation', 'data_concept', 'database_design'],
+   '<path d="M9.500 3.500h5M10.500 3.500v6L5 18.300a1.500 1.500 0 0 0 1.300 2.200h11.400a1.500 1.500 0 0 0 1.300-2.200L13.500 9.500v-6M7.800 14.500h8.400"/>'),
+  ('getting_started', 'Software', ['getting_started', 'tutorials_and_examples'],
+   '<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="m7.500 9.500 3 2.500-3 2.500M12.500 15h4"/>'),
+  ('api', 'API', ['api'],
+   '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.700 5l-3.400 14"/>'),
+  ('reference', 'References', ['reference'],
+   '<path d="M6.500 3.500h11a1 1 0 0 1 1 1v16l-6.500-4.300-6.500 4.300v-16a1 1 0 0 1 1-1z"/>'),
+] -%}
 <ul class="navbar-nav synrxn-top-nav">
-  <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('query_and_service') }}"{% if pagename == 'query_and_service' %} aria-current="page"{% endif %}>Database</a>
+  <li class="nav-item synrxn-explorer-link" hidden>
+    <a class="nav-link nav-internal" href="/">{{ icon('<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>') }}Explorer</a>
   </li>
+{%- for target, label, pages, paths in sections %}
   <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('families') }}">Data</a>
+    <a class="nav-link nav-internal" href="{{ pathto(target) }}"{% if pagename == target %} aria-current="page"{% elif pagename in pages %} aria-current="true"{% endif %}>{{ icon(paths) }}{{ label }}</a>
   </li>
-  <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('task_evaluation') }}">Methods</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('getting_started') }}">Software</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('api') }}">API</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link nav-internal" href="{{ pathto('reference') }}">References</a>
-  </li>
+{%- endfor %}
 </ul>

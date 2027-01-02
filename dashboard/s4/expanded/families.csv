@@ -1,9 +1,0 @@
-family,tasks,tables,ahead_control,ahead_other,ahead_both,ahead_control_behind_other,incomplete_intervals,positive_intervals,negative_intervals
-biocatalysis,2,2,2,2,2,0,0,2,0
-conditions,14,9,12,9,9,2,4,3,0
-design,1,1,0,1,0,0,1,0,0
-mechanisms,1,1,1,1,1,0,0,1,0
-outcomes,10,8,6,7,5,1,4,4,1
-physics,14,10,14,12,12,2,0,10,1
-representation,23,16,23,22,22,1,0,20,1
-selectivity,6,6,4,1,1,3,0,1,2

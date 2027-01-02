@@ -19,11 +19,11 @@ the complete set of tables and their task assignments.
 Reuse terms
 -----------
 
-The terms below follow the current per-table release manifest, including
-source and curation obligations. In a compound expression, ``AND`` retains all
-listed obligations. Noncommercial, ShareAlike, database and GNU conditions are
-preserved; a historical blanket curation label does not replace upstream terms.
-The Diels--Alder table is held pending clarification of redistribution scope.
+The terms below follow the current release manifest and include source and curation
+obligations. In a compound expression, ``AND`` retains all listed obligations.
+Noncommercial, ShareAlike, database and GNU conditions are preserved. An earlier
+blanket curation label does not replace upstream terms. The Diels--Alder table is
+held pending clarification of redistribution scope.
 
 The manifest and supporting notices are under
 ``Data/metadata/reconstruction/coverage/``. Original-source citations are
@@ -167,29 +167,28 @@ The BRENDA subset requires the upstream ``isIubmbReaction`` marker, complete
 participant structures, exact atom balance including hydrogen, and formal-charge
 balance. Its atom mappings are generated computationally with SynKit and pass a
 complete bijective explicit-atom map check. BRENDA does not expose a separate
-row-level experimental-validation field for these records. These constant
-selection and QC facts are enforced by the builder rather than repeated in
-every row. A JSON source report can be requested as a downstream build
-artifact.
+row-level experimental-validation field for these records. The builder enforces
+these selection and QC rules, so they are not repeated in every row. It can also
+write a JSON source report.
 
-The two FlowER tables use only ``flower_new_dataset/test.txt`` from the
-corrected May-2026 public archive. In the source, the suffix after ``|`` groups
-elementary state transitions belonging to an overall reaction. The elementary
-table excludes exact no-change termination steps and exact duplicate mappings.
-For the composite table, all records sharing a numeric suffix are reconstructed
-as a directed mapped-state graph and every root is joined to each reachable
-terminal indicated by a no-change marker (or a graph leaf when no marker is
-present). Only composites spanning at least two elementary transitions are
-retained; ``RC``, ``PC``, ``PM``, and ``RS`` groups remain elementary-only.
-Both tables require complete bijective atom maps. The multi-gigabyte training
-and validation splits and the request-only NameRxn-derived OOD sets are not
-distributed. SynKit identifies the reaction center and converts non-reacting
-explicit hydrogens in ``ground_truth`` to implicit hydrogen counts while
-preserving reacting mapped hydrogens. The ``rxn`` field is regenerated as
-canonical unmapped SMILES with removable hydrogens made implicit. Standalone
-reacting hydrogen species such as hydride or molecular hydrogen remain explicit
-because SMILES has no implicit representation for them. Standardization
-collapses equivalent explicit-hydrogen encodings before final deduplication.
+The two FlowER tables use only ``flower_new_dataset/test.txt`` from the corrected
+May-2026 public archive. In the source, the suffix after ``|`` groups elementary
+state transitions belonging to an overall reaction. The elementary table excludes
+exact no-change termination steps and exact duplicate mappings. For the composite
+table, all records sharing a numeric suffix are reconstructed as a directed
+mapped-state graph and every root is joined to each reachable terminal indicated by
+a no-change marker (or a graph leaf when no marker is present). Only composites
+spanning at least two elementary transitions are retained. ``RC``, ``PC``, ``PM``,
+and ``RS`` groups appear only in the elementary table. Both tables require complete
+bijective atom maps. The multi-gigabyte training and validation splits and the
+request-only NameRxn-derived OOD sets are not distributed. SynKit identifies the
+reaction center and converts non-reacting explicit hydrogens in ``ground_truth`` to
+implicit hydrogen counts while preserving reacting mapped hydrogens. The ``rxn``
+field is regenerated as canonical unmapped SMILES with removable hydrogens made
+implicit. Standalone reacting hydrogen species such as hydride or molecular hydrogen
+remain explicit because SMILES has no implicit representation for them.
+Standardization collapses equivalent explicit-hydrogen encodings before final
+deduplication.
 
 
 Reaction Classification
@@ -275,8 +274,8 @@ Reaction Property Prediction
 **Export group:** ``property``
 
 Property datasets contain activation energies, enthalpies, rates, reaction free
-energies and source-specific assay responses. Units and physical meaning are
-defined by each source; the exported column name alone is insufficient. See
+energies and source-specific assay responses. Each source defines the units and
+physical meaning, so the exported column name alone is insufficient. See
 :doc:`Reference <reference>` for upstream corpus citations.
 
 .. list-table::
@@ -322,7 +321,7 @@ defined by each source; the exported column name alone is insufficient. See
      - ``CC-BY-NC-4.0``
    * - ``phosphatase``
      - 33,354
-     - Source phosphatase assay-response prediction; not established percentage conversion.
+     - Source phosphatase assay-response prediction. Not an established percentage conversion.
      - ``r_id``, ``aam``, ``Conversion``, ``onehot``
      - :cite:p:`heid2022machine,huang2015panoramic`
      - ``CC-BY-4.0`` AND ``LicenseRef-PNAS-NC-Educational``
@@ -365,7 +364,7 @@ Synthesis Prediction
 
 Synthesis records support single-step product prediction, retrosynthesis,
 reagent inference and reaction-center prediction. Multistep synthesis planning
-is outside the research catalogue. The Diels--Alder entry provides metadata
+is outside the research catalog. The Diels--Alder entry provides metadata
 only while redistribution rights remain unresolved. See
 :doc:`Reference <reference>` for USPTO-derived benchmark citations.
 
@@ -385,7 +384,7 @@ only while redistribution rights remain unresolved. See
      - Diels--Alder reaction benchmark.
      - ``r_id``, ``code``, ``reaction_original``, ``reaction``, ``rsmi``
      - :cite:p:`lam2024every`
-     - Held: redistribution grant unresolved.
+     - Held. Redistribution grant unresolved.
    * - ``uspto_500``
      - 143,535
      - Reagent and catalyst inference benchmark.
@@ -411,12 +410,12 @@ Reaction Condition Prediction
 
 **Export group:** ``condition``
 
-The development condition table normalizes ORDerly-condition v4 into a
-37-column schema. It preserves the published train/test assignment and generic
-agent slots while exposing solvents, temperature in degrees Celsius, reaction
-time in hours, procedure text, optional reported yield, and leakage-control
-groups. Missing values remain blank; numerical anomalies are retained with
-explicit quality flags rather than clipped or imputed.
+The development condition table normalizes ORDerly-condition v4 into a 37-column
+schema. It preserves the published train/test assignment and generic agent slots
+while exposing solvents, temperature in degrees Celsius, reaction time in hours,
+procedure text, optional reported yield, and leakage-control groups. Missing values
+remain blank. Numerical anomalies are kept and flagged, without clipping or
+imputation.
 
 .. list-table::
    :header-rows: 1
@@ -454,12 +453,12 @@ explicit quality flags rather than clipped or imputed.
      - :cite:p:`lu2022unified`
      - ``CC-BY-4.0`` AND ``CC0-1.0``
 
-The two pinned source partitions contain 691,142 rows. SynRXN quarantines 37
-records whose required structures cannot be normalized. Among retained rows,
-28 temperatures fall outside the documented pilot plausibility range of
--196--500 degrees Celsius, and 25,716 optional reported yields fall outside
-0--100; these values remain available with flags.
-The condition and synthesis IDs for ``uspto_500`` resolve to one table. Its SHA-256 is
+The two pinned source partitions contain 691,142 rows. SynRXN quarantines 37 records
+whose required structures cannot be normalized. Among retained rows, 28 temperatures
+fall outside the documented pilot plausibility range of -196 to 500 degrees Celsius,
+and 25,716 optional reported yields fall outside 0 to 100. These values remain
+available with flags. The condition and synthesis IDs for ``uspto_500`` resolve to
+one table. Its SHA-256 is
 ``fad362c125f8fc6195d49748bbd9f381ca4c9d3f03935d82f457b350ab46bef1``.
 
 
@@ -486,7 +485,7 @@ mechanism events are evaluated separately.
      - Effective terms
    * - ``synepd_polar``
      - 1,926
-     - Polar mechanism prediction; 1,924 primary-tier records.
+     - Polar mechanism prediction, with 1,924 primary-tier records.
      - ``reaction_smiles``, ``electron_path_json``, ``reference_replay_status``, ``verification_level``
      - :cite:p:`synepd2026`
      - ``CC-BY-4.0``
@@ -497,10 +496,10 @@ Reaction Selectivity
 
 **Export group:** ``selectivity``
 
-Only experimentally observed labels with explicit redistribution terms are
-included. Site indices always refer to the uncanonicalized upstream
-``substrate_smiles``; ``canonical_substrate_smiles`` is provided only for
-identity grouping and must not be used to reinterpret those indices.
+Only experimentally observed labels with explicit redistribution terms are included.
+Site indices always refer to the uncanonicalized upstream ``substrate_smiles``. Use
+``canonical_substrate_smiles`` only for grouping by identity, never to reinterpret
+those indices.
 
 .. list-table::
    :header-rows: 1
@@ -526,15 +525,14 @@ identity grouping and must not be used to reinterpret those indices.
      - :cite:p:`kingsmith2024reactome`
      - ``MIT``
 
-The RegioSQM table contains 604 observed aromatic C--H sites: 471 substrates
-have one observed site, 60 have two, three have three, and one has four. The
-HiTEA source contains 129 chiral-resolution rows, but 79 have zero in the
-reported product-yield field and are excluded rather than treated as measured
-zero ee. The retained 50 rows include three zero-ee results with positive
-reported product yield. HiTEA's
-signed convention does not identify the favored enantiomer, so values are not
-converted to absolute ee and ``stereochemistry_complete`` remains false.
-Exact inputs, checksums, method evidence, and license scope are recorded under
+The RegioSQM table contains 604 observed aromatic C--H sites. Of its substrates, 471
+have one observed site, 60 have two, three have three, and one has four. The HiTEA
+source contains 129 chiral-resolution rows, but 79 have zero in the reported
+product-yield field and are excluded rather than treated as measured zero ee. The
+retained 50 rows include three zero-ee results with positive reported product yield.
+HiTEA's signed convention does not identify the favored enantiomer, so values are
+not converted to absolute ee and ``stereochemistry_complete`` remains false. Exact
+inputs, checksums, method evidence, and license scope are recorded under
 ``Data/metadata/sources/selectivity/``.
 
 
@@ -543,12 +541,12 @@ Reaction Yield Prediction
 
 **Export group:** ``yield``
 
-These tables share a 33-column schema with ``yield_pct`` as the exported target.
-The sources measure different endpoints: in HiTEA, the underlying field is
-product UV-area percentage, rather than independently calibrated isolated
-yield. Analyses must preserve those endpoint distinctions. Raw reaction strings,
-conditions, source identifiers, reuse terms and grouping keys remain available;
-blank optional fields indicate that no compatible source value was supplied.
+These tables share a 33-column schema with ``yield_pct`` as the exported target. The
+sources measure different endpoints, and analyses must keep them apart. In HiTEA,
+for example, the field is product UV-area percentage and not an independently
+calibrated isolated yield. Raw reaction strings, conditions, source identifiers,
+reuse terms and grouping keys remain available. A blank optional field means that
+the source supplied no compatible value.
 
 .. list-table::
    :header-rows: 1
@@ -580,17 +578,17 @@ blank optional fields indicate that no compatible source value was supplied.
      - :cite:p:`minidis2021uspto_yield,lowe2017uspto`
      - ``MIT``
 
-The BH input contains 27,497 source rows. SynRXN quarantines 59 measurements
-above 100 percent and distributes the remaining 27,438. HiTEA non-numeric
-product-selectivity labels remain in ``source_metadata_json`` and are separate
-from the numeric product-response target. Source versions, checksums, and the build audit are
-recorded under ``Data/metadata/sources/yield/``.
+The BH input contains 27,497 source rows. SynRXN quarantines 59 measurements above
+100 percent and distributes the remaining 27,438. HiTEA non-numeric
+product-selectivity labels remain in ``source_metadata_json`` and are separate from
+the numeric product-response target. Source versions, checksums and the build report
+are recorded under ``Data/metadata/sources/yield/``.
 
 
 Choosing a dataset
 ------------------
 
-Choose a scientific task in the research catalogue, then inspect the source
+Choose a scientific task in the research catalog, then inspect the source
 endpoint, eligible rows, measurement conditions and dependence groups. For example,
 ``schneider_b`` is a compact classification benchmark with a standard reaction
 class label, ``b97xd3`` is a quantum-chemistry property dataset with activation

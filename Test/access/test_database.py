@@ -121,3 +121,13 @@ def test_missing_or_unrelated_database_is_rejected(tmp_path):
         pass
     with pytest.raises(ValueError, match="Expected a SynRXN"):
         open_database(path)
+
+
+def test_split_schemes_name_assignments_by_column():
+    from synrxn.access.database import _split_schemes
+
+    assert _split_schemes({"split": True}) == (("source", "split"),)
+    assert _split_schemes({"derived_split": True, "native_split": True, "split": False}) == (
+        ("native", "native_split"), ("derived", "derived_split"))
+    assert _split_schemes({"split": True, "source_split": True}) == (("source", "split"),)
+    assert _split_schemes({"upstream_split": False}) == ()

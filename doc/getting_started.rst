@@ -45,7 +45,7 @@ in :doc:`data_records`.
    examples = loader.load("ecoli", nrows=5)
 
 ``DataLoader`` resolves this ID through ``Data/families/``. A code-only checkout
-contains the package and catalogue metadata. To obtain a prepared table, use
+contains the package and catalog metadata. To obtain a prepared table, use
 its pinned source or follow the :doc:`reconstruction guide <data_concept>`.
 
 Before evaluating a model

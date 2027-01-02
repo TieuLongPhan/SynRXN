@@ -39,7 +39,7 @@ structures or numeric results alone supplies insufficient evidence for a merge.
 Logical model
 -------------
 
-Use the existing family, task and source-table catalogue. The following
+Use the existing family, task and source-table catalog. The following
 relations describe the proposed additions. Their keys are scoped to a
 scientific release unless a source supplies a verified persistent identity.
 
@@ -141,7 +141,7 @@ counting unit and identity coverage. Offer source-row count, distinct verified
 observations, endpoint-result count and eligible example count as separate
 statistics. If only some rows have verified identities, label the count with
 its mapped population and show the unresolved row count. In 1.5.0, the
-95 primary table names and seven companion names describe catalogue roles.
+95 primary table names and seven companion names describe catalog roles.
 The 17 SQL views within the compact database describe how source relations
 are stored. Neither number measures duplicate observations.
 
@@ -181,10 +181,10 @@ First implementation and acceptance criteria
 --------------------------------------------
 
 1. **Expose the existing database.** The Python interface resolves table and evaluation
-   names through the catalogue or a versioned list of evaluation views.
+   names through the catalog or a versioned list of evaluation views.
    Compare Python and direct SQL on row values, types and multiplicity.
    Preserve the existing file-based loader. A held dataset can return its
-   catalogue entry. Row reads and exports must respect its release decision.
+   catalog entry. Row reads and exports must respect its release decision.
 2. **Pilot row identity on SNAr and cycloaddition.** Reproduce both SNAr
    feature sets on the same 503 IDs, targets and chosen split. Verify all
    5,269 cycloaddition IDs contribute one result to each endpoint. Trace a

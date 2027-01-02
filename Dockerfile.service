@@ -3,13 +3,13 @@ FROM python:3.11-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     SYNRXN_HOST=0.0.0.0 \
-    SYNRXN_PARQUET_DIR=/release/Parquet \
-    SYNRXN_MANIFEST=/release/manifest.json
+    SYNRXN_DATABASE=/release/synrxn.duckdb \
+    SYNRXN_DOCS_DIR=/app/doc/_build/html
 
 WORKDIR /app
 COPY pyproject.toml README.md LICENSE manifest.schema.json ./
 COPY synrxn ./synrxn
-COPY Data/metadata.yaml ./Data/metadata.yaml
+COPY Data/metadata/catalog.yaml ./Data/metadata/catalog.yaml
 RUN pip install --no-cache-dir ".[service]" \
     && useradd --create-home --uid 10001 synrxn
 

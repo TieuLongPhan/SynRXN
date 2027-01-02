@@ -1127,7 +1127,7 @@
   "input_sha256": {
     "kdd/coverage/release_manifest.json": "aa4559d20e9e310ddc71436118505602da1398dbcd0d7157f26764f995639a6b",
     "kdd/hierarchy/hierarchy.json": "cd73397548fdd01d438e65793a3eba5c39214ee1f02f2efa281750111a58366f",
-    "kdd/task_registry.json": "e31269aeb229f985cb67714b334942029f66088fcc3b51dfe3cd912cf31d6762"
+    "kdd/task_registry.json": "10d62bcc1df7c57411487f59dddc67c93c9a9c65193e706d39939b07d62b484a"
   },
   "managed_by": "synrxn.reconstruction.catalogue.layout",
   "payloads": {

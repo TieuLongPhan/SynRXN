@@ -19,13 +19,13 @@ From the repository root, install the reconstruction and query dependencies.
 
    python -m pip install -e ".[expansion,query]"
 
-The main database uses 102 prepared tables and their admitted native assets.
-Use the source locks under ``Data/metadata/`` to identify the required assets.
-Restore original inputs under ``archive/datasets/raw/`` and restore matching
-prepared reference files under ``Data/families/``. Bulk rebuilds compare supported
-source recipes with those references. Tables supplied as fixed artifacts are
-restored from a checksum-matching prepared cache. The code checkout contains the
-catalogue and recipes. A public deposit of the complete data bundle is pending.
+The main database uses 102 prepared tables and their admitted native assets. Use the
+source locks under ``Data/metadata/`` to identify the required assets. Restore
+original inputs under ``archive/datasets/raw/`` and restore matching prepared
+reference files under ``Data/families/``. Bulk rebuilds compare supported source
+recipes with those references. Tables supplied as fixed files are restored from a
+prepared cache with matching checksums. The code checkout contains the catalog and
+recipes. A public deposit of the complete data bundle is pending.
 
 Follow the table preparation steps below for files that need to be restored or
 regenerated. Then build and verify the main DuckDB database. For exact native
@@ -41,7 +41,7 @@ Storage layout
 
    Data/
    ├── families/           prepared data, organized by family and task
-   └── metadata/           catalogues, source locks, licenses and task definitions
+   └── metadata/           catalogs, source locks, licenses and task definitions
        ├── catalog.yaml
        ├── sources/
        ├── coverage/
@@ -68,11 +68,11 @@ Use ``plan`` to see a table's inputs. Use ``verify`` to check its pinned assets
 and ``build`` to retain an isolated reconstruction report.
 
 ``prepare`` uses a pinned local input when present. Recipes with upstream
-acquisition can fetch missing inputs. ``--offline`` restricts preparation to
-local files. ``--cache DIR`` accepts a directory containing native inputs under
-``raw/`` or prepared files under ``families/``. With ``--from-cache``, SynRXN
-places a prepared copy after verifying its checksum. Canonical artifacts without
-a native preparation recipe use the pinned prepared file.
+acquisition can fetch missing inputs. ``--offline`` restricts preparation to local
+files. ``--cache DIR`` accepts a directory containing native inputs under ``raw/``
+or prepared files under ``families/``. With ``--from-cache``, SynRXN places a
+prepared copy after verifying its checksum. Canonical tables without a native
+preparation recipe use the pinned prepared file.
 
 .. _atom-mapping-preparation:
 
@@ -81,7 +81,7 @@ Atom-mapping tables
 
 The main database includes ten atom-mapping tables. Find their identifiers,
 source references and reuse terms in :doc:`data_records`. Prepare a table using
-its entry point and a matching local artifact.
+its entry point and a matching local file.
 
 .. code-block:: bash
 
@@ -114,7 +114,7 @@ requires all 102 admitted files before it produces a database.
 The main scope covers 12 families and 40 tasks with 102 materialized tables.
 ``--scope catalogue`` also includes the optional FREA task. For local inspection,
 a build without ``--materialize`` creates SQL views over prepared files.
-``--metadata-only`` builds the catalogue without source-row relations.
+``--metadata-only`` builds the catalog without source-row relations.
 
 Browse, rebuild and verify a family
 -----------------------------------
@@ -142,7 +142,7 @@ Source-specific acquisition commands are listed by
 Compare all source recipes
 --------------------------
 
-With the full local catalogue and pinned native inputs available, rebuild the
+With the full local catalog and pinned native inputs available, rebuild the
 supported expansion and coverage recipes in one isolated run. This comparison
 also verifies fixed prepared tables and checks their row counts.
 
@@ -151,7 +151,7 @@ also verifies fixed prepared tables and checks their row counts.
    python -m synrxn.reconstruction families build --all --check-rows \
        --output .cache/synrxn/runs/catalogue-rebuild
 
-This checks the full local catalogue, including optional and held references.
+This checks the full local catalog, including optional and held references.
 The run directory contains regenerated files, comparison results and logs.
 The :ref:`main database builder <build-database>` verifies the 102 admitted
 tables. Use ``prepare`` when a recipe needs to place an individual result into
@@ -175,7 +175,7 @@ For the independent rebuild from the original drawings, restore the
 checksum-pinned native bundle and converter files under
 ``archive/datasets/raw/mcsa-v5/``. The converter requires Python 3.12.13 and the
 versions in ``requirements-converter.txt``. Run the importer from a separate
-SynRXN environment with the qualified ``synkit==1.6.3+synrxn.1`` backend.
+SynRXN environment with the validated ``synkit==1.6.3+synrxn.1`` backend.
 
 .. code-block:: bash
 

@@ -126,7 +126,7 @@ invoking SynRXN as a module.
 
 Use the family entry points in :doc:`data_concept` for table reconstruction.
 ``verify-manifest`` checks file sizes and checksums. ``validate`` checks the
-metadata catalogue, schemas, identifiers, split values and manifest counts.
+metadata catalog, schemas, identifiers, split values and manifest counts.
 
 .. automodule:: synrxn.__main__
    :members:

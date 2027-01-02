@@ -53,6 +53,24 @@ _PANELS = (
 )
 
 
+_SPLIT_PRIORITY = ("split", "source_split", "upstream_split", "native_split",
+                   "proposed_split", "derived_split", "synrxn_split", "full_panel_split")
+
+
+def _split_schemes(columns: dict[str, bool]) -> tuple[tuple[str, str], ...]:
+    """Name the split columns of a table that hold assignments.
+
+    :param columns: Split column names, each with whether it has any value.
+    :return: Scheme names with their columns. ``split`` and ``source_split`` are
+        both the ``source`` scheme, and a name without ``_split`` is the prefix.
+    """
+    schemes: dict[str, str] = {}
+    for column in sorted((c for c, filled in columns.items() if filled), key=_SPLIT_PRIORITY.index):
+        name = "source" if column == "split" else column.removesuffix("_split")
+        schemes.setdefault(name, column)
+    return tuple(schemes.items())
+
+
 def _panel_metadata(panel: _Panel, sources: list[dict]) -> dict:
     main = sources[0]
     binding = main["binding_json"]
@@ -277,7 +295,7 @@ class Database:
         :param task: A task ID from :meth:`tasks`.
         :param admitted: Use ``True`` for entries cleared for redistribution,
             ``False`` for held entries, or ``None`` for both.
-        :return: Catalogue entries with table identifiers, row counts and source
+        :return: Catalog entries with table identifiers, row counts and source
             terms. In a metadata-only build, entries can be admitted and have
             no stored rows available to read.
         """
@@ -335,19 +353,53 @@ class Database:
         return DatabaseSelection(self._connection, f"data.{_quote_identifier(source['view_name'])}",
                                  {"database": self.info, "sources": sources})
 
+    def _split_columns(self, view_name):
+        """Find the split columns of a source table that contain assignments."""
+        cache = self.__dict__.setdefault("_split_column_cache", {})
+        if view_name not in cache:
+            names = [row[0] for row in self._connection.execute(
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = 'data' AND table_name = ?", [view_name]).fetchall()]
+            found = [name for name in names if name in _SPLIT_PRIORITY]
+            filled = {}
+            if found:
+                counts = self._connection.execute(
+                    "SELECT " + ", ".join(f"count({_quote_identifier(name)})" for name in found)
+                    + f" FROM data.{_quote_identifier(view_name)}").fetchone()
+                filled = {name: count > 0 for name, count in zip(found, counts)}
+            cache[view_name] = filled
+        return cache[view_name]
+
     def _panels(self, task, family=None):
         sources = {(row["task_id"], row["namespace"], row["table_key"]): row
                    for row in self._bound_tables(task, family) if self._readable(row)}
+        used = set()
         for panel in _PANELS:
             keys = [(panel.task, *source) for source in panel.sources]
             view_exists = panel.view is None or ("evaluation", panel.view) in self._relations
             if view_exists and all(key in sources for key in keys):
+                used.update(keys)
                 yield panel, [sources[key] for key in keys]
+        # Every other table with split assignments is a panel of its own.
+        names: dict[str, int] = {}
+        candidates = []
+        for key, row in sources.items():
+            if key in used or row["role"] != "primary":
+                continue
+            schemes = _split_schemes(self._split_columns(row["view_name"]))
+            if schemes:
+                candidates.append((key, row, schemes))
+        for key, row, schemes in candidates:
+            name = "_".join(key[2].split("/")[-2:] if key[2].count("/") > 1 else key[2].split("/")[-1:])
+            yield _Panel(key[0], name, ((key[1], key[2]),), splits=schemes), [row]
 
     def panels(self, *, family: str | None = None, task: str | None = None):
         """Find named evaluation panels that can be read from this database.
 
         A panel identifies a scoring population or an input variant for a task.
+        A few panels are defined by hand because they join or filter tables.
+        Every other primary table that records split assignments is a panel
+        named after its table key.
 
         :param family: An optional family ID.
         :param task: An optional task ID.
@@ -396,13 +448,13 @@ def open_database(path: str | Path) -> Database:
     """Open an existing SynRXN DuckDB database in read-only mode.
 
     Use the returned object as a context manager. Query admitted tables
-    stored in the database and inspect the scientific catalogue through the
+    stored in the database and inspect the scientific catalog through the
     same connection.
 
     :param path: Path to an uncompressed ``synrxn.duckdb`` file.
     :return: An open :class:`Database`.
     :raises FileNotFoundError: The path does not exist.
     :raises ValueError: The file is a DuckDB database with a missing or
-        unsupported SynRXN catalogue schema.
+        unsupported SynRXN catalog schema.
     """
     return Database(path)
