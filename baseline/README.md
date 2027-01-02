@@ -32,7 +32,7 @@ The [HiTEA diagnostic](script/selectivity/enantioselectivity/hitea_diagnostic.py
 python baseline/script/common/verify_results.py
 ```
 
-This takes a few seconds and needs only the Python standard library and the release files in `Data/releases/1.5.0`.
+This takes a few seconds and needs only the Python standard library and the release files in `Data/release`.
 
 ## Run the baselines again
 

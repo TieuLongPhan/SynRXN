@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from synrxn.metrics import evaluate_task  # noqa: E402
 
-TABLE = ROOT / "Data/releases/1.5.0/tables/main/coverage/physics"
+TABLE = ROOT / "Data/release/tables/main/coverage/physics"
 DATA = TABLE / "chemsindy_reference_trajectories/data.csv"
 TASK = "reaction_network_modeling"
 

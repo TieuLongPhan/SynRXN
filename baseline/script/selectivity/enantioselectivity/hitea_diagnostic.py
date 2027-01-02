@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from synrxn.metrics import evaluate_task  # noqa: E402
 
-DATA = ROOT / "Data/releases/1.5.0/tables/main/canonical/selectivity/hitea_chiral_resolution"
+DATA = ROOT / "Data/release/tables/main/canonical/selectivity/hitea_chiral_resolution"
 RESULT = ROOT / "baseline/result/selectivity/enantioselectivity/hitea_diagnostic.json"
 
 

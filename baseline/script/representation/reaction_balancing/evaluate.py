@@ -15,7 +15,7 @@ from synrbl import Balancer
 
 RDLogger.DisableLog('rdApp.*')
 ROOT = Path(os.environ.get('SYN_ROOT', Path(__file__).resolve().parents[4]))
-RELEASE = ROOT / "Data/releases/1.5.0"
+RELEASE = ROOT / "Data/release"
 # Pin the three source files, raw totals and registered grouped holdout sizes.
 TABLES = {
     90: ('mbs', 'd7cb14f9604328dcc86bd0ab10503d7649ff50a3d823a45cb02fb874bca1bd1d', 491, 388, 103),

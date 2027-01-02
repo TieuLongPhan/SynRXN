@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from synrxn.metrics import evaluate_task  # noqa: E402
 from synrxn.access.leaderboard import rank as rank_entries  # noqa: E402
 
-DATA = ROOT / "Data/releases/1.5.0/tables/main/coverage/knowledge/EnzChemRED2024"
+DATA = ROOT / "Data/release/tables/main/coverage/knowledge/EnzChemRED2024"
 RESULT = ROOT / "baseline/result/representation/reaction_retrieval"
 TASK = "reaction_retrieval"
 

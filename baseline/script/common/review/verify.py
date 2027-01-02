@@ -12,7 +12,7 @@ from evidence import check_log, load, read, require, sha
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-RELEASE = ROOT / "Data/releases/1.5.0"
+RELEASE = ROOT / "Data/release"
 EXPECTED = dict(clean=47, resolved=23, documented_limitation=19, incomplete=2,
                 flagged_for_removal=2, excluded=2)
 

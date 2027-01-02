@@ -28,7 +28,7 @@ pip install -e ".[query]"
 
 ## Get the data
 
-- **Single tables.** All 102 prepared tables are in [Data/releases/1.5.0](Data/releases/1.5.0/).
+- **Single tables.** All 102 prepared tables are in [Data/release](Data/release/).
 - **Database.** `synrxn.duckdb` holds every table, its source files and its terms of use
   (11.44 GB, or 7.63 GB compressed). Its public deposit is pending. Until then, build it with the
   [reconstruction guide](doc/data_concept.rst).

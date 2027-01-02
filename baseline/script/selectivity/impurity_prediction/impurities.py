@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from synrxn.access.leaderboard import rank  # noqa: E402
 from synrxn.metrics import evaluate_task  # noqa: E402
 
-DATA = ROOT / "Data/releases/1.5.0/tables/main/coverage/impurity"
+DATA = ROOT / "Data/release/tables/main/coverage/impurity"
 RESULT = ROOT / "baseline/result/selectivity/impurity_prediction"
 TASK = "impurity_prediction"
 

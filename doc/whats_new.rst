@@ -8,7 +8,7 @@ Release notes
   results for the 93 retained evaluations and follow-up studies of those results.
 - ``baseline/script/common/verify_results.py`` checks the saved results offline.
 - The prepared tables are unchanged from 1.5.0 and remain in
-  ``Data/releases/1.5.0/``.
+  ``Data/release/``.
 
 1.5.0
 -----

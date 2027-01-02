@@ -17,7 +17,7 @@ from repairs import hitea, mit, patents, synthesis, uspto50
 
 HERE = Path(__file__).resolve().parent
 RESULT = HERE.parents[1] / "result"
-RELEASE = HERE.parents[2] / "Data/releases/1.5.0"
+RELEASE = HERE.parents[2] / "Data/release"
 ORIGINALS = {
     14: (hitea, "8_SEPT_APPROVED_full_dataset.csv"),
     94: (uspto50, "gln-uspto50k.zip"),
