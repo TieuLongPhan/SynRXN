@@ -352,7 +352,7 @@ const REPO = 'https://github.com/TieuLongPhan/SynRXN';
 
 async function loadBoard() {
     if (!board.data) {
-        const response = await fetch('/static/leaderboard.json?v=1.6.0-67');
+        const response = await fetch('/static/leaderboard.json?v=1.6.0-68');
         if (!response.ok) throw new Error('Leaderboards are not available');
         board.data = await response.json();
     }
@@ -363,7 +363,7 @@ async function loadBoard() {
 const ATLAS = {
     mechanisms: {
         name: 'Mechanisms & networks', color: '#17324D',
-        icon: '<path stroke-width="2.4" d="M-15-8H-4"/><circle class="f" cx="-15" cy="-8" r="3"/><circle class="f" cx="-4" cy="-8" r="3"/><circle class="f" cx="12" cy="-8" r="3"/><path stroke-width="2.4" d="M-9.500-5.500C-9 15 11.500 16 12 0"/><path class="f" transform="translate(12.1 -4) rotate(-88) scale(1.35)" d="M0 0-5.500 2.800-4.500 0-5.500-2.800Z"/>',
+        icon: '<g transform="scale(1 -1)"><path stroke-width="2" d="M0 7V-1M0 7-11 13M0 7 11 13"/><circle class="f" cx="0" cy="7" r="3.4"/><circle class="f" cx="-11" cy="13" r="2.8"/><circle class="f" cx="11" cy="13" r="2.8"/><circle class="f" cx="0" cy="-1" r="2.8"/><path stroke-width="2.4" d="M-11 8C-11-14 11-14 11 2.5"/><path class="f" transform="translate(11 5.5) rotate(90) scale(1.3)" d="M0 0-5.5 2.8-4.5 0-5.5-2.8Z"/></g>',
         tasks: {
             mechanistic_prediction: 'Electron-pushing mechanisms',
             ts_geometry: 'Transition-state geometry',
@@ -372,7 +372,7 @@ const ATLAS = {
     },
     physics: {
         name: 'Physics & kinetics', color: '#0D4F7B',
-        icon: '<path stroke-width="1.7" d="M-16 15V-14H17"/><path stroke-width="2.8" d="M-13-4C-7-4-5 11 0 11 5 11 7-9 14-9"/>',
+        icon: '<g transform="scale(1 -1)"><path stroke-width="1.7" d="M-16-15V13H17"/><path stroke-width="2.6" d="M-13 5H-10C-7 5-7-8-4-8S-2 1 1 1 3-6 6-6 8 8 11 8H15"/></g>',
         tasks: {
             activation_barrier: 'Activation barriers',
             reaction_energetics: 'Reaction thermochemistry',
