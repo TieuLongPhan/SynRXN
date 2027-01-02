@@ -683,8 +683,8 @@
       "sha256": "f1f27e0db79d80ba1b69e7e483586f74a3f82e6321264ea2a3766cd4316d7399"
     },
     "physics/activation_barrier/canonical/property/b97xd3/table.json": {
-      "bytes": 2659,
-      "sha256": "06e16119b959f8954672617793f7af0eaea59e7ed6cf8f4e7bddf29ec459b31e"
+      "bytes": 2665,
+      "sha256": "441634df43dcbfb4f537c488994e2aac8bcc4d2e40114497a6a330ecb138905d"
     },
     "physics/activation_barrier/canonical/property/cycloadd/table.json": {
       "bytes": 2761,
@@ -699,8 +699,8 @@
       "sha256": "328b2e2ce55cae9336ef3df7da79ce85975d1c589b5c6a7a0bf73546f28b0d4c"
     },
     "physics/activation_barrier/canonical/property/rdb7/table.json": {
-      "bytes": 2532,
-      "sha256": "5b8bc4bc5a767df33302b1dd535eaa69378dc6eb4b75fba2d7d74bacf76178b7"
+      "bytes": 2556,
+      "sha256": "345b4868a2b02a4659300d3642ccba184372b9941a61e3a6543f98829e8b2c99"
     },
     "physics/activation_barrier/canonical/property/rgd1/table.json": {
       "bytes": 2540,
@@ -747,8 +747,8 @@
       "sha256": "6bd9429f0bdc823d74048dbde67a18ed37a3b4980939a24346c4e50c3d63b075"
     },
     "physics/reaction_energetics/canonical/property/b97xd3/table.json": {
-      "bytes": 2590,
-      "sha256": "643a849cab707686e9d6aa068655d0248a3a4e1b2a8a8444d5e47a9526e7632c"
+      "bytes": 2596,
+      "sha256": "15d59098e3c05ba35eae9cc7478b300599239e94ebca19f077ef242b45d47df7"
     },
     "physics/reaction_energetics/canonical/property/cycloadd/table.json": {
       "bytes": 2694,
@@ -1126,8 +1126,8 @@
   },
   "input_sha256": {
     "kdd/coverage/release_manifest.json": "aa4559d20e9e310ddc71436118505602da1398dbcd0d7157f26764f995639a6b",
-    "kdd/hierarchy/hierarchy.json": "cd73397548fdd01d438e65793a3eba5c39214ee1f02f2efa281750111a58366f",
-    "kdd/task_registry.json": "10d62bcc1df7c57411487f59dddc67c93c9a9c65193e706d39939b07d62b484a"
+    "kdd/hierarchy/hierarchy.json": "525474d28963468b774889b00db289107985b172f2f197c6c2091544a3437c71",
+    "kdd/task_registry.json": "f1a141c538c3252cc79396bd956d414ae371e848618703ab47c695aeb55951af"
   },
   "managed_by": "synrxn.reconstruction.catalogue.layout",
   "payloads": {
@@ -1652,7 +1652,7 @@
       "source_path": "Data/synthesis/uspto_mit.csv.gz"
     }
   },
-  "python_version": "3.12.12",
+  "python_version": "3.11.0",
   "schema": "synrxn.family-layout.v1",
   "summary": {
     "admitted_table_views": 104,

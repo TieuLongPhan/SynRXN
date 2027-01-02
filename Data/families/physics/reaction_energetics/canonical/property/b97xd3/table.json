@@ -67,9 +67,9 @@
     "rows": 16365,
     "sha256": "33f881612842378a6cff97b2db0c99b1c4877a7e81a318129a26dd58e9702d73",
     "source_catalogue": "doc/_static/catalog-data.json",
-    "title": "B97-D3 activation and reaction energies (legacy b97xd3 key)"
+    "title": "Grambow 2020 B97-D3/def2-mSVP activation and reaction energies"
   },
   "stored_path": "Data/families/physics/activation_barrier/canonical/property/b97xd3/data.csv.gz",
   "task_id": "reaction_energetics",
-  "title": "B97-D3 activation and reaction energies (legacy b97xd3 key)"
+  "title": "Grambow 2020 B97-D3/def2-mSVP activation and reaction energies"
 }

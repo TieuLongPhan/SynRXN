@@ -157,7 +157,7 @@
       "paper_url": "https://www.nature.com/articles/s41597-022-01870-w",
       "license_evidence": "Figshare article19614657 metadata grants MIT for native HDF5; publisher MD5 faab0413cf6b042b6d50e6272dea9a8c verified.",
       "selection": "Entire upstream HDF5 admitted; no truncated file or arbitrary sample counted as full dataset.",
-      "overlap_policy": "Derived from Grambow reactions; related to legacy b97xd3 and OrgReact. Use native formula split for within-source evaluation and audit any cross-source holdout.",
+      "overlap_policy": "Derived from Grambow reactions; related to the b97xd3 table and OrgReact. Use native formula split for within-source evaluation and audit any cross-source holdout.",
       "upstream_assets": [
         {
           "name": "Transition1x.h5",

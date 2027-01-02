@@ -69,9 +69,9 @@
     "rows": 23852,
     "sha256": "5980529ee8cf8ab0922df24048c69ba131d2f7ad623f5cdf9d7fb67b6466849e",
     "source_catalogue": "doc/_static/catalog-data.json",
-    "title": "RDB7 activation energies"
+    "title": "RDB7 CCSD(T)-F12 activation energies"
   },
   "stored_path": "Data/families/physics/activation_barrier/canonical/property/rdb7/data.csv.gz",
   "task_id": "activation_barrier",
-  "title": "RDB7 activation energies"
+  "title": "RDB7 CCSD(T)-F12 activation energies"
 }

@@ -5,7 +5,7 @@
   "status": "proposed taxonomy with source-backed bindings; not a declaration of completed benchmarks",
   "counting_policy": "Count scientific input/output decisions. Role heads, context views, sources, seeds, folds and metric granularities are not automatically independent tasks. Generic and role-aware condition recovery retain separate legacy variants under one parent task.",
   "source_sha256": {
-    "doc/_static/catalog-data.json": "dc526a7419c25335b6d10fb92186f3497fbdfe91244f7080731b8835a62228e5",
+    "doc/_static/catalog-data.json": "e8cf423993b3edb0d2e006d410948185a40449d63b72c5eec719c18773bbe168",
     "doc/_static/catalog-sharealike-data.json": "9e93ea2c075252a89a1e37e96a606ddea9ec1fce2763f60f11467bb74d308ee6",
     "Data/expansion/catalog.json": "db2968791c6a0fc0ad70a6b17ce2d0e9f3c60a90b1859243cc7214031de2d262",
     "synrxn/data/task_protocols.json": "ff261786b53fe2b62baf93d59b54d7a0e3d025cafb42b413a3b4d0e4f2247d78",
@@ -16,7 +16,7 @@
     "Data/coverage_expansion/impurity/catalog.json": "fe7756461e5888bc13f70d228c289fa23f0fb464b5d1e75e360e99087429f58f",
     "Data/coverage_expansion/knowledge/catalog.json": "082111637e3d76107df3528aa44f9b70346ab1f810454654d3cd5ff4b904b2c7",
     "Data/coverage_expansion/mechanisms/catalog.json": "4edf518a7284e8d205d5bc7eeffbfae5624f6a0b4842730e6868f691491cb03f",
-    "Data/coverage_expansion/physics/catalog.json": "70b2db505fe15cfa2cd3dd24abd2027e48257843b1ade7ffb51b11542e08a96e",
+    "Data/coverage_expansion/physics/catalog.json": "49ae776aeeec6c651edefefe61269185819c20ea3e23ff55bba3d2487be3485c",
     "Data/coverage_expansion/physics_rates/catalog.json": "70130770cc9026937b78e419c117b90b495b2dcf25398cfab5d4e0dae35722d3",
     "Data/coverage_expansion/process/catalog.json": "004f9aa00345645a68b82c8ccc456489324fe1109a0676fedd0a7f0829bda3fc",
     "Data/coverage_expansion/solution_barriers/catalog.json": "b89e156e27abece3f747d67ee746769dc948e2e2d46dfc3aea7dc5ad310a8601",

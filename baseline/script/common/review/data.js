@@ -10010,7 +10010,7 @@ window.SOURCE_REVIEW = {
     {
       "number": 80,
       "id": "canonical:property/b97xd3",
-      "title": "B97-D3 activation and reaction energies (legacy b97xd3 key)",
+      "title": "Grambow 2020 B97-D3/def2-mSVP activation and reaction energies",
       "group": "E",
       "case": 33,
       "status": "resolved",
@@ -10790,7 +10790,7 @@ window.SOURCE_REVIEW = {
     {
       "number": 86,
       "id": "canonical:property/rdb7",
-      "title": "RDB7 activation energies",
+      "title": "RDB7 CCSD(T)-F12 activation energies",
       "group": "A",
       "case": null,
       "status": "clean",
